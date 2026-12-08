@@ -26,15 +26,14 @@ jobs:
       - name: Compile with latexmk
         uses: xu-cheng/latex-action@v3
         with:
-          working_directory: book
           root_file: main.tex
           pre_compile: mkdir -p build/chapters
 
       - name: Check the log
         run: |
-          ! grep -q '^!' book/build/main.log
-          ! grep -q 'undefined' book/build/main.log
-          if grep -q 'Overfull' book/build/main.log; then grep 'Overfull' book/build/main.log; fi
+          ! grep -q '^!' build/main.log
+          ! grep -q 'undefined' build/main.log
+          if grep -q 'Overfull' build/main.log; then grep 'Overfull' build/main.log; fi
 
       - uses: actions/setup-python@v5
         with:
@@ -44,8 +43,8 @@ jobs:
         run: |
           python3 -m pip install --quiet pymupdf
           mkdir -p site
-          python3 book/tools/compress_pdf.py book/build/main.pdf site/AMC-Archetype-Atlas.pdf
-          cp book/tools/index.html site/index.html
+          python3 tools/compress_pdf.py build/main.pdf site/AMC-Archetype-Atlas.pdf
+          cp tools/index.html site/index.html
 
       - uses: actions/upload-artifact@v4
         with:

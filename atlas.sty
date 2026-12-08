@@ -1,17 +1,18 @@
 % ======================================================================
 %  atlas.sty --- book design for "The AMC Archetype Atlas"
-%  Trim 7in x 10in, Libertinus text/math, chapter colour themes,
-%  thumb tabs, and semantic environments for the archetype schema.
+%  A4, 10.5pt Libertinus, dense continuous layout (after the Physics book),
+%  with chapter colour themes, emblems, thumb tabs and semantic
+%  environments for the archetype schema.
 % ======================================================================
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{atlas}[2026/11/17 AMC Archetype Atlas design]
 
 % ---------------------------------------------------------------- page
-\RequirePackage[paperwidth=7in,paperheight=10in,
-  inner=0.85in,outer=0.8in,top=0.95in,bottom=0.95in,
-  headheight=14pt,headsep=0.28in,footskip=0.45in]{geometry}
+\RequirePackage[a4paper,twoside,inner=25mm,outer=22mm,top=22mm,bottom=25mm,
+  headheight=13pt,headsep=6mm,footskip=12mm]{geometry}
 
 % ---------------------------------------------------------------- fonts
+\RequirePackage[fontsize=10.5pt]{fontsize}
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage{amsmath,amsthm}
@@ -20,7 +21,7 @@
 \RequirePackage[scaled=0.83]{beramono}
 \RequirePackage[protrusion=true,expansion=true,tracking=true]{microtype}
 \SetTracking{encoding=*,shape=sc}{40}
-\linespread{1.04}
+\linespread{1.0}
 \frenchspacing
 \clubpenalty=10000
 \widowpenalty=10000
@@ -66,7 +67,7 @@
 \providecommand{\checkmark}{\cmark}
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{0pt}
-\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlist{itemsep=1.5pt,topsep=3pt,parsep=0pt}
 \setcounter{secnumdepth}{1}
 \setcounter{tocdepth}{1}
 
@@ -114,24 +115,24 @@
 \titleformat{\chapter}[display]
   {\normalfont\sffamily\color{atlasink}}
   {\atlaschapterlabel}
-  {14pt}
-  {\fontsize{30}{34}\selectfont\bfseries\raggedright}
-  [\vspace{8pt}{\color{accent}\titlerule[1.2pt]}]
-\titlespacing*{\chapter}{0pt}{-12pt}{20pt}
+  {8pt}
+  {\fontsize{26}{30}\selectfont\bfseries\raggedright}
+  [\vspace{6pt}{\color{accent}\titlerule[1.1pt]}]
+\titlespacing*{\chapter}{0pt}{-24pt}{14pt}
 \newcommand{\atlaschapterlabel}{%
   \begin{minipage}[b]{0.6\textwidth}
     {\large\scshape\color{accent}chapter}\par\vspace{2pt}
-    {\fontsize{60}{60}\selectfont\bfseries\color{accent}\thechapter}
+    {\fontsize{48}{48}\selectfont\bfseries\color{accent}\thechapter}
   \end{minipage}\hfill
-  \atlastile[2.4cm]{accent}{\the\atlasemblemno}}
+  \atlastile[2.0cm]{accent}{\the\atlasemblemno}}
 \titleformat{name=\chapter,numberless}[display]
   {\normalfont\sffamily\color{atlasink}}{}{0pt}
-  {\fontsize{28}{32}\selectfont\bfseries\raggedright}
-  [\vspace{8pt}{\color{accent}\titlerule[1.2pt]}]
-\titlespacing*{name=\chapter,numberless}{0pt}{20pt}{24pt}
+  {\fontsize{24}{28}\selectfont\bfseries\raggedright}
+  [\vspace{6pt}{\color{accent}\titlerule[1.1pt]}]
+\titlespacing*{name=\chapter,numberless}{0pt}{-12pt}{14pt}
 
 \newcommand{\chapterlead}[1]{%
-  {\noindent\large\itshape\color{accent!80!black}#1\par}\vspace{1.2em}}
+  {\noindent\large\itshape\color{accent!80!black}#1\par}\vspace{0.6em}}
 
 % unnumbered chapter in front/back matter, with toc entry and headers
 \newcommand{\frontchapter}[1]{%
@@ -142,45 +143,45 @@
 \titleformat{\section}[display]
   {\normalfont\sffamily\color{atlasink}}
   {\small\bfseries\color{accent}\MakeUppercase{Archetype}\enspace\thesection}
-  {2pt}{\LARGE\bfseries\raggedright}
-  [\vspace{3pt}{\color{accent!60}\titlerule[0.6pt]}]
+  {1pt}{\Large\bfseries\raggedright}
+  [\vspace{2pt}{\color{accent!60}\titlerule[0.6pt]}]
 \titleformat{name=\section,numberless}[display]
   {\normalfont\sffamily\color{atlasink}}
   {\small\bfseries\color{accent}\MakeUppercase{\atlaskicker}}
-  {2pt}{\LARGE\bfseries\raggedright}
-  [\vspace{3pt}{\color{accent!60}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{6pt}{14pt}
-\titlespacing*{name=\section,numberless}{0pt}{6pt}{14pt}
+  {1pt}{\Large\bfseries\raggedright}
+  [\vspace{2pt}{\color{accent!60}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{20pt plus 4pt minus 2pt}{8pt}
+\titlespacing*{name=\section,numberless}{0pt}{20pt plus 4pt minus 2pt}{8pt}
 
 \titleformat{\subsection}[hang]
   {\normalfont\sffamily\bfseries\color{accent}}{}{0pt}{\atlasruledhead}
 \newcommand{\atlasruledhead}[1]{\MakeUppercase{#1}\enspace
   {\color{accent!30}\leaders\hrule height 0.5pt\hfill\kern0pt}}
-\titlespacing*{\subsection}{0pt}{16pt}{6pt}
-\pretocmd{\subsection}{\needspace{6\baselineskip}}{}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{4pt}
+\pretocmd{\subsection}{\needspace{4\baselineskip}}{}{}
 \titleformat{\subsubsection}[runin]
   {\normalfont\sffamily\bfseries\color{atlasink}}{}{0pt}{}[.]
-\titlespacing*{\subsubsection}{0pt}{8pt}{0.6em}
+\titlespacing*{\subsubsection}{0pt}{6pt}{0.6em}
 
-% \archetype{key}{Title}: one archetype, on its own page.
+% \archetype{key}{Title}: one archetype; the text runs on continuously.
 \newcommand{\currarch}{}
 \newcommand{\archetype}[2]{%
-  \clearpage
+  \needspace{10\baselineskip}%
   \section{#2}\label{arch:#1}%
   \gdef\currarch{#1}}
 \newcommand{\foundations}{%
-  \clearpage\renewcommand{\atlaskicker}{Chapter \thechapter\ \textperiodcentered\ Groundwork}%
+  \needspace{10\baselineskip}\renewcommand{\atlaskicker}{Chapter \thechapter\ \textperiodcentered\ Groundwork}%
   \phantomsection\section*{Foundations}\addcontentsline{toc}{section}{\protect\numberline{}Foundations}%
   \markright{Foundations}}
 \newcommand{\beyondtheamc}[1]{%
-  \clearpage\renewcommand{\atlaskicker}{Beyond the AMC \textperiodcentered\ olympiad bridge}%
+  \needspace{10\baselineskip}\renewcommand{\atlaskicker}{Beyond the AMC \textperiodcentered\ olympiad bridge}%
   \phantomsection\section*{#1}\addcontentsline{toc}{section}{\protect\numberline{}Beyond the AMC: #1}%
   \markright{Beyond the AMC}}
 
 % ---------------------------------------------------------------- headers
 \newcommand{\atlasthumb}[1]{% #1 = L or R
   \ifatlasthumbs\begin{tikzpicture}[remember picture,overlay]
-    \pgfmathsetmacro{\y}{1.6+\thechapter*1.15}
+    \pgfmathsetmacro{\y}{2.0+\thechapter*1.4}
     \if#1R
       \fill[accent] ([yshift=-\y cm]current page.north east) ++(-0.42,0)
         rectangle ++(0.6,-1.0);
@@ -231,7 +232,7 @@
 \renewcommand{\qedsymbol}{\textcolor{accent}{\ensuremath{\blacksquare}}}
 
 \tcbset{atlasbar/.style={enhanced jigsaw,breakable,sharp corners,boxrule=0pt,frame hidden,
-  left=9pt,right=6pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  left=8pt,right=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt,
   borderline west={2pt}{0pt}{#1},colback=#1!5,parbox=false}}
 \tcolorboxenvironment{theorem}{atlasbar=atlasblue}
 \tcolorboxenvironment{lemma}{atlasbar=atlasblue}
@@ -239,21 +240,22 @@
 \tcolorboxenvironment{corollary}{atlasbar=atlasblue}
 \tcolorboxenvironment{definition}{atlasbar=atlasteal}
 \tcolorboxenvironment{example}{enhanced jigsaw,breakable,sharp corners,boxrule=0pt,
-  frame hidden,left=9pt,right=6pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
-  borderline west={1.2pt}{0pt}{accent!70},colback=atlasink!2.5,parbox=false}
+  frame hidden,left=8pt,right=5pt,top=3pt,bottom=3pt,before skip=6pt,after skip=6pt,
+  borderline west={1.2pt}{0pt}{accent!70},colback=atlasink!2.5,parbox=false,
+  fontupper=\small}
 
 % ---------------------------------------------------------------- schema boxes
 \newtcolorbox{trigger}{enhanced,breakable,sharp corners,boxrule=0pt,frame hidden,
   colback=atlasamber!9,borderline west={3pt}{0pt}{atlasamber},
-  left=10pt,right=8pt,top=6pt,bottom=6pt,before skip=4pt,after skip=10pt,
+  left=9pt,right=6pt,top=4pt,bottom=4pt,before skip=2pt,after skip=6pt,
   before upper={\textsf{\bfseries\color{atlasamber!85!black}Trigger.}\enspace\ignorespaces}}
 \newtcolorbox{confusable}{enhanced,breakable,sharp corners,boxrule=0.4pt,
-  colframe=atlasred!35,colback=atlasred!3,left=9pt,right=8pt,top=6pt,bottom=6pt,
-  before skip=14pt,after skip=6pt,
+  colframe=atlasred!35,colback=atlasred!3,left=8pt,right=6pt,top=4pt,bottom=4pt,
+  before skip=8pt,after skip=4pt,
   before upper={\textsf{\bfseries\color{atlasred}Confusable with.}\enspace\ignorespaces}}
 \newtcolorbox{keyidea}{enhanced,breakable,sharp corners,boxrule=0pt,frame hidden,
-  colback=accent!7,left=12pt,right=12pt,top=6pt,bottom=6pt,halign=center,
-  before skip=8pt,after skip=8pt}
+  colback=accent!7,left=12pt,right=12pt,top=4pt,bottom=4pt,halign=center,
+  before skip=6pt,after skip=6pt}
 
 % ---------------------------------------------------------------- isomorphs
 % Each problem number links to its answer; each answer number links back.
@@ -262,11 +264,11 @@
 \newlist{isomorphs}{enumerate}{1}
 \setlist[isomorphs]{label=\protect\isolabel{\arabic*},ref=\arabic*,
   leftmargin=2.3em,labelwidth=1.7em,labelsep=0.6em,align=right,
-  itemsep=3pt,topsep=4pt}
+  itemsep=1.5pt,topsep=3pt}
 
 % ---------------------------------------------------------------- answer key
 \newenvironment{answerkey}{%
-  \clearpage
+  \needspace{12\baselineskip}%
   \renewcommand{\atlaskicker}{Chapter \thechapter\ \textperiodcentered\ Answer key}%
   \phantomsection\section*{Answers to Isomorphs}%
   \addcontentsline{toc}{section}{\protect\numberline{}Answers to Isomorphs}%
@@ -277,11 +279,11 @@
  {\end{multicols}\endgroup}
 \newenvironment{answerset}[1]{%
   \def\currarch{#1}%
-  \par\addvspace{8pt}\goodbreak
+  \par\addvspace{5pt}\goodbreak
   \noindent{\sffamily\bfseries\color{accent}\ref*{arch:#1}\enspace
     \color{atlasink}\nameref*{arch:#1}}\par\nopagebreak\vspace{2pt}%
   \begin{list}{}{\setlength{\leftmargin}{1.7em}\setlength{\labelwidth}{1.4em}%
-    \setlength{\labelsep}{0.3em}\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}%
+    \setlength{\labelsep}{0.3em}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}%
     \setlength{\topsep}{0pt}}}
  {\end{list}}
 \newcommand{\ans}[1]{\item[\hypertarget{ans:\currarch:#1}{}%
