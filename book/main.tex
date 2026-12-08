@@ -1,0 +1,30 @@
+% ======================================================================
+%  The AMC Archetype Atlas
+%  Build:  latexmk            (see latexmkrc; pdflatex, two+ passes)
+% ======================================================================
+\documentclass[11pt,twoside,openright]{book}
+\usepackage{atlas}
+
+\title{The AMC Archetype Atlas}
+\author{Ayan Acharya}
+\date{2026}
+\hypersetup{pdftitle={The AMC Archetype Atlas},pdfauthor={Ayan Acharya},
+  pdfsubject={A Finite Catalogue of the Patterns That Actually Appear}}
+
+\begin{document}
+
+\frontmatter
+\input{frontmatter/titlepage}
+\input{frontmatter/copyright}
+\tableofcontents
+\input{frontmatter/howto}
+
+\mainmatter
+\include{chapters/counting}
+\include{chapters/number-theory}
+\include{chapters/algebra}
+\include{chapters/geometry}
+\include{chapters/trigonometry}
+\include{chapters/complex}
+
+\end{document}

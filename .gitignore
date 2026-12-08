@@ -1,0 +1,17 @@
+# Copyrighted contest corpus (used only by extscan.py) - never commit
+2023_AMC10_AB_Problems_and_Solutions.pdf
+*AMC*Problems*.pdf
+# Old pandoc build and local LaTeX output
+/amc-archetype-atlas.pdf
+book/amc-archetype-atlas.pdf
+book/build/
+book/site/
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store
+__pycache__/

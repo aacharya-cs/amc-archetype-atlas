@@ -1,0 +1,295 @@
+% ======================================================================
+%  atlas.sty --- book design for "The AMC Archetype Atlas"
+%  Trim 7in x 10in, Libertinus text/math, chapter colour themes,
+%  thumb tabs, and semantic environments for the archetype schema.
+% ======================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{atlas}[2026/11/17 AMC Archetype Atlas design]
+
+% ---------------------------------------------------------------- page
+\RequirePackage[paperwidth=7in,paperheight=10in,
+  inner=0.85in,outer=0.8in,top=0.95in,bottom=0.95in,
+  headheight=14pt,headsep=0.28in,footskip=0.45in]{geometry}
+
+% ---------------------------------------------------------------- fonts
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amsthm}
+\RequirePackage{libertinus}
+\RequirePackage[libertine,vvarbb]{newtxmath}
+\RequirePackage[scaled=0.83]{beramono}
+\RequirePackage[protrusion=true,expansion=true,tracking=true]{microtype}
+\SetTracking{encoding=*,shape=sc}{40}
+\linespread{1.04}
+\frenchspacing
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1.5em
+\raggedbottom
+
+% ---------------------------------------------------------------- colour
+\RequirePackage[dvipsnames]{xcolor}
+\definecolor{atlasink}{HTML}{1A2733}
+\definecolor{atlasblue}{HTML}{1F5C8B}
+\definecolor{atlasteal}{HTML}{0F7B6C}
+\definecolor{atlasamber}{HTML}{B7791F}
+\definecolor{atlasplum}{HTML}{7A3B69}
+\definecolor{atlasgreen}{HTML}{2F7A3D}
+\definecolor{atlasred}{HTML}{B03030}
+\definecolor{atlasgrey}{HTML}{6B7280}
+\colorlet{accent}{atlasblue}
+\newcount\atlasemblemno \atlasemblemno=0
+\newif\ifatlasthumbs \atlasthumbsfalse
+% \chaptertheme{<colour>}{<emblem index 0-5>} --- call just before \chapter
+\newcommand{\chaptertheme}[2]{\colorlet{accent}{#1}\global\atlasemblemno=#2\relax
+  \global\atlasthumbstrue}
+
+% ---------------------------------------------------------------- tools
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,angles,quotes,positioning}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{multicol}
+\RequirePackage{booktabs}
+\RequirePackage{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{fancyhdr}
+\RequirePackage{emptypage}
+\RequirePackage{etoolbox}
+\RequirePackage{pifont}
+\RequirePackage{needspace}
+\RequirePackage{ragged2e}
+\newcommand{\cmark}{\textcolor{atlasgreen}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{atlasred}{\ding{55}}}
+\providecommand{\checkmark}{\cmark}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{1}
+
+% ---------------------------------------------------------------- emblems
+\newcommand{\atlasemblem}[1]{%
+  \begin{tikzpicture}[scale=0.5,baseline=0]
+  \ifcase#1
+    \foreach \r in {0,1,2,3}{\foreach \k in {0,...,\r}{
+        \fill[atlasblue] ({\k-\r/2},{-\r*0.62}) circle (0.13);}}
+  \or
+    \foreach \n/\p in {0/0,1/0,2/1,3/1,4/0,5/1,6/0,7/1}{
+      \ifnum\p=1 \fill[atlasteal] ({\n*0.5-1.75},0) circle (0.16);
+      \else \draw[atlasteal!45] ({\n*0.5-1.75},0) circle (0.13);\fi}
+    \draw[atlasteal!45] (-2.1,0)--(2.1,0);
+  \or
+    \draw[atlasplum,thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x-1.1});
+    \draw[atlasplum!40] (-1.7,0)--(1.7,0);
+    \draw[atlasplum!40] (0,-1.4)--(0,1.5);
+  \or
+    \draw[atlasamber,thick] (0,0) circle (1.35);
+    \draw[atlasamber,thick] (100:1.35)--(215:1.35)--(-25:1.35)--cycle;
+  \or
+    \draw[atlasgreen,thick,domain=-1.8:1.8,samples=80] plot (\x,{1.05*sin(\x*100)});
+    \draw[atlasgreen!40] (-2,0)--(2,0);
+  \or
+    \draw[atlasred!55,thick] (0,0) circle (1.3);
+    \draw[atlasred!30] (-1.6,0)--(1.6,0);
+    \draw[atlasred!30] (0,-1.5)--(0,1.5);
+    \foreach \k in {0,...,4}{\fill[atlasred] ({72*\k}:1.3) circle (0.15);}
+  \fi
+  \end{tikzpicture}}
+\newcommand{\atlastile}[3][2.1cm]{% [size]{colour}{emblem}
+  \begin{tikzpicture}
+    \node[rounded corners=4pt, fill=#2!10, draw=#2!45, line width=0.7pt,
+      inner sep=1pt, minimum width=#1, minimum height=#1]
+      {\scalebox{0.85}{\atlasemblem{#3}}};
+  \end{tikzpicture}}
+\newcommand{\atlasspecrule}[1]{%
+  \begin{tikzpicture}
+    \foreach \i/\c in {0/atlasblue,1/atlasteal,2/atlasplum,3/atlasamber,4/atlasgreen,5/atlasred}{
+      \fill[\c] ({\i*#1/6},0) rectangle ({(\i+1)*#1/6},0.08);}
+  \end{tikzpicture}}
+
+% ---------------------------------------------------------------- chapter
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\color{atlasink}}
+  {\atlaschapterlabel}
+  {14pt}
+  {\fontsize{30}{34}\selectfont\bfseries\raggedright}
+  [\vspace{8pt}{\color{accent}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{-12pt}{20pt}
+\newcommand{\atlaschapterlabel}{%
+  \begin{minipage}[b]{0.6\textwidth}
+    {\large\scshape\color{accent}chapter}\par\vspace{2pt}
+    {\fontsize{60}{60}\selectfont\bfseries\color{accent}\thechapter}
+  \end{minipage}\hfill
+  \atlastile[2.4cm]{accent}{\the\atlasemblemno}}
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\sffamily\color{atlasink}}{}{0pt}
+  {\fontsize{28}{32}\selectfont\bfseries\raggedright}
+  [\vspace{8pt}{\color{accent}\titlerule[1.2pt]}]
+\titlespacing*{name=\chapter,numberless}{0pt}{20pt}{24pt}
+
+\newcommand{\chapterlead}[1]{%
+  {\noindent\large\itshape\color{accent!80!black}#1\par}\vspace{1.2em}}
+
+% unnumbered chapter in front/back matter, with toc entry and headers
+\newcommand{\frontchapter}[1]{%
+  \chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+
+% ---------------------------------------------------------------- sections
+\newcommand{\atlaskicker}{}
+\titleformat{\section}[display]
+  {\normalfont\sffamily\color{atlasink}}
+  {\small\bfseries\color{accent}\MakeUppercase{Archetype}\enspace\thesection}
+  {2pt}{\LARGE\bfseries\raggedright}
+  [\vspace{3pt}{\color{accent!60}\titlerule[0.6pt]}]
+\titleformat{name=\section,numberless}[display]
+  {\normalfont\sffamily\color{atlasink}}
+  {\small\bfseries\color{accent}\MakeUppercase{\atlaskicker}}
+  {2pt}{\LARGE\bfseries\raggedright}
+  [\vspace{3pt}{\color{accent!60}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{6pt}{14pt}
+\titlespacing*{name=\section,numberless}{0pt}{6pt}{14pt}
+
+\titleformat{\subsection}[hang]
+  {\normalfont\sffamily\bfseries\color{accent}}{}{0pt}{\atlasruledhead}
+\newcommand{\atlasruledhead}[1]{\MakeUppercase{#1}\enspace
+  {\color{accent!30}\leaders\hrule height 0.5pt\hfill\kern0pt}}
+\titlespacing*{\subsection}{0pt}{16pt}{6pt}
+\pretocmd{\subsection}{\needspace{6\baselineskip}}{}{}
+\titleformat{\subsubsection}[runin]
+  {\normalfont\sffamily\bfseries\color{atlasink}}{}{0pt}{}[.]
+\titlespacing*{\subsubsection}{0pt}{8pt}{0.6em}
+
+% \archetype{key}{Title}: one archetype, on its own page.
+\newcommand{\currarch}{}
+\newcommand{\archetype}[2]{%
+  \clearpage
+  \section{#2}\label{arch:#1}%
+  \gdef\currarch{#1}}
+\newcommand{\foundations}{%
+  \clearpage\renewcommand{\atlaskicker}{Chapter \thechapter\ \textperiodcentered\ Groundwork}%
+  \phantomsection\section*{Foundations}\addcontentsline{toc}{section}{\protect\numberline{}Foundations}%
+  \markright{Foundations}}
+\newcommand{\beyondtheamc}[1]{%
+  \clearpage\renewcommand{\atlaskicker}{Beyond the AMC \textperiodcentered\ olympiad bridge}%
+  \phantomsection\section*{#1}\addcontentsline{toc}{section}{\protect\numberline{}Beyond the AMC: #1}%
+  \markright{Beyond the AMC}}
+
+% ---------------------------------------------------------------- headers
+\newcommand{\atlasthumb}[1]{% #1 = L or R
+  \ifatlasthumbs\begin{tikzpicture}[remember picture,overlay]
+    \pgfmathsetmacro{\y}{1.6+\thechapter*1.15}
+    \if#1R
+      \fill[accent] ([yshift=-\y cm]current page.north east) ++(-0.42,0)
+        rectangle ++(0.6,-1.0);
+      \node[white,font=\sffamily\bfseries\small] at
+        ([xshift=-0.21cm,yshift=-\y cm-0.5cm]current page.north east) {\thechapter};
+    \else
+      \fill[accent] ([yshift=-\y cm]current page.north west) ++(-0.2,0)
+        rectangle ++(0.62,-1.0);
+      \node[white,font=\sffamily\bfseries\small] at
+        ([xshift=0.21cm,yshift=-\y cm-0.5cm]current page.north west) {\thechapter};
+    \fi
+  \end{tikzpicture}\fi}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\enspace #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
+\fancyhead[LE]{\atlasthumb{L}\sffamily\small\bfseries\color{accent}\thepage
+  \quad\mdseries\color{atlasgrey}\nouppercase{\leftmark}}
+\fancyhead[RO]{\atlasthumb{R}\sffamily\small\color{atlasgrey}\nouppercase{\rightmark}
+  \quad\bfseries\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}%
+  \fancyfoot[C]{\sffamily\small\color{atlasgrey}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+
+% ---------------------------------------------------------------- toc
+\titlecontents{chapter}[2.2em]
+  {\addvspace{9pt}\sffamily\bfseries\color{atlasink}}
+  {\contentslabel{2.2em}}{\hspace*{-2.2em}}
+  {\hfill\contentspage}[\addvspace{2pt}]
+\titlecontents{section}[5.0em]
+  {\small}{\contentslabel{2.8em}}{}
+  {\titlerule*[0.6pc]{.}\contentspage}
+
+% ---------------------------------------------------------------- theorems
+\newtheoremstyle{atlasplain}{2pt}{2pt}{\itshape}{0pt}{\sffamily\bfseries\color{atlasblue}}{.}{0.5em}{}
+\newtheoremstyle{atlasdefn}{2pt}{2pt}{\normalfont}{0pt}{\sffamily\bfseries\color{atlasteal}}{.}{0.5em}{}
+\newtheoremstyle{atlasexam}{2pt}{2pt}{\normalfont}{0pt}{\sffamily\bfseries\color{accent}}{.}{0.5em}{}
+\theoremstyle{atlasplain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{atlasdefn}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{atlasexam}
+\newtheorem{example}{Example}[section]
+\renewcommand{\qedsymbol}{\textcolor{accent}{\ensuremath{\blacksquare}}}
+
+\tcbset{atlasbar/.style={enhanced jigsaw,breakable,sharp corners,boxrule=0pt,frame hidden,
+  left=9pt,right=6pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  borderline west={2pt}{0pt}{#1},colback=#1!5,parbox=false}}
+\tcolorboxenvironment{theorem}{atlasbar=atlasblue}
+\tcolorboxenvironment{lemma}{atlasbar=atlasblue}
+\tcolorboxenvironment{proposition}{atlasbar=atlasblue}
+\tcolorboxenvironment{corollary}{atlasbar=atlasblue}
+\tcolorboxenvironment{definition}{atlasbar=atlasteal}
+\tcolorboxenvironment{example}{enhanced jigsaw,breakable,sharp corners,boxrule=0pt,
+  frame hidden,left=9pt,right=6pt,top=5pt,bottom=5pt,before skip=9pt,after skip=9pt,
+  borderline west={1.2pt}{0pt}{accent!70},colback=atlasink!2.5,parbox=false}
+
+% ---------------------------------------------------------------- schema boxes
+\newtcolorbox{trigger}{enhanced,breakable,sharp corners,boxrule=0pt,frame hidden,
+  colback=atlasamber!9,borderline west={3pt}{0pt}{atlasamber},
+  left=10pt,right=8pt,top=6pt,bottom=6pt,before skip=4pt,after skip=10pt,
+  before upper={\textsf{\bfseries\color{atlasamber!85!black}Trigger.}\enspace\ignorespaces}}
+\newtcolorbox{confusable}{enhanced,breakable,sharp corners,boxrule=0.4pt,
+  colframe=atlasred!35,colback=atlasred!3,left=9pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=14pt,after skip=6pt,
+  before upper={\textsf{\bfseries\color{atlasred}Confusable with.}\enspace\ignorespaces}}
+\newtcolorbox{keyidea}{enhanced,breakable,sharp corners,boxrule=0pt,frame hidden,
+  colback=accent!7,left=12pt,right=12pt,top=6pt,bottom=6pt,halign=center,
+  before skip=8pt,after skip=8pt}
+
+% ---------------------------------------------------------------- isomorphs
+% Each problem number links to its answer; each answer number links back.
+\newcommand{\isolabel}[1]{\hypertarget{iso:\currarch:#1}{}%
+  \hyperlink{ans:\currarch:#1}{\textsf{\bfseries\color{accent}#1}}}
+\newlist{isomorphs}{enumerate}{1}
+\setlist[isomorphs]{label=\protect\isolabel{\arabic*},ref=\arabic*,
+  leftmargin=2.3em,labelwidth=1.7em,labelsep=0.6em,align=right,
+  itemsep=3pt,topsep=4pt}
+
+% ---------------------------------------------------------------- answer key
+\newenvironment{answerkey}{%
+  \clearpage
+  \renewcommand{\atlaskicker}{Chapter \thechapter\ \textperiodcentered\ Answer key}%
+  \phantomsection\section*{Answers to Isomorphs}%
+  \addcontentsline{toc}{section}{\protect\numberline{}Answers to Isomorphs}%
+  \markright{Answers to Isomorphs}%
+  \begingroup\small\setlength{\columnsep}{1.6em}\setlength{\columnseprule}{0.3pt}%
+  \renewcommand{\columnseprulecolor}{\color{accent!25}}%
+  \raggedcolumns\begin{multicols}{2}\RaggedRight}
+ {\end{multicols}\endgroup}
+\newenvironment{answerset}[1]{%
+  \def\currarch{#1}%
+  \par\addvspace{8pt}\goodbreak
+  \noindent{\sffamily\bfseries\color{accent}\ref*{arch:#1}\enspace
+    \color{atlasink}\nameref*{arch:#1}}\par\nopagebreak\vspace{2pt}%
+  \begin{list}{}{\setlength{\leftmargin}{1.7em}\setlength{\labelwidth}{1.4em}%
+    \setlength{\labelsep}{0.3em}\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}%
+    \setlength{\topsep}{0pt}}}
+ {\end{list}}
+\newcommand{\ans}[1]{\item[\hypertarget{ans:\currarch:#1}{}%
+  \hyperlink{iso:\currarch:#1}{\textsf{\bfseries\color{accent}#1}}]}
+
+% ---------------------------------------------------------------- links
+\RequirePackage[hidelinks,bookmarksnumbered,bookmarksopen,
+  pdfdisplaydoctitle,unicode]{hyperref}
+\RequirePackage{bookmark}
+
+\endinput

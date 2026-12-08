@@ -1,0 +1,240 @@
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes,positioning}
+\usepackage{mdframed}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{newunicodechar}
+\definecolor{atlasink}{HTML}{1A2733}
+\definecolor{atlasblue}{HTML}{1F5C8B}
+\definecolor{atlasteal}{HTML}{0F7B6C}
+\definecolor{atlasamber}{HTML}{B7791F}
+\definecolor{atlasplum}{HTML}{7A3B69}
+\definecolor{atlasgreen}{HTML}{2F7A3D}
+\definecolor{atlasred}{HTML}{B03030}
+\definecolor{atlasgrey}{HTML}{6B7280}
+\newunicodechar{✓}{\ensuremath{\textcolor{atlasgreen}{\checkmark}}}
+\newunicodechar{✗}{\ensuremath{\textcolor{atlasred}{\times}}}
+\newunicodechar{×}{\ensuremath{\times}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{²}{\ensuremath{^{2}}}
+\newtheoremstyle{atlasplain}{9pt}{9pt}{\itshape}{0pt}{\bfseries\color{atlasblue}}{.}{ }{}
+\newtheoremstyle{atlasdefn}{9pt}{9pt}{\normalfont}{0pt}{\bfseries\color{atlasteal}}{.}{ }{}
+\newtheoremstyle{atlasexam}{9pt}{9pt}{\normalfont}{0pt}{\bfseries\color{atlasplum}}{.}{ }{}
+\theoremstyle{atlasplain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{atlasdefn}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{atlasexam}
+\newtheorem{example}{Example}[section]
+\mdfdefinestyle{atlasthm}{topline=false,bottomline=false,rightline=false,leftline=true,
+  linewidth=2pt,linecolor=atlasblue,backgroundcolor=atlasblue!4,
+  innerleftmargin=9pt,innerrightmargin=5pt,innertopmargin=5pt,innerbottommargin=5pt,
+  skipabove=8pt,skipbelow=8pt,nobreak=false}
+\mdfdefinestyle{atlasdef}{topline=false,bottomline=false,rightline=false,leftline=true,
+  linewidth=2pt,linecolor=atlasteal,backgroundcolor=atlasteal!4,
+  innerleftmargin=9pt,innerrightmargin=5pt,innertopmargin=5pt,innerbottommargin=5pt,
+  skipabove=8pt,skipbelow=8pt,nobreak=false}
+\mdfdefinestyle{atlasex}{topline=false,bottomline=false,rightline=false,leftline=true,
+  linewidth=2pt,linecolor=atlasplum!70,backgroundcolor=atlasplum!3,
+  innerleftmargin=9pt,innerrightmargin=5pt,innertopmargin=5pt,innerbottommargin=5pt,
+  skipabove=8pt,skipbelow=8pt,nobreak=false}
+\surroundwithmdframed[style=atlasthm]{theorem}
+\surroundwithmdframed[style=atlasthm]{lemma}
+\surroundwithmdframed[style=atlasthm]{proposition}
+\surroundwithmdframed[style=atlasthm]{corollary}
+\surroundwithmdframed[style=atlasdef]{definition}
+\surroundwithmdframed[style=atlasex]{example}
+\newenvironment{trigger}{%
+  \begin{mdframed}[topline=false,bottomline=false,rightline=false,leftline=true,
+    linewidth=2pt,linecolor=atlasamber,backgroundcolor=atlasamber!8,
+    innerleftmargin=9pt,innerrightmargin=5pt,innertopmargin=5pt,innerbottommargin=5pt,
+    skipabove=8pt,skipbelow=8pt]\textbf{\color{atlasamber}Trigger.}\ }{\end{mdframed}}
+\renewcommand{\qedsymbol}{\textcolor{atlasblue}{\ensuremath{\blacksquare}}}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{atlasink}}
+  {\filleft\Large\color{atlasblue}\MakeUppercase{\chaptertitlename}\ \Huge\thechapter}
+  {1.5ex}
+  {\color{atlasblue}\titlerule[1.2pt]\vspace{1.8ex}\filright\color{atlasink}}
+  [\vspace{0.8ex}{\color{atlasblue}\titlerule[0.5pt]}]
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{atlasink}}{\color{atlasblue}\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{atlasblue!85!black}}{\thesubsection}{0.6em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{atlasgrey}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{atlasgrey}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{atlasblue!35}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\small\color{atlasgrey}\thepage}\renewcommand{\headrulewidth}{0pt}}
+\AtBeginDocument{\hypersetup{colorlinks=true,linkcolor=atlasblue,urlcolor=atlasblue,
+  citecolor=atlasblue,bookmarksnumbered=true}}
+
+% ============================================================
+%  Title page + copyright page
+%  Overrides pandoc's \maketitle. Uses \@title/\@author/\@date
+%  so the YAML metadata stays the single source of truth.
+% ============================================================
+\usepackage{eso-pic}
+
+\newcommand{\atlasemblem}[1]{%
+  \begin{tikzpicture}[scale=0.5,baseline=0]
+  \ifcase#1
+    % 0: Counting -- Pascal's triangle
+    \foreach \r in {0,1,2,3}{
+      \foreach \k in {0,...,\r}{
+        \fill[atlasblue] ({\k-\r/2},{-\r*0.62}) circle (0.13);}}
+  \or
+    % 1: Number Theory -- integers with the primes marked
+    \foreach \n/\p in {0/0,1/0,2/1,3/1,4/0,5/1,6/0,7/1}{
+      \ifnum\p=1 \fill[atlasteal] ({\n*0.5-1.75},0) circle (0.16);
+      \else \draw[atlasteal!45] ({\n*0.5-1.75},0) circle (0.13);\fi}
+    \draw[atlasteal!45] (-2.1,0)--(2.1,0);
+  \or
+    % 2: Algebra -- a parabola
+    \draw[atlasplum,thick,domain=-1.5:1.5,samples=60] plot (\x,{\x*\x-1.1});
+    \draw[atlasplum!40] (-1.7,0)--(1.7,0);
+    \draw[atlasplum!40] (0,-1.4)--(0,1.5);
+  \or
+    % 3: Geometry -- triangle inscribed in a circle
+    \draw[atlasamber,thick] (0,0) circle (1.35);
+    \draw[atlasamber,thick] (100:1.35)--(215:1.35)--(-25:1.35)--cycle;
+  \or
+    % 4: Trigonometry -- a sine wave
+    \draw[atlasgreen,thick,domain=-1.8:1.8,samples=80] plot (\x,{1.05*sin(\x*100)});
+    \draw[atlasgreen!40] (-2,0)--(2,0);
+  \or
+    % 5: Complex -- the fifth roots of unity
+    \draw[atlasred!55,thick] (0,0) circle (1.3);
+    \draw[atlasred!30] (-1.6,0)--(1.6,0);
+    \draw[atlasred!30] (0,-1.5)--(0,1.5);
+    \foreach \k in {0,...,4}{\fill[atlasred] ({72*\k}:1.3) circle (0.15);}
+  \fi
+  \end{tikzpicture}}
+
+\newcommand{\atlasbleedbands}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \foreach \i/\c in {0/atlasblue,1/atlasteal,2/atlasplum,3/atlasamber,4/atlasgreen,5/atlasred}{
+      \fill[\c] ([xshift={\i*0.166667\paperwidth}]current page.north west)
+        rectangle ([xshift={(\i+1)*0.166667\paperwidth},yshift=-1.15cm]current page.north west);
+      \fill[\c] ([xshift={\i*0.166667\paperwidth}]current page.south west)
+        rectangle ([xshift={(\i+1)*0.166667\paperwidth},yshift=1.15cm]current page.south west);
+    }
+    \fill[atlasblue!4] ([yshift=-1.15cm]current page.north west)
+      rectangle ([yshift=1.15cm]current page.south east);
+  \end{tikzpicture}}
+
+\newcommand{\atlasspecrule}[1]{%
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \foreach \i/\c in {0/atlasblue,1/atlasteal,2/atlasplum,3/atlasamber,4/atlasgreen,5/atlasred}{
+      \fill[\c] ({\i*#1/6},0) rectangle ({(\i+1)*#1/6},0.1);}
+  \end{tikzpicture}}
+
+\newcommand{\atlastile}[2]{%
+  \begin{tikzpicture}
+    \node[rounded corners=4pt, fill=#1!12, draw=#1!45, line width=0.7pt,
+          inner sep=1pt, minimum width=2.45cm, minimum height=2.45cm] {\atlasemblem{#2}};
+  \end{tikzpicture}}
+
+\makeatletter
+\renewcommand{\maketitle}{%
+\begin{titlepage}
+\thispagestyle{empty}
+\atlasbleedbands
+\centering
+\vspace*{1.7cm}
+
+{\fontsize{42}{48}\selectfont\bfseries\color{atlasink} The AMC\par}
+\vspace{0.12cm}
+{\fontsize{42}{48}\selectfont\bfseries\color{atlasblue} Archetype Atlas\par}
+
+\vspace{0.85cm}
+\atlasspecrule{11.4}
+
+\vspace{0.85cm}
+{\large\itshape\color{atlasblue!80!black} A Finite Catalogue of the Patterns\\[2pt] That Actually Appear\par}
+
+\vspace{1.35cm}
+
+\makebox[\textwidth][c]{%
+  \atlastile{atlasblue}{0}\hfill\atlastile{atlasteal}{1}\hfill\atlastile{atlasplum}{2}\hfill
+  \atlastile{atlasamber}{3}\hfill\atlastile{atlasgreen}{4}\hfill\atlastile{atlasred}{5}}
+
+\vspace{0.55cm}
+{\footnotesize\bfseries%
+ \textcolor{atlasblue}{Counting}\;\raisebox{0.5pt}{\tiny\textcolor{atlasink!35}{$\bullet$}}\;
+ \textcolor{atlasteal}{Number Theory}\;\raisebox{0.5pt}{\tiny\textcolor{atlasink!35}{$\bullet$}}\;
+ \textcolor{atlasplum}{Algebra}\;\raisebox{0.5pt}{\tiny\textcolor{atlasink!35}{$\bullet$}}\;
+ \textcolor{atlasamber}{Geometry}\;\raisebox{0.5pt}{\tiny\textcolor{atlasink!35}{$\bullet$}}\;
+ \textcolor{atlasgreen}{Trigonometry}\;\raisebox{0.5pt}{\tiny\textcolor{atlasink!35}{$\bullet$}}\;
+ \textcolor{atlasred}{Complex Numbers}\par}
+
+\vfill
+
+{\Large\color{atlasblue}\bfseries\@author\par}
+\vspace{0.3cm}
+{\color{atlasink!55}\@date\par}
+\vspace{1.3cm}
+\end{titlepage}
+
+% ---------------- copyright page ----------------
+\thispagestyle{empty}
+\null\vspace{2cm}
+\begingroup
+\footnotesize\raggedright
+\setlength{\parskip}{0.62em}
+\noindent\textcolor{atlasblue}{\rule{\textwidth}{1pt}}\par
+\vspace{0.6em}
+
+\textbf{The AMC Archetype Atlas}\\
+\emph{A Finite Catalogue of the Patterns That Actually Appear}
+
+Copyright \textcopyright{} \@date{} \@author. All rights reserved.
+
+No part of this book may be reproduced, distributed, or transmitted in any form or by any
+means without the prior written permission of the author, except for brief quotations
+embodied in reviews and certain other non-commercial uses permitted by copyright law.
+
+First edition, \@date.
+
+\textbf{Trademarks and non-affiliation.} AMC, AMC 8, AMC 10, AMC 12, AIME, and USA(J)MO
+are trademarks of the Mathematical Association of America. IMO refers to the International
+Mathematical Olympiad. This book is an independent work. It is \emph{not} affiliated with,
+authorized by, endorsed by, or sponsored by the Mathematical Association of America or by
+any olympiad organizing body, and neither has reviewed or approved its contents. All
+trademarks are the property of their respective owners and are used here only to identify
+the contests the book prepares a reader for.
+
+\textbf{No competition problem is reproduced in this book.} Every problem in the Isomorphs
+sections was written for this volume. Where a well-known result or a famous competition
+problem is discussed --- for instance the sixth problem of the 1988 International
+Mathematical Olympiad, in the Number Theory chapter --- its mathematical content is stated
+in the author's own words and attributed to its source. Mathematical facts are not
+copyrightable; expositions of them are, and the exposition here is original.
+
+\textbf{On correctness.} Every numerical answer and every proof in this book was checked,
+and many errors were found and fixed in the checking. Some certainly remain. They are the
+author's own, and corrections are welcome.
+
+\textbf{Scope.} The claim that the archetypes are exhaustive is an estimate, not a measured
+statistic; the front matter says so at greater length. The two sections marked
+\emph{Beyond the AMC} are a bridge to olympiad material and are explicitly not covered by
+the book's central claim.
+
+Typeset by the author in \LaTeX{} with Ti\emph{k}Z.
+
+\vspace{0.6em}
+\noindent\textcolor{atlasblue}{\rule{\textwidth}{1pt}}
+\endgroup
+\clearpage
+}
+\makeatother
