@@ -4,7 +4,14 @@
 recognition trainer. 85 archetypes across six chapters (Counting and Probability, Number
 Theory, Algebra, Geometry, Trigonometry, Complex Numbers), each with a trigger, theory,
 worked examples, 30+ original practice problems ("isomorphs") and a confusable-with note,
-plus a hyperlinked answer key: 2,621 problems in all, every answer code-verified.
+plus a hyperlinked answer key: 2,706 problems in all, every answer code-verified.
+
+Each archetype also lists where it has appeared on recent contests (**Seen on the AMC**:
+citations linked to the AoPS Wiki, never the problem text), and 85 original **companion
+problems** accompany specific recent AMC 10 problems. The classification of the 2023-2025
+AMC 10 A/B papers, the companion problems and their verification scripts are in
+[`data/amc-classification.json`](data/amc-classification.json); `tools/amc_integrate.py`
+merges them into the chapters (re-run it after adding more papers).
 
 **Read online:** https://aacharya-cs.github.io/amc-archetype-atlas/AMC-Archetype-Atlas.pdf (opens in the browser)<br>
 **Download:** https://github.com/aacharya-cs/amc-archetype-atlas/releases/latest/download/AMC-Archetype-Atlas.pdf

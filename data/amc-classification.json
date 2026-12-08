@@ -1,0 +1,2123 @@
+{
+ "note": "Archetype labels for the 2023-2025 AMC 10 A/B papers (problems are cited by number only; no contest text is stored here) and the original companion problems written for the book, each with its verification script. 'review' is the outcome of an independent originality review against the source problem (TOO_CLOSE drafts were replaced); 'dropped' entries are excluded from the book.",
+ "papers": [
+  {
+   "paper": "2023AMC10A",
+   "problems": [
+    {
+     "n": 1,
+     "archetype": "rate-time-distance-and-work",
+     "secondary": null,
+     "confidence": "high",
+     "why": "two travellers approaching each other; closing speed"
+    },
+    {
+     "n": 2,
+     "archetype": null,
+     "secondary": null,
+     "confidence": "high",
+     "why": "a single linear equation from a word statement"
+    },
+    {
+     "n": 3,
+     "archetype": null,
+     "secondary": "prime-factorization-divisor-count-divisor-sum",
+     "confidence": "medium",
+     "why": "squares divisible by 5 must be multiples of 25; simple count"
+    },
+    {
+     "n": 4,
+     "archetype": null,
+     "secondary": null,
+     "confidence": "high",
+     "why": "polygon inequality: longest side less than sum of others"
+    },
+    {
+     "n": 5,
+     "archetype": null,
+     "secondary": "prime-factorization-divisor-count-divisor-sum",
+     "confidence": "medium",
+     "why": "regroup prime powers into a power of ten times a small factor"
+    },
+    {
+     "n": 6,
+     "archetype": null,
+     "secondary": "bijection-and-symmetry",
+     "confidence": "medium",
+     "why": "double counting: each vertex contributes a fixed number of times"
+    },
+    {
+     "n": 7,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": "probability-as-ratio-uniform-sample-space",
+     "confidence": "medium",
+     "why": "casework on how the running total reaches 3 (one, two or three rolls)"
+    },
+    {
+     "n": 8,
+     "archetype": null,
+     "secondary": "lines-and-circles-in-coordinates",
+     "confidence": "medium",
+     "why": "linear interpolation between two given points"
+    },
+    {
+     "n": 9,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": null,
+     "confidence": "medium",
+     "why": "parity of digit counts forces casework on month and day"
+    },
+    {
+     "n": 10,
+     "archetype": "mixtures-and-weighted-averages",
+     "secondary": null,
+     "confidence": "medium",
+     "why": "how adding scores shifts a mean; set up two equations in count and mean"
+    },
+    {
+     "n": 11,
+     "archetype": "the-pythagorean-theorem-and-triples",
+     "secondary": "systems-with-symmetry",
+     "confidence": "medium",
+     "why": "legs sum to outer side, hypotenuse squared is inner area"
+    },
+    {
+     "n": 12,
+     "archetype": "divisibility-rules-and-digit-sums",
+     "secondary": null,
+     "confidence": "medium",
+     "why": "reversal divisible by 5 fixes the leading digit; count multiples of 7"
+    },
+    {
+     "n": 13,
+     "archetype": "the-law-of-sines",
+     "secondary": "circles-the-inscribed-angle-theorem",
+     "confidence": "medium",
+     "why": "fixed chord with fixed viewing angle: locus is an arc; max distance is the diameter"
+    },
+    {
+     "n": 14,
+     "archetype": "conditional-probability",
+     "secondary": "prime-factorization-divisor-count-divisor-sum",
+     "confidence": "medium",
+     "why": "two-stage random choice; condition on the first number"
+    },
+    {
+     "n": 15,
+     "archetype": "arithmetic-sequences-and-series",
+     "secondary": null,
+     "confidence": "high",
+     "why": "annulus areas form an arithmetic progression"
+    },
+    {
+     "n": 16,
+     "archetype": "combinations-and-selection",
+     "secondary": "percent-change-and-successive-multipliers",
+     "confidence": "medium",
+     "why": "round-robin game count C(n,2) split between groups, with a feasibility bound"
+    },
+    {
+     "n": 17,
+     "archetype": "the-pythagorean-theorem-and-triples",
+     "secondary": null,
+     "confidence": "high",
+     "why": "integer right triangles inside a rectangle force Pythagorean triples"
+    },
+    {
+     "n": 18,
+     "archetype": null,
+     "secondary": "solids-volume-surface-area-diagonals",
+     "confidence": "medium",
+     "why": "edge double counting plus Euler's formula (not in the sheet)"
+    },
+    {
+     "n": 19,
+     "archetype": "lines-and-circles-in-coordinates",
+     "secondary": "complex-multiplication-as-rotation",
+     "confidence": "medium",
+     "why": "rotation center lies on perpendicular bisectors of AA' and BB'"
+    },
+    {
+     "n": 20,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": "the-multiplication-principle-and-constrained-slots",
+     "confidence": "medium",
+     "why": "casework on the center color; constraints then nearly force the rest"
+    },
+    {
+     "n": 21,
+     "archetype": "polynomial-roots-remainder-and-factor-theorems",
+     "secondary": "vieta-s-formulas",
+     "confidence": "high",
+     "why": "translate shifted/scaled root conditions to roots and a value of P"
+    },
+    {
+     "n": 22,
+     "archetype": "tangents-radii-and-tangent-lengths",
+     "secondary": "the-pythagorean-theorem-and-triples",
+     "confidence": "medium",
+     "why": "internal/external tangency gives center distances as radius sums/differences"
+    },
+    {
+     "n": 23,
+     "archetype": "simon-s-favorite-factoring-trick",
+     "secondary": "clever-factoring",
+     "confidence": "medium",
+     "why": "a-b=d gives 4N+d^2 a square; two squares differing by 129 factor"
+    },
+    {
+     "n": 24,
+     "archetype": "regular-polygons-and-decomposition",
+     "secondary": "special-right-triangles",
+     "confidence": "medium",
+     "why": "decompose a hexagonal frame and blocks into equilateral pieces"
+    },
+    {
+     "n": 25,
+     "archetype": "bijection-and-symmetry",
+     "secondary": "probability-as-ratio-uniform-sample-space",
+     "confidence": "medium",
+     "why": "swap symmetry: P(>) = P(<) = (1 - P(=))/2"
+    }
+   ],
+   "models": [
+    {
+     "source": 7,
+     "archetype": "casework-on-a-pivot-variable",
+     "question": "A clerk sells $1$-cent and $2$-cent stamps. In how many ways can a customer buy at least one stamp of each kind while spending at most $20$ cents, if stamps of the same value are indistinguishable?",
+     "answer": "90",
+     "note": "Casework on the number of 2-cent stamps.",
+     "check": "print(sum(1 for x in range(1,21) for y in range(1,11) if x+2*y<=20))",
+     "check_output": "90",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 9,
+     "archetype": "casework-on-a-pivot-variable",
+     "question": "A 24-hour clock shows the time as four digits $HHMM$, from $0000$ through $2359$ (so $7{:}45$ appears as $0745$). For how many of the $1440$ minutes in a day are the four digits shown in strictly increasing order from left to right?",
+     "answer": "87",
+     "note": "Case on the hour digits; count valid minute pairs above them.",
+     "check": "c=0\nfor h in range(24):\n    for m in range(60):\n        s=f\"{h:02d}{m:02d}\"\n        if all(s[i]<s[i+1] for i in range(3)): c+=1\nprint(c)",
+     "check_output": "87",
+     "review": "OK"
+    },
+    {
+     "source": 10,
+     "archetype": "mixtures-and-weighted-averages",
+     "question": "A chemist has $30$ liters of a $20\\%$ salt solution. How many liters of a $50\\%$ salt solution must she add to obtain a $32\\%$ salt solution?",
+     "answer": "20",
+     "note": "Balance total salt before and after mixing.",
+     "check": "from fractions import Fraction as F\nprint([x for x in range(0,201) if F(30*20+50*x,100)==F(32,100)*(30+x)])",
+     "check_output": "[20]",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 11,
+     "archetype": "the-pythagorean-theorem-and-triples",
+     "question": "A $25$-foot ladder leans against a vertical wall with its foot $7$ feet from the wall. If the foot slides $8$ feet farther from the wall, how many feet does the top of the ladder slide down?",
+     "answer": "4",
+     "note": "Two right triangles sharing hypotenuse 25.",
+     "check": "import math\nprint(math.isqrt(625-49) - math.isqrt(625-225), (625-49)**0.5 - (625-225)**0.5)",
+     "check_output": "4 4.0",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 12,
+     "archetype": "divisibility-rules-and-digit-sums",
+     "question": "The five-digit number $4a7b2$ has digits $a$ and $b$. For how many ordered pairs $(a,b)$ is this number divisible by $36$?",
+     "answer": "6",
+     "note": "Divisibility by 4 and by 9 combined.",
+     "check": "print(sum(1 for a in range(10) for b in range(10) if int(f\"4{a}7{b}2\")%36==0))",
+     "check_output": "6",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 13,
+     "archetype": "the-law-of-sines",
+     "question": "In triangle $ABC$, $\\angle A=30^\\circ$, $\\angle B=45^\\circ$, and $BC=8$. What is the length of $AC$?",
+     "answer": "8\\sqrt{2}",
+     "note": "Direct law of sines, no optimization.",
+     "check": "import sympy as sp\nprint(sp.nsimplify(sp.simplify(8*sp.sin(sp.pi/4)/sp.sin(sp.pi/6))))",
+     "check_output": "8*sqrt(2)",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 14,
+     "archetype": "conditional-probability",
+     "question": "A fair six-sided die is rolled, and then a fair coin is flipped as many times as the number shown on the die. What is the probability that exactly two of the coin flips come up heads?",
+     "answer": "\\frac{33}{128}",
+     "note": "Condition on the roll: $\\frac{1}{6}\\sum_{n}\\binom{n}{2}2^{-n}$.",
+     "check": "from fractions import Fraction\nfrom itertools import product\ntot=Fraction(0)\nfor d in range(1,7):\n    for flips in product([0,1],repeat=d):\n        if sum(flips)==2: tot+=Fraction(1,6)*Fraction(1,2**d)\nprint(tot)",
+     "check_output": "33/128",
+     "review": "OK"
+    },
+    {
+     "source": 15,
+     "archetype": "arithmetic-sequences-and-series",
+     "question": "An auditorium has $12$ seats in its front row, and each row behind it has $3$ more seats than the row in front of it. What is the smallest number of rows the auditorium must have in order to seat at least $1000$ people?",
+     "answer": "23",
+     "note": "$\\frac{n}{2}\\left(24+3(n-1)\\right)\\ge 1000$.",
+     "check": "tot=0;n=0\nwhile tot<1000:\n    n+=1; tot+=12+3*(n-1)\nprint(n,tot)",
+     "check_output": "23 1035",
+     "review": "OK"
+    },
+    {
+     "source": 16,
+     "archetype": "combinations-and-selection",
+     "question": "A committee of $4$ is chosen from $6$ juniors and $5$ seniors. How many committees contain at least one junior and at least one senior?",
+     "answer": "310",
+     "note": "Complementary counting on committees.",
+     "check": "from itertools import combinations\nP = ['J']*6+['S']*5\nprint(sum(1 for c in combinations(range(11),4) if len({P[i] for i in c})==2))",
+     "check_output": "310",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 17,
+     "archetype": "the-pythagorean-theorem-and-triples",
+     "question": "How many right triangles with integer side lengths have a leg of length $15$?",
+     "answer": "4",
+     "note": "Factor $c^2-b^2=225$.",
+     "check": "import math\nT=[(15,b,math.isqrt(225+b*b)) for b in range(1,500) if math.isqrt(225+b*b)**2==225+b*b]\nprint(T, len(T))",
+     "check_output": "[(15, 8, 17), (15, 20, 25), (15, 36, 39), (15, 112, 113)] 4",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 19,
+     "archetype": "lines-and-circles-in-coordinates",
+     "question": "A circle passes through the points $(0,0)$, $(8,0)$, and $(2,6)$. What are the coordinates of its center?",
+     "answer": "(4,2)",
+     "note": "Intersect perpendicular bisectors.",
+     "check": "print([(x,y) for x in range(-20,21) for y in range(-20,21) if x*x+y*y==(x-8)**2+y*y==(x-2)**2+(y-6)**2])",
+     "check_output": "[(4, 2)]",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 20,
+     "archetype": "casework-on-a-pivot-variable",
+     "question": "How many integers from $100$ to $999$ have a middle digit strictly greater than each of the other two digits?",
+     "answer": "240",
+     "note": "Casework on the middle digit.",
+     "check": "print(sum(1 for n in range(100,1000) if (n//10)%10 > n//100 and (n//10)%10 > n%10))",
+     "check_output": "240",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 21,
+     "archetype": "polynomial-roots-remainder-and-factor-theorems",
+     "question": "When a polynomial $P(x)$ is divided by $x-1$ the remainder is $4$, and when it is divided by $x+2$ the remainder is $-5$. What is the remainder when $P(x)$ is divided by $(x-1)(x+2)$?",
+     "answer": "3x+1",
+     "note": "Remainder theorem with a linear remainder.",
+     "check": "import sympy as sp\nx=sp.symbols('x')\nfor P in [3*x+1+(x-1)*(x+2)*(x**2+7), 3*x+1+(x-1)*(x+2)*(2*x-5)]:\n    assert P.subs(x,1)==4 and P.subs(x,-2)==-5\n    print(sp.rem(P,(x-1)*(x+2),x))",
+     "check_output": "3*x + 1\n3*x + 1",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 22,
+     "archetype": "tangents-radii-and-tangent-lengths",
+     "question": "Circles of radii $2$ and $3$ are externally tangent to each other, and both are internally tangent to a circle of radius $5$. A fourth circle is internally tangent to the circle of radius $5$ and externally tangent to each of the two smaller circles. What is the radius of the fourth circle?",
+     "answer": "\\frac{30}{19}",
+     "note": "Center distances: $5-r$, $2+r$, $3+r$; solve with coordinates.",
+     "check": "import sympy as sp\nx,y,r=sp.symbols('x y r',real=True)\nO=(0,0); C2=(-3,0); C3=(2,0)   # radius-2 circle centered at -3, radius-3 circle centered at 2: both internally tangent to radius 5, tangent at x=-1\neqs=[x**2+y**2-(5-r)**2,(x+3)**2+y**2-(2+r)**2,(x-2)**2+y**2-(3+r)**2]\nsol=[s for s in sp.solve(eqs,[x,y,r],dict=True) if s[r]>0]\nprint(set(s[r] for s in sol))",
+     "check_output": "{30/19}",
+     "review": "OK"
+    },
+    {
+     "source": 23,
+     "archetype": "simon-s-favorite-factoring-trick",
+     "question": "Find the unique positive integer $n$ such that both $n+45$ and $n+100$ are perfect squares.",
+     "answer": "684",
+     "note": "$b^2-a^2=55=(b-a)(b+a)$; try both factor pairs.",
+     "check": "import math\nprint([n for n in range(1,10**6) if math.isqrt(n+45)**2==n+45 and math.isqrt(n+100)**2==n+100])",
+     "check_output": "[684]",
+     "review": "OK"
+    },
+    {
+     "source": 24,
+     "archetype": "regular-polygons-and-decomposition",
+     "question": "A regular hexagon has side length $5$. At each of its six corners, a triangle is cut off by the segment joining the two points on the adjacent sides that are $2$ units from that corner. What is the area of the remaining twelve-sided figure?",
+     "answer": "\\frac{63\\sqrt{3}}{2}",
+     "note": "Each cut triangle has area $\\frac{1}{2}\\cdot 2\\cdot 2\\sin 120^\\circ=\\sqrt{3}$.",
+     "check": "import sympy as sp\nV=[sp.Matrix([5*sp.cos(sp.pi*k/3),5*sp.sin(sp.pi*k/3)]) for k in range(6)]\npts=[]\nfor k in range(6):\n    P,Q=V[k],V[(k+1)%6]\n    d=(Q-P)/5\n    pts.append(P+2*d); pts.append(Q-2*d)\nA=sp.Rational(1,2)*abs(sum(pts[i][0]*pts[(i+1)%12][1]-pts[(i+1)%12][0]*pts[i][1] for i in range(12)))\nprint(sp.nsimplify(sp.simplify(A)))",
+     "check_output": "63*sqrt(3)/2",
+     "review": "OK"
+    },
+    {
+     "source": 25,
+     "archetype": "bijection-and-symmetry",
+     "question": "How many subsets of $\\{1,2,3,\\dots,10\\}$ have elements whose sum is greater than $27$?",
+     "answer": "512",
+     "note": "Complement pairing: sums S and 55-S.",
+     "check": "from itertools import combinations\nprint(sum(1 for k in range(11) for c in combinations(range(1,11),k) if sum(c)>27))",
+     "check_output": "512",
+     "review": "TOO_CLOSE"
+    }
+   ]
+  },
+  {
+   "paper": "2023AMC10B",
+   "problems": [
+    {
+     "n": 1,
+     "archetype": null,
+     "secondary": "mixtures-and-weighted-averages",
+     "confidence": "low",
+     "why": "Equalize volumes: total divided by four, then compute the transfer."
+    },
+    {
+     "n": 2,
+     "archetype": "percent-change-and-successive-multipliers",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Discount then tax: a single combined multiplier applied to the price."
+    },
+    {
+     "n": 3,
+     "archetype": "inscribed-and-circumscribed-circles",
+     "secondary": "circles-the-inscribed-angle-theorem",
+     "confidence": "medium",
+     "why": "Right triangle in a circle: hypotenuse is a diameter."
+    },
+    {
+     "n": 4,
+     "archetype": null,
+     "secondary": null,
+     "confidence": "high",
+     "why": "Pure unit conversion and a rectangle area."
+    },
+    {
+     "n": 5,
+     "archetype": null,
+     "secondary": null,
+     "confidence": "high",
+     "why": "One linear equation from two descriptions of the same sum."
+    },
+    {
+     "n": 6,
+     "archetype": "modular-arithmetic",
+     "secondary": "recursion-and-state-counting",
+     "confidence": "medium",
+     "why": "Parity of a recursive sequence repeats with period 3."
+    },
+    {
+     "n": 7,
+     "archetype": "angle-chasing-and-polygons",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Isosceles triangle formed by center and a vertex and its rotated image."
+    },
+    {
+     "n": 8,
+     "archetype": "cyclicity-of-powers",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Units digit of large powers; cycles of length 4."
+    },
+    {
+     "n": 9,
+     "archetype": "clever-factoring",
+     "secondary": null,
+     "confidence": "medium",
+     "why": "Difference of consecutive squares factors as 2n+1."
+    },
+    {
+     "n": 10,
+     "archetype": "pigeonhole",
+     "secondary": null,
+     "confidence": "low",
+     "why": "Minimum guesses to guarantee a hit; lower bound from disjoint domino placements."
+    },
+    {
+     "n": 11,
+     "archetype": "linear-diophantine-equations",
+     "secondary": "casework-on-a-pivot-variable",
+     "confidence": "high",
+     "why": "Integer combination of three denominations with positivity constraints."
+    },
+    {
+     "n": 12,
+     "archetype": "polynomial-roots-remainder-and-factor-theorems",
+     "secondary": "casework-on-a-pivot-variable",
+     "confidence": "medium",
+     "why": "Sign of a factored polynomial changes only at odd-multiplicity roots."
+    },
+    {
+     "n": 13,
+     "archetype": "absolute-value-floor-and-piecewise",
+     "secondary": "coordinate-geometry-and-the-shoelace-formula",
+     "confidence": "high",
+     "why": "Nested absolute values; reduce by symmetry to one quadrant."
+    },
+    {
+     "n": 14,
+     "archetype": "simon-s-favorite-factoring-trick",
+     "secondary": "quadratic-residues-and-modular-obstructions",
+     "confidence": "low",
+     "why": "Integer solutions of a symmetric equation; rewrite so a square equals a product of consecutive integers."
+    },
+    {
+     "n": 15,
+     "archetype": "quadratic-residues-and-modular-obstructions",
+     "secondary": "legendre-s-formula",
+     "confidence": "high",
+     "why": "Smallest multiplier making a product a perfect square; track odd prime exponents."
+    },
+    {
+     "n": 16,
+     "archetype": "combinations-and-selection",
+     "secondary": "bijection-and-symmetry",
+     "confidence": "high",
+     "why": "Strictly monotone digit strings correspond to subsets of digits."
+    },
+    {
+     "n": 17,
+     "archetype": "systems-with-symmetry",
+     "secondary": "solids-volume-surface-area-diagonals",
+     "confidence": "medium",
+     "why": "Given e1, e2, e3 of the edges, get a^2+b^2+c^2 = e1^2 - 2e2."
+    },
+    {
+     "n": 18,
+     "archetype": "gcd-lcm-and-the-euclidean-algorithm",
+     "secondary": null,
+     "confidence": "medium",
+     "why": "Clearing denominators gives c = 15a + 14b; reason about common factors."
+    },
+    {
+     "n": 19,
+     "archetype": "geometric-probability",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Continuous random position and jump; probability as an area/length integral."
+    },
+    {
+     "n": 20,
+     "archetype": "solids-volume-surface-area-diagonals",
+     "secondary": null,
+     "confidence": "low",
+     "why": "Arcs on a sphere; semicircles of a small circle with radius found from the sphere."
+    },
+    {
+     "n": 21,
+     "archetype": "recursion-and-state-counting",
+     "secondary": "roots-of-unity",
+     "confidence": "low",
+     "why": "Parity state of three bin counts approaches uniform; or a roots-of-unity filter."
+    },
+    {
+     "n": 22,
+     "archetype": "absolute-value-floor-and-piecewise",
+     "secondary": "quadratics-discriminant-vertex-completing-the-square",
+     "confidence": "high",
+     "why": "Floor function equation; set n = floor(x) and check consistency."
+    },
+    {
+     "n": 23,
+     "archetype": "arithmetic-sequences-and-series",
+     "secondary": "casework-on-a-pivot-variable",
+     "confidence": "high",
+     "why": "Arithmetic series sum formula with one term in error; divisibility casework."
+    },
+    {
+     "n": 24,
+     "archetype": "coordinate-geometry-and-the-shoelace-formula",
+     "secondary": null,
+     "confidence": "medium",
+     "why": "Region swept by three vector parameters is a hexagon; compute its boundary."
+    },
+    {
+     "n": 25,
+     "archetype": "regular-polygons-and-decomposition",
+     "secondary": "similar-triangles",
+     "confidence": "medium",
+     "why": "Folding vertices to center gives a similar pentagon; scale by apothem ratio."
+    }
+   ],
+   "models": [
+    {
+     "source": 6,
+     "archetype": "modular-arithmetic",
+     "question": "For how many integers $n$ with $1\\le n\\le 100$ is $n^2+n+1$ divisible by $7$?",
+     "answer": "29",
+     "note": "Residues mod 7 repeat with period 7.",
+     "check": "print(sum(1 for n in range(1,101) if (n*n+n+1)%7==0))",
+     "check_output": "29",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 7,
+     "archetype": "angle-chasing-and-polygons",
+     "question": "In regular pentagon $ABCDE$, diagonals $\\overline{AC}$ and $\\overline{BD}$ intersect at $P$. What is the degree measure of $\\angle APB$?",
+     "answer": "72",
+     "note": "Isosceles triangles inside a regular pentagon.",
+     "check": "import cmath, math\nV=[cmath.exp(1j*(math.pi/2+2*math.pi*k/5)) for k in range(5)]\nA,B,C,D,E=V\ndef inter(p1,p2,p3,p4):\n    d1,d2=p2-p1,p4-p3\n    t=((p3-p1).real*d2.imag-(p3-p1).imag*d2.real)/(d1.real*d2.imag-d1.imag*d2.real)\n    return p1+t*d1\nP=inter(A,C,B,D)\nprint(round(math.degrees(abs(cmath.phase((A-P)/(B-P)))),6))",
+     "check_output": "72.0",
+     "review": "TOO_CLOSE",
+     "dropped": "duplicates the 2025 10A #6 companion"
+    },
+    {
+     "source": 8,
+     "archetype": "cyclicity-of-powers",
+     "question": "For how many integers $n$ with $1\\le n\\le 100$ does $3^n$ end in the digit $7$?",
+     "answer": "25",
+     "note": "Units digits of powers of 3 cycle with period 4.",
+     "check": "print(sum(1 for n in range(1,101) if pow(3,n,10)==7))",
+     "check_output": "25",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 9,
+     "archetype": "clever-factoring",
+     "question": "How many integers $k$ with $1\\le k\\le 200$ can be written as $a^2-b^2$ for some non-negative integers $a$ and $b$?",
+     "answer": "150",
+     "note": "$(a-b)(a+b)$ has equal-parity factors; exactly $k\\equiv 2\\pmod 4$ fail.",
+     "check": "s=set()\nfor b in range(0,201):\n  for a in range(b,201):\n    d=a*a-b*b\n    if 1<=d<=200: s.add(d)\nprint(len(s))\n",
+     "check_output": "150",
+     "review": "OK"
+    },
+    {
+     "source": 11,
+     "archetype": "linear-diophantine-equations",
+     "question": "How many points $(x,y)$ with both coordinates positive integers lie on the line $7x+4y=200$?",
+     "answer": "7",
+     "note": "Parametrize solutions using divisibility by 4.",
+     "check": "print(sum(1 for x in range(1,200) for y in range(1,200) if 7*x+4*y==200))",
+     "check_output": "7",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 12,
+     "archetype": "polynomial-roots-remainder-and-factor-theorems",
+     "question": "The polynomial $x^3+ax^2+bx+6$ has both $x-1$ and $x+2$ as factors. What is $a+b$?",
+     "answer": "-7",
+     "note": "Factor theorem gives two linear equations.",
+     "check": "print([(a,b,a+b) for a in range(-50,51) for b in range(-50,51) if 1+a+b+6==0 and -8+4*a-2*b+6==0])",
+     "check_output": "[(-2, -5, -7)]",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 13,
+     "archetype": "absolute-value-floor-and-piecewise",
+     "question": "What is the area of the region enclosed by the graph of $y=|x-2|+|x+2|$ and the line $y=10$?",
+     "answer": "42",
+     "note": "Piecewise linear graph splits into simple pieces.",
+     "check": "import sympy as sp\nx=sp.symbols('x')\nf=sp.Abs(x-2)+sp.Abs(x+2)\nprint(sp.integrate(10-sp.Piecewise((-2*x,x<-2),(4,x<2),(2*x,True)),(x,-5,5)))",
+     "check_output": "42",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 15,
+     "archetype": "quadratic-residues-and-modular-obstructions",
+     "question": "How many positive divisors of $12!$ are perfect squares?",
+     "answer": "36",
+     "note": "Count even exponents in the prime factorization.",
+     "check": "import math\nN=math.factorial(12)\nprint(sum(1 for d in range(1,math.isqrt(N)+1) if N%(d*d)==0))",
+     "check_output": "36",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 16,
+     "archetype": "combinations-and-selection",
+     "question": "How many ways are there to choose $3$ of the $10$ vertices of a regular decagon so that no two chosen vertices are adjacent?",
+     "answer": "50",
+     "note": "Circular selections with gaps.",
+     "check": "from itertools import combinations\nprint(sum(1 for c in combinations(range(10),3) if all((b-a)%10 not in (1,9) for a,b in combinations(c,2))))",
+     "check_output": "50",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 17,
+     "archetype": "systems-with-symmetry",
+     "question": "A right triangle has perimeter $30$ and area $30$. What is the length of its hypotenuse?",
+     "answer": "13",
+     "note": "$(a+b)^2-2ab=c^2$ with $a+b=30-c$, $ab=60$.",
+     "check": "import sympy as sp\na,b,c=sp.symbols('a b c',positive=True)\nprint({s[c] for s in sp.solve([a+b+c-30,a*b/2-30,a**2+b**2-c**2],[a,b,c],dict=True)}.pop())\n",
+     "check_output": "13",
+     "review": "OK",
+     "dropped": "near-copy of an existing isomorph (5-12-13 from perimeter 30)"
+    },
+    {
+     "source": 18,
+     "archetype": "gcd-lcm-and-the-euclidean-algorithm",
+     "question": "For how many integers $n$ with $1\\le n\\le 60$ is $\\gcd(n^2+11,\\,n+2)=1$?",
+     "answer": "32",
+     "note": "$\\gcd(n^2+11,n+2)=\\gcd(15,n+2)$.",
+     "check": "from math import gcd\nprint(sum(1 for n in range(1,61) if gcd(n*n+11,n+2)==1))\n",
+     "check_output": "32",
+     "review": "OK"
+    },
+    {
+     "source": 19,
+     "archetype": "geometric-probability",
+     "question": "Two friends each arrive at a cafe at a uniformly random time between $1$ pm and $4$ pm, independently. Each waits $1$ hour for the other and then leaves. What is the probability that they meet?",
+     "answer": "\\frac{5}{9}",
+     "note": "Area of a band in a square.",
+     "check": "from fractions import Fraction as F\nimport sympy as sp\nx,y=sp.symbols('x y')\n# P(|x-y|<1) for x,y uniform on [0,3]: integrate the band exactly\narea=sp.integrate(sp.integrate(1,(y,sp.Max(0,x-1),sp.Min(3,x+1))),(x,0,3))\narea=sp.integrate(sp.Min(3,x+1)-sp.Max(0,x-1),(x,0,1))+sp.integrate(2,(x,1,2))+sp.integrate(3-(x-1),(x,2,3))\nprint(area/9)\nimport random; random.seed(1); n=10**6\nprint(round(sum(abs(random.uniform(0,3)-random.uniform(0,3))<1 for _ in range(n))/n,3))",
+     "check_output": "5/9\n0.555",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 22,
+     "archetype": "absolute-value-floor-and-piecewise",
+     "question": "Find the positive real number $x$ such that $x\\lfloor x\\rfloor=27$, where $\\lfloor x\\rfloor$ is the greatest integer not exceeding $x$.",
+     "answer": "\\frac{27}{5}",
+     "note": "Bound x by consecutive integers.",
+     "check": "from fractions import Fraction as F\nprint([F(27,n) for n in range(1,28) if n <= F(27,n) < n+1])",
+     "check_output": "[Fraction(27, 5)]",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 23,
+     "archetype": "arithmetic-sequences-and-series",
+     "question": "The interior angles of a convex pentagon form an arithmetic sequence whose smallest term is $90^\\circ$. What is the largest angle, in degrees?",
+     "answer": "126",
+     "note": "Average term equals the middle term.",
+     "check": "print([90+4*d for d in range(0,30) if 5*90+10*d==540 and 90+4*d<180])",
+     "check_output": "[126]",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 24,
+     "archetype": "coordinate-geometry-and-the-shoelace-formula",
+     "question": "What is the area of the quadrilateral with vertices $(1,0)$, $(5,2)$, $(4,6)$, and $(0,3)$?",
+     "answer": "\\frac{33}{2}",
+     "note": "Shoelace formula.",
+     "check": "from fractions import Fraction as F\nP=[(1,0),(5,2),(4,6),(0,3)]\nprint(F(abs(sum(P[i][0]*P[(i+1)%4][1]-P[(i+1)%4][0]*P[i][1] for i in range(4))),2))\n# brute: count via Pick's theorem\nfrom math import gcd\nB=sum(gcd(abs(P[i][0]-P[(i+1)%4][0]),abs(P[i][1]-P[(i+1)%4][1])) for i in range(4))\ndef inside(x,y):\n    s=[ (P[(i+1)%4][0]-P[i][0])*(y-P[i][1])-(P[(i+1)%4][1]-P[i][1])*(x-P[i][0]) for i in range(4)]\n    return all(v>0 for v in s) or all(v<0 for v in s)\nI=sum(1 for x in range(0,7) for y in range(0,7) if inside(x,y))\nprint(\"Pick:\", I+F(B,2)-1)",
+     "check_output": "33/2\nPick: 33/2",
+     "review": "TOO_CLOSE",
+     "dropped": "shoelace area already well covered in the book"
+    },
+    {
+     "source": 25,
+     "archetype": "regular-polygons-and-decomposition",
+     "question": "A regular dodecagon is inscribed in a circle of radius $4$. What is the area of the dodecagon?",
+     "answer": "48",
+     "note": "Twelve congruent triangles from the center.",
+     "check": "import sympy as sp\nprint(sp.simplify(12*sp.Rational(1,2)*16*sp.sin(sp.pi/6)))",
+     "check_output": "48",
+     "review": "TOO_CLOSE",
+     "dropped": "near-copy of an existing isomorph (dodecagon area)"
+    }
+   ]
+  },
+  {
+   "paper": "2024AMC10A",
+   "problems": [
+    {
+     "n": 1,
+     "archetype": "clever-factoring",
+     "secondary": null,
+     "confidence": "medium",
+     "why": "Products of near-round numbers; rewrite as (100+1)(10000-99) style factors"
+    },
+    {
+     "n": 2,
+     "archetype": null,
+     "secondary": null,
+     "confidence": "high",
+     "why": "Two data points fix two linear coefficients; plain linear system"
+    },
+    {
+     "n": 3,
+     "archetype": null,
+     "secondary": null,
+     "confidence": "medium",
+     "why": "Parity of primes plus small search"
+    },
+    {
+     "n": 4,
+     "archetype": null,
+     "secondary": null,
+     "confidence": "high",
+     "why": "Divide by the largest two-digit number and round up"
+    },
+    {
+     "n": 5,
+     "archetype": "prime-factorization-divisor-count-divisor-sum",
+     "secondary": "legendre-s-formula",
+     "confidence": "medium",
+     "why": "Factor 2024 = 2^3 * 11 * 23; largest prime controls n"
+    },
+    {
+     "n": 6,
+     "archetype": "combinations-and-selection",
+     "secondary": "bijection-and-symmetry",
+     "confidence": "medium",
+     "why": "Each adjacent swap fixes one inverted pair; reversal inverts all C(6,2) pairs"
+    },
+    {
+     "n": 7,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": null,
+     "confidence": "medium",
+     "why": "Signs of the factors split into cases; negatives allow small sums"
+    },
+    {
+     "n": 8,
+     "archetype": "rate-time-distance-and-work",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Workers with different packing rates, one joining late, total output fixed"
+    },
+    {
+     "n": 9,
+     "archetype": "overcounting-and-division-by-symmetry",
+     "secondary": "combinations-and-selection",
+     "confidence": "high",
+     "why": "Teams are unlabeled, so divide the labeled count by 3!"
+    },
+    {
+     "n": 10,
+     "archetype": "functional-equations-and-iteration",
+     "secondary": "modular-arithmetic",
+     "confidence": "high",
+     "why": "Repeatedly applied rule; find the cycle and reduce the step count"
+    },
+    {
+     "n": 11,
+     "archetype": "simon-s-favorite-factoring-trick",
+     "secondary": "clever-factoring",
+     "confidence": "medium",
+     "why": "Square root equals integer gives n^2 - m^2 = 49 with m >= 0; factor pairs"
+    },
+    {
+     "n": 12,
+     "archetype": "mixtures-and-weighted-averages",
+     "secondary": null,
+     "confidence": "low",
+     "why": "Average of cumulative scores is a weighted sum of daily changes"
+    },
+    {
+     "n": 13,
+     "archetype": "transformations-and-the-reflection-trick",
+     "secondary": "complex-multiplication-as-rotation",
+     "confidence": "medium",
+     "why": "Composing plane transformations and testing whether order matters"
+    },
+    {
+     "n": 14,
+     "archetype": "tangents-radii-and-tangent-lengths",
+     "secondary": "special-right-triangles",
+     "confidence": "high",
+     "why": "Circle tangent to a line and a triangle side; equal tangent lengths form a kite"
+    },
+    {
+     "n": 15,
+     "archetype": "simon-s-favorite-factoring-trick",
+     "secondary": "clever-factoring",
+     "confidence": "medium",
+     "why": "Two squares differing by 2560; factor as (b-a)(b+a) with integer constraint"
+    },
+    {
+     "n": 16,
+     "archetype": "similar-solids-and-scaling",
+     "secondary": "similar-triangles",
+     "confidence": "medium",
+     "why": "Similar rectangles: side lengths scale as square roots of areas"
+    },
+    {
+     "n": 17,
+     "archetype": "independence-and-at-least-one",
+     "secondary": "quadratics-discriminant-vertex-completing-the-square",
+     "confidence": "medium",
+     "why": "Independent games with home/away probabilities; sum over winning outcomes, solve quadratic"
+    },
+    {
+     "n": 18,
+     "archetype": "base-representation",
+     "secondary": "modular-arithmetic",
+     "confidence": "high",
+     "why": "Value of a fixed numeral in variable base b, reduced mod 16"
+    },
+    {
+     "n": 19,
+     "archetype": "geometric-sequences-and-infinite-series",
+     "secondary": "prime-factorization-divisor-count-divisor-sum",
+     "confidence": "medium",
+     "why": "Middle term squared equals product of neighbours; need least divisor of 720^2 above 720"
+    },
+    {
+     "n": 20,
+     "archetype": "pigeonhole",
+     "secondary": null,
+     "confidence": "low",
+     "why": "Spacing constraints; bound density per period and construct periodic set"
+    },
+    {
+     "n": 21,
+     "archetype": "arithmetic-sequences-and-series",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Rows and columns are arithmetic progressions; propagate differences"
+    },
+    {
+     "n": 22,
+     "archetype": "coordinate-geometry-and-the-shoelace-formula",
+     "secondary": "special-right-triangles",
+     "confidence": "low",
+     "why": "Figure built from 30-60-90 kites; place coordinates and compute area"
+    },
+    {
+     "n": 23,
+     "archetype": "simon-s-favorite-factoring-trick",
+     "secondary": "systems-with-symmetry",
+     "confidence": "medium",
+     "why": "Subtracting cyclic equations factors as (a-c)(b-1) = 13 with integers"
+    },
+    {
+     "n": 24,
+     "archetype": "probability-as-ratio-uniform-sample-space",
+     "secondary": "casework-on-a-pivot-variable",
+     "confidence": "medium",
+     "why": "Count favourable move sequences among 6^4 equally likely outcomes"
+    },
+    {
+     "n": 25,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": "recursion-and-state-counting",
+     "confidence": "low",
+     "why": "Loop constraints cell by cell along a strip; casework on how the loop crosses the middle row"
+    }
+   ],
+   "models": [
+    {
+     "source": 6,
+     "archetype": "combinations-and-selection",
+     "question": "Six books numbered $1$ through $6$ sit on a shelf in some order. A librarian who may only swap two neighboring books needs at least $4$ swaps to put them in the order $1,2,3,4,5,6$. How many orders could the shelf have started in?",
+     "answer": "49",
+     "note": "Adjacent swaps needed equals inversion count; count permutations.",
+     "check": "from itertools import permutations\ndef inv(p): return sum(1 for i in range(len(p)) for j in range(i+1,len(p)) if p[i]>p[j])\n# verify min adjacent swaps = inversions via BFS\nfrom collections import deque\nstart=tuple(range(1,7)); dist={start:0}; q=deque([start])\nwhile q:\n    s=q.popleft()\n    for i in range(5):\n        t=list(s); t[i],t[i+1]=t[i+1],t[i]; t=tuple(t)\n        if t not in dist: dist[t]=dist[s]+1; q.append(t)\nassert all(dist[p]==inv(p) for p in dist)\nprint(sum(1 for p in dist if dist[p]==4))\n",
+     "check_output": "49",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 7,
+     "archetype": "casework-on-a-pivot-variable",
+     "question": "How many ordered triples of integers $(a,b,c)$ satisfy both $abc=30$ and $a+b+c=0$?",
+     "answer": "12",
+     "note": "Casework on sign pattern and factorizations of 30.",
+     "check": "c=0\nfor a in range(-30,31):\n    for b in range(-30,31):\n        if a and b and a*b*(-a-b)==30: c+=1\nprint(c)\n",
+     "check_output": "12",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 8,
+     "archetype": "rate-time-distance-and-work",
+     "question": "Two pumps working together empty a pool in $6$ hours. The pool would also be emptied if the first pump ran alone for $4$ hours and then the second ran alone for $9$ hours. How many hours would the first pump need to empty the pool by itself?",
+     "answer": "10",
+     "note": "Unknown rates, two linear equations.",
+     "check": "import sympy as sp\na,b=sp.symbols('a b',positive=True)\ns=sp.solve([6*(a+b)-1,4*a+9*b-1],[a,b])\nprint(1/s[a])\n",
+     "check_output": "10",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 9,
+     "archetype": "overcounting-and-division-by-symmetry",
+     "question": "Eight chess players are paired up for one round in which each player plays exactly one game, and in each game one of the two players is assigned the white pieces. How many different rounds are possible?",
+     "answer": "1680",
+     "note": "Count ordered lineups, divide by symmetries.",
+     "check": "def rounds(pl):\n    if not pl: return 1\n    a=pl[0]; tot=0\n    for b in pl[1:]:\n        rest=[x for x in pl if x not in (a,b)]\n        tot+=2*rounds(rest)\n    return tot\nprint(rounds(list(range(8))))\n",
+     "check_output": "1680",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 10,
+     "archetype": "functional-equations-and-iteration",
+     "question": "A sequence has $a_1=2$, $a_2=5$, and $a_{n+2}=\\frac{a_{n+1}}{a_n}$ for $n\\ge 1$. What is $a_1+a_2+\\cdots+a_{100}$?",
+     "answer": "\\frac{898}{5}",
+     "note": "Sequence repeats with period 6.",
+     "check": "from fractions import Fraction as F\na=[F(2),F(5)]\nwhile len(a)<100: a.append(a[-1]/a[-2])\nprint(sum(a))\n",
+     "check_output": "898/5",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 11,
+     "archetype": "simon-s-favorite-factoring-trick",
+     "question": "A rectangle has positive integer side lengths, and its area is $32$ more than its perimeter. How many such rectangles are there, if a rectangle and its rotation count as the same?",
+     "answer": "5",
+     "note": "Rewrite as $(a-2)(b-2)=36$.",
+     "check": "print(sum(1 for a in range(1,500) for b in range(a,500) if a*b==2*(a+b)+32))\n",
+     "check_output": "5",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 13,
+     "archetype": "transformations-and-the-reflection-trick",
+     "question": "Starting from the point $(1,0)$, Mira alternately reflects her point across the line $y=x$ and then translates it $2$ units to the right, beginning with a reflection. After $2024$ moves in total, what are the coordinates of her point?",
+     "answer": "(1013,1012)",
+     "note": "Pair up moves; each double cycle is a translation.",
+     "check": "x,y=1,0\nfor k in range(2024):\n    if k%2==0: x,y=y,x\n    else: x+=2\nprint((x,y))\n",
+     "check_output": "(1013, 1012)",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 14,
+     "archetype": "tangents-radii-and-tangent-lengths",
+     "question": "A circle of radius $3$ is tangent to both sides of a right angle. A smaller circle, lying between the larger circle and the vertex of the angle, is tangent to both sides and externally tangent to the larger circle. What is the radius of the smaller circle?",
+     "answer": "9-6\\sqrt{2}",
+     "note": "Centers lie on the bisector; distances use $r\\sqrt{2}$.",
+     "check": "import sympy as sp\nr=sp.symbols('r',positive=True)\nsol=[s for s in sp.solve(sp.Eq(3*sp.sqrt(2)-r*sp.sqrt(2),3+r),r) if s<3]\nprint(sp.nsimplify(sp.simplify(sol[0])), sp.N(sol[0]))\n",
+     "check_output": "9 - 6*sqrt(2) 0.514718625761430",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 15,
+     "archetype": "simon-s-favorite-factoring-trick",
+     "question": "A rectangular garden has positive integer length and width in meters. If both dimensions were increased by $6$ meters, the area would exactly double. What is the largest possible area of the original garden, in square meters?",
+     "answer": "546",
+     "note": "Rewrite as $(a-6)(b-6)=72$.",
+     "check": "best=0\nfor a in range(1,2000):\n    for b in range(a,2000):\n        if (a+6)*(b+6)==2*a*b: best=max(best,a*b)\nprint(best)\n",
+     "check_output": "546",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 16,
+     "archetype": "similar-solids-and-scaling",
+     "question": "Rectangle $R$ has area $72$. Rectangle $S$ is similar to $R$, has area $32$, and its longer side equals the shorter side of $R$. What is the perimeter of $R$?",
+     "answer": "20\\sqrt{3}",
+     "note": "Area ratio $\\frac{4}{9}$ gives side ratio $\\frac{2}{3}$.",
+     "check": "import sympy as sp\na,b=sp.symbols('a b',positive=True)\n# R is a x b (a>b), area 72; S similar with longer side b, so S = b x b^2/a, area 32\nsol=sp.solve([a*b-72, b*(b**2/a)-32],[a,b],dict=True)\nfor s in sol:\n    if s[a]>s[b]: print(sp.simplify(2*(s[a]+s[b])))\n",
+     "check_output": "20*sqrt(3)",
+     "review": "OK"
+    },
+    {
+     "source": 17,
+     "archetype": "independence-and-at-least-one",
+     "question": "On each of three days, independently, it rains with the same probability $p$. The probability that it rains on at least one of the three days is $\\frac{7}{8}$. What is the probability that it rains on exactly two of the three days?",
+     "answer": "\\frac{3}{8}",
+     "note": "Complement gives $p$, then binomial count.",
+     "check": "import sympy as sp\np=sp.symbols('p',positive=True)\ns=[v for v in sp.solve(1-(1-p)**3-sp.Rational(7,8),p) if v.is_real][0]\nprint(s, 3*s**2*(1-s))\n",
+     "check_output": "1/2 3/8",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 18,
+     "archetype": "base-representation",
+     "question": "What is the smallest integer base $b\\ge 3$ for which the base-$b$ numeral $1111_b$ is a perfect square?",
+     "answer": "7",
+     "note": "Factor $b^3+b^2+b+1=(b+1)(b^2+1)$.",
+     "check": "from math import isqrt\nb=3\nwhile isqrt(b**3+b**2+b+1)**2!=b**3+b**2+b+1: b+=1\nprint(b, b**3+b**2+b+1)\n",
+     "check_output": "7 400",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 19,
+     "archetype": "geometric-sequences-and-infinite-series",
+     "question": "Three positive integers form an increasing geometric sequence, and their product is $1728$. How many such sequences are there?",
+     "answer": "7",
+     "note": "Product fixes the middle term as $12$.",
+     "check": "from fractions import Fraction as F\nc=0\nfor a in range(1,1729):\n    for b in range(a+1,1729):\n        if (1728)%(a*b)==0:\n            cc=1728//(a*b)\n            if cc>b and b*b==a*cc: c+=1\nprint(c)\n",
+     "check_output": "7",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 21,
+     "archetype": "arithmetic-sequences-and-series",
+     "question": "Twelve numbers form an arithmetic sequence. The terms in odd-numbered positions add to $90$ and the terms in even-numbered positions add to $108$. What is the common difference?",
+     "answer": "3",
+     "note": "Pair each even term with its predecessor.",
+     "check": "import sympy as sp\na,d=sp.symbols('a d')\nt=[a+k*d for k in range(12)]\nprint(sp.solve([sum(t[0::2])-90,sum(t[1::2])-108],[a,d]))\n",
+     "check_output": "{a: 0, d: 3}",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 23,
+     "archetype": "simon-s-favorite-factoring-trick",
+     "question": "Positive integers $x$ and $y$ satisfy $xy+2x+3y=50$. What is the largest possible value of $x+y$?",
+     "answer": "13",
+     "note": "Factor as $(x+3)(y+2)=56$.",
+     "check": "print(max(x+y for x in range(1,60) for y in range(1,60) if x*y+2*x+3*y==50))\n",
+     "check_output": "13",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 24,
+     "archetype": "probability-as-ratio-uniform-sample-space",
+     "question": "A fair six-sided die is rolled three times. What is the probability that the three numbers rolled can be the side lengths of a triangle with positive area?",
+     "answer": "\\frac{37}{72}",
+     "note": "Count outcomes in $216$ equally likely rolls.",
+     "check": "from itertools import product\nfrom fractions import Fraction\nt=sum(1 for x in product(range(1,7),repeat=3) if sorted(x)[0]+sorted(x)[1]>sorted(x)[2])\nprint(Fraction(t,216))\n",
+     "check_output": "37/72",
+     "review": "TOO_CLOSE"
+    }
+   ]
+  },
+  {
+   "paper": "2024AMC10B",
+   "problems": [
+    {
+     "n": 1,
+     "archetype": null,
+     "secondary": null,
+     "confidence": "medium",
+     "why": "Pure position reasoning; no archetype technique."
+    },
+    {
+     "n": 2,
+     "archetype": "clever-factoring",
+     "secondary": null,
+     "confidence": "low",
+     "why": "Factor 10! as 7! times 720 instead of multiplying out."
+    },
+    {
+     "n": 3,
+     "archetype": "absolute-value-floor-and-piecewise",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Absolute-value inequality, count integer solutions."
+    },
+    {
+     "n": 4,
+     "archetype": "arithmetic-sequences-and-series",
+     "secondary": "modular-arithmetic",
+     "confidence": "medium",
+     "why": "Groups of growing size; triangular-number sums locate the step, then cycle mod 5."
+    },
+    {
+     "n": 5,
+     "archetype": null,
+     "secondary": "arithmetic-sequences-and-series",
+     "confidence": "low",
+     "why": "Greedy flipping of the largest terms of an odd-number sum; mostly arithmetic."
+    },
+    {
+     "n": 6,
+     "archetype": "prime-factorization-divisor-count-divisor-sum",
+     "secondary": "inequalities-am-gm-cauchy-schwarz-and-the-mean-chain",
+     "confidence": "medium",
+     "why": "Factor 2024 and pick the divisor pair nearest its square root."
+    },
+    {
+     "n": 7,
+     "archetype": "modular-arithmetic",
+     "secondary": "clever-factoring",
+     "confidence": "high",
+     "why": "Factor out the smallest power; the cofactor is a multiple of the modulus."
+    },
+    {
+     "n": 8,
+     "archetype": "prime-factorization-divisor-count-divisor-sum",
+     "secondary": "cyclicity-of-powers",
+     "confidence": "high",
+     "why": "Product of divisors equals n to the d(n)/2."
+    },
+    {
+     "n": 9,
+     "archetype": "symmetric-sums-and-the-x-1-x-family",
+     "secondary": "systems-with-symmetry",
+     "confidence": "medium",
+     "why": "Square the sum: (a+b+c)^2 links sum of squares and pairwise products."
+    },
+    {
+     "n": 10,
+     "archetype": "area-ratios-via-shared-height-or-base",
+     "secondary": "similar-triangles",
+     "confidence": "high",
+     "why": "Midpoint cevian meets a diagonal; similar triangles give 1:2, then area bookkeeping."
+    },
+    {
+     "n": 11,
+     "archetype": "similar-triangles",
+     "secondary": "the-pythagorean-theorem-and-triples",
+     "confidence": "high",
+     "why": "Right angle at a point on a rectangle side creates two similar right triangles."
+    },
+    {
+     "n": 12,
+     "archetype": "combinations-and-selection",
+     "secondary": "pigeonhole",
+     "confidence": "low",
+     "why": "Language sets must form an antichain of equal-size subsets; need C(n,k) at least 100."
+    },
+    {
+     "n": 13,
+     "archetype": "prime-factorization-divisor-count-divisor-sum",
+     "secondary": "inequalities-am-gm-cauchy-schwarz-and-the-mean-chain",
+     "confidence": "medium",
+     "why": "Simplify the radical; x and y must be 7 times squares, then balance the split."
+    },
+    {
+     "n": 14,
+     "archetype": "geometric-probability",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Random point in a region; the target is an annulus, answer is an area ratio."
+    },
+    {
+     "n": 15,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": null,
+     "confidence": "medium",
+     "why": "Range condition forces a case split on which end is extreme; mean/median integrality filters."
+    },
+    {
+     "n": 16,
+     "archetype": null,
+     "secondary": "modular-arithmetic",
+     "confidence": "medium",
+     "why": "Parity invariant/monovariant on the count of odd numbers; not in the sheet."
+    },
+    {
+     "n": 17,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": "blocks-forced-adjacency",
+     "confidence": "high",
+     "why": "Case on the size of the single tied group; glue tied snails into one unit."
+    },
+    {
+     "n": 18,
+     "archetype": "fermat-euler-and-order",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Exponent equals phi(125); Euler's theorem collapses unit residues to 1."
+    },
+    {
+     "n": 19,
+     "archetype": "lines-and-circles-in-coordinates",
+     "secondary": "linear-diophantine-equations",
+     "confidence": "medium",
+     "why": "Slope type determines how many lattice points a line can contain."
+    },
+    {
+     "n": 20,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": "complementary-counting",
+     "confidence": "medium",
+     "why": "Case on the left/right pattern of the row; adjacency restriction forces pairs."
+    },
+    {
+     "n": 21,
+     "archetype": "tangents-radii-and-tangent-lengths",
+     "secondary": "the-pythagorean-theorem-and-triples",
+     "confidence": "high",
+     "why": "Circles tangent to a line and each other: tangent points 2*sqrt(rR) apart."
+    },
+    {
+     "n": 22,
+     "archetype": "overcounting-and-division-by-symmetry",
+     "secondary": "legendre-s-formula",
+     "confidence": "medium",
+     "why": "Divide by 4! for unlabeled committees, then extract the power of 3."
+    },
+    {
+     "n": 23,
+     "archetype": "telescoping-sums-and-products",
+     "secondary": "recursion-and-state-counting",
+     "confidence": "medium",
+     "why": "F_{2n}/F_n is a Lucas number; Lucas sums telescope via the recurrence."
+    },
+    {
+     "n": 24,
+     "archetype": "modular-arithmetic",
+     "secondary": "consecutive-integers-and-guaranteed-divisibility",
+     "confidence": "medium",
+     "why": "Clear denominators; check the numerator mod 8 by residue class."
+    },
+    {
+     "n": 25,
+     "archetype": "linear-diophantine-equations",
+     "secondary": null,
+     "confidence": "low",
+     "why": "Match scaled dimensions with plus-one shifts; coprimality and volume ratio decide the assignment."
+    }
+   ],
+   "models": [
+    {
+     "source": 6,
+     "archetype": "prime-factorization-divisor-count-divisor-sum",
+     "question": "How many positive divisors of $3600$ are perfect squares?",
+     "answer": "12",
+     "note": "Use even exponents in $2^4\\cdot 3^2\\cdot 5^2$.",
+     "check": "from math import isqrt\nprint(sum(1 for d in range(1,3601) if 3600%d==0 and isqrt(d)**2==d))\n",
+     "check_output": "12",
+     "review": "TOO_CLOSE",
+     "dropped": "duplicates the 2023 10B #15 companion"
+    },
+    {
+     "source": 7,
+     "archetype": "modular-arithmetic",
+     "question": "What is the units digit of $3^1+3^2+3^3+\\cdots+3^{2026}$?",
+     "answer": "2",
+     "note": "Units digits of powers of $3$ cycle with period 4.",
+     "check": "print(sum(pow(3,k,10) for k in range(1,2027))%10)\n",
+     "check_output": "2",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 8,
+     "archetype": "prime-factorization-divisor-count-divisor-sum",
+     "question": "How many positive integers $n\\le 50$ have exactly $4$ positive divisors?",
+     "answer": "15",
+     "note": "Such $n$ are $p^3$ or $pq$.",
+     "check": "print(sum(1 for n in range(1,51) if sum(1 for d in range(1,n+1) if n%d==0)==4))\n",
+     "check_output": "15",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 9,
+     "archetype": "symmetric-sums-and-the-x-1-x-family",
+     "question": "A positive real number $x$ satisfies $x-\\frac{1}{x}=2$. What is $x^4+\\frac{1}{x^4}$?",
+     "answer": "34",
+     "note": "Square twice, tracking the cross terms.",
+     "check": "import sympy as sp\nx=sp.symbols('x',positive=True)\ns=sp.solve(x-1/x-2,x)[0]\nprint(sp.simplify(s**4+1/s**4))\n",
+     "check_output": "34",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 10,
+     "archetype": "area-ratios-via-shared-height-or-base",
+     "question": "In triangle $ABC$, point $D$ lies on $\\overline{BC}$ with $BD:DC=3:2$, and $E$ is the midpoint of $\\overline{AD}$. What fraction of the area of triangle $ABC$ is the area of triangle $ABE$?",
+     "answer": "\\frac{3}{10}",
+     "note": "Two shared-height ratios multiply.",
+     "check": "from fractions import Fraction as F\nA=(F(1),F(4)); B=(F(0),F(0)); C=(F(5),F(0))\nD=(B[0]+F(3,5)*(C[0]-B[0]),F(0)); E=((A[0]+D[0])/2,(A[1]+D[1])/2)\nar=lambda P,Q,R: abs((Q[0]-P[0])*(R[1]-P[1])-(R[0]-P[0])*(Q[1]-P[1]))/2\nprint(ar(A,B,E)/ar(A,B,C))\n",
+     "check_output": "3/10",
+     "review": "TOO_CLOSE",
+     "dropped": "near-copy of an existing isomorph (cevian with midpoint)"
+    },
+    {
+     "source": 11,
+     "archetype": "similar-triangles",
+     "question": "A person $6$ feet tall stands $10$ feet from the base of a $15$-foot lamppost on level ground. How long, in feet, is the person's shadow?",
+     "answer": "\\frac{20}{3}",
+     "note": "Similar right triangles share the angle at the shadow's tip.",
+     "check": "import sympy as sp\ns=sp.symbols('s',positive=True)\nprint(sp.solve(sp.Rational(6,15)-s/(s+10),s))\n",
+     "check_output": "[20/3]",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 13,
+     "archetype": "prime-factorization-divisor-count-divisor-sum",
+     "question": "What is the smallest positive integer $k$ such that $540k$ is a perfect cube?",
+     "answer": "50",
+     "note": "Raise each prime exponent of $540$ to a multiple of 3.",
+     "check": "k=1\nwhile round((540*k)**(1/3))**3!=540*k: k+=1\nprint(k)\n",
+     "check_output": "50",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 14,
+     "archetype": "geometric-probability",
+     "question": "Two friends each arrive at a cafe at a random time between 1:00 and 3:00, independently and uniformly. Each waits $30$ minutes for the other and then leaves. What is the probability that they meet?",
+     "answer": "\\frac{7}{16}",
+     "note": "Area of the band $|x-y|\\le\\frac12$ in a square.",
+     "check": "from fractions import Fraction as F\nN=400  # exact count on a fine grid of cell centers converges; also compute exactly\nimport sympy as sp\nx,y=sp.symbols('x y')\n# area of |x-y|<=1/2 in [0,2]^2 = 4 - 2*(1/2)*(3/2)^2\narea=4-2*sp.Rational(1,2)*sp.Rational(3,2)**2\nprint(area/4)\nimport random\nrandom.seed(1); n=10**6\nprint(sum(1 for _ in range(n) if abs(random.uniform(0,2)-random.uniform(0,2))<=0.5)/n)\n",
+     "check_output": "7/16\n0.437658",
+     "review": "TOO_CLOSE",
+     "dropped": "duplicates the 2023 10B #19 companion"
+    },
+    {
+     "source": 15,
+     "archetype": "casework-on-a-pivot-variable",
+     "question": "How many noncongruent triangles with integer side lengths have perimeter $24$?",
+     "answer": "12",
+     "note": "Casework on the longest side.",
+     "check": "print(sum(1 for a in range(1,25) for b in range(a,25) for c in range(b,25) if a+b+c==24 and a+b>c))\n",
+     "check_output": "12",
+     "review": "TOO_CLOSE",
+     "dropped": "near-copy of an existing isomorph (integer triangles)"
+    },
+    {
+     "source": 17,
+     "archetype": "casework-on-a-pivot-variable",
+     "question": "In how many ways can $6$ identical cookies be shared among $3$ children so that no child receives more than $3$ cookies?",
+     "answer": "10",
+     "note": "Casework on the largest share.",
+     "check": "print(sum(1 for a in range(4) for b in range(4) for c in range(4) if a+b+c==6))\n",
+     "check_output": "10",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 18,
+     "archetype": "fermat-euler-and-order",
+     "question": "What are the last two digits of $3^{2026}$?",
+     "answer": "29",
+     "note": "Powers of 3 modulo 100 repeat every 20.",
+     "check": "print(pow(3,2026,100))\n",
+     "check_output": "29",
+     "review": "TOO_CLOSE",
+     "dropped": "near-copy of an existing isomorph (last two digits)"
+    },
+    {
+     "source": 19,
+     "archetype": "lines-and-circles-in-coordinates",
+     "question": "Consider the line through $(1,1)$ with slope $\\frac{3}{5}$. How many points with both coordinates integers lie on this line and have $0\\le x\\le 100$?",
+     "answer": "20",
+     "note": "Need $5\\mid 3(x-1)$, i.e., $x\\equiv 1\\pmod 5$.",
+     "check": "from fractions import Fraction as Fr\nprint(sum(1 for x in range(0, 101) if (1 + Fr(3, 5)*(x - 1)).denominator == 1))\n",
+     "check_output": "20",
+     "review": "OK"
+    },
+    {
+     "source": 20,
+     "archetype": "casework-on-a-pivot-variable",
+     "question": "In how many ways can $4$ people sit in a row of $9$ chairs so that no two of them sit in adjacent chairs?",
+     "answer": "360",
+     "note": "Choose nonadjacent chairs, then order the people.",
+     "check": "from itertools import permutations\nprint(sum(1 for p in permutations(range(9),4) if all(abs(a-b)>1 for i,a in enumerate(p) for b in p[i+1:])))\n",
+     "check_output": "360",
+     "review": "TOO_CLOSE",
+     "dropped": "near-copy of an existing isomorph (no two adjacent chairs)"
+    },
+    {
+     "source": 21,
+     "archetype": "tangents-radii-and-tangent-lengths",
+     "question": "Two circles have radii $5$ and $3$, and their centers are $10$ units apart. What is the length of a common external tangent segment, measured between the two points of tangency?",
+     "answer": "4\\sqrt{6}",
+     "note": "Right trapezoid from radii to tangent points.",
+     "check": "import sympy as sp\nprint(sp.sqrt(10**2-(5-3)**2))\n",
+     "check_output": "4*sqrt(6)",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 22,
+     "archetype": "overcounting-and-division-by-symmetry",
+     "question": "A soccer ball is a polyhedron with $12$ pentagonal faces and $20$ hexagonal faces. How many edges does it have?",
+     "answer": "90",
+     "note": "Each edge is counted by two faces.",
+     "check": "E=(12*5+20*6)//2; V=(12*5+20*6)//3\nassert V-E+32==2\nprint(E)\n",
+     "check_output": "90",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 23,
+     "archetype": "telescoping-sums-and-products",
+     "question": "With $F_1=F_2=1$ and $F_{n+1}=F_n+F_{n-1}$, compute $\\sum_{n=2}^{10}\\frac{1}{F_{n-1}F_{n+1}}$.",
+     "answer": "\\frac{4894}{4895}",
+     "note": "$\\frac{1}{F_{n-1}F_{n+1}}=\\frac{1}{F_{n-1}F_n}-\\frac{1}{F_nF_{n+1}}$.",
+     "check": "from fractions import Fraction as Fr\nF = [0, 1, 1]\nwhile len(F) < 20: F.append(F[-1] + F[-2])\nprint(sum(Fr(1, F[n-1]*F[n+1]) for n in range(2, 11)))\n",
+     "check_output": "4894/4895",
+     "review": "OK"
+    },
+    {
+     "source": 24,
+     "archetype": "modular-arithmetic",
+     "question": "For how many integers $n$ with $1\\le n\\le 100$ is $n^3-n$ divisible by $24$?",
+     "answer": "62",
+     "note": "Casework on parity of $n$ modulo 8.",
+     "check": "print(sum(1 for n in range(1,101) if (n**3-n)%24==0))\n",
+     "check_output": "62",
+     "review": "TOO_CLOSE"
+    }
+   ]
+  },
+  {
+   "paper": "2025AMC10A",
+   "problems": [
+    {
+     "n": 1,
+     "archetype": "rate-time-distance-and-work",
+     "secondary": null,
+     "confidence": "medium",
+     "why": "two travelers, different start times and speeds"
+    },
+    {
+     "n": 2,
+     "archetype": "mixtures-and-weighted-averages",
+     "secondary": null,
+     "confidence": "high",
+     "why": "combining two mixes with given percentages"
+    },
+    {
+     "n": 3,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": null,
+     "confidence": "low",
+     "why": "split on whether the longest side is a leg or the base"
+    },
+    {
+     "n": 4,
+     "archetype": "mixtures-and-weighted-averages",
+     "secondary": null,
+     "confidence": "medium",
+     "why": "team averages shift when one person joins"
+    },
+    {
+     "n": 5,
+     "archetype": "arithmetic-sequences-and-series",
+     "secondary": null,
+     "confidence": "low",
+     "why": "blocks of growing length; triangular-number positions"
+    },
+    {
+     "n": 6,
+     "archetype": "angle-chasing-and-polygons",
+     "secondary": null,
+     "confidence": "high",
+     "why": "trisected angles of an equilateral triangle; find polygon angles"
+    },
+    {
+     "n": 7,
+     "archetype": "polynomial-roots-remainder-and-factor-theorems",
+     "secondary": null,
+     "confidence": "high",
+     "why": "remainders on division by linear factors"
+    },
+    {
+     "n": 8,
+     "archetype": null,
+     "secondary": null,
+     "confidence": "high",
+     "why": "self-referential logic statements"
+    },
+    {
+     "n": 9,
+     "archetype": "polynomial-roots-remainder-and-factor-theorems",
+     "secondary": "quadratics-discriminant-vertex-completing-the-square",
+     "confidence": "low",
+     "why": "horizontal shift reduces to counting real roots of a cubic"
+    },
+    {
+     "n": 10,
+     "archetype": "the-pythagorean-theorem-and-triples",
+     "secondary": "tangents-radii-and-tangent-lengths",
+     "confidence": "high",
+     "why": "half-chord, radius and distance form a right triangle; only R^2-r^2 matters"
+    },
+    {
+     "n": 11,
+     "archetype": "arithmetic-sequences-and-series",
+     "secondary": "geometric-sequences-and-infinite-series",
+     "confidence": "medium",
+     "why": "integer arithmetic and geometric sequences sharing endpoints"
+    },
+    {
+     "n": 12,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": "the-multiplication-principle-and-constrained-slots",
+     "confidence": "high",
+     "why": "overlapping digit properties (2 is even and prime)"
+    },
+    {
+     "n": 13,
+     "archetype": "geometric-sequences-and-infinite-series",
+     "secondary": null,
+     "confidence": "high",
+     "why": "infinitely nested squares with constant ratio, alternating shading"
+    },
+    {
+     "n": 14,
+     "archetype": "circular-arrangements",
+     "secondary": "probability-as-ratio-uniform-sample-space",
+     "confidence": "medium",
+     "why": "seats around a round table with adjacency conditions"
+    },
+    {
+     "n": 15,
+     "archetype": "similar-triangles",
+     "secondary": null,
+     "confidence": "high",
+     "why": "right angles and a rectangle create similar right triangles"
+    },
+    {
+     "n": 16,
+     "archetype": "expected-value-and-linearity",
+     "secondary": "probability-as-ratio-uniform-sample-space",
+     "confidence": "medium",
+     "why": "expected value of the maximum occupancy"
+    },
+    {
+     "n": 17,
+     "archetype": "gcd-lcm-and-the-euclidean-algorithm",
+     "secondary": "modular-arithmetic",
+     "confidence": "high",
+     "why": "subtract remainders; N divides both differences"
+    },
+    {
+     "n": 18,
+     "archetype": "vieta-s-formulas",
+     "secondary": null,
+     "confidence": "high",
+     "why": "sum of reciprocals of roots across many quadratic factors"
+    },
+    {
+     "n": 19,
+     "archetype": "pascal-s-identity-and-the-hockey-stick",
+     "secondary": "arithmetic-sequences-and-series",
+     "confidence": "medium",
+     "why": "Pascal-type array; row sums double, entries accumulate"
+    },
+    {
+     "n": 20,
+     "archetype": "lines-and-circles-in-coordinates",
+     "secondary": "tangents-radii-and-tangent-lengths",
+     "confidence": "high",
+     "why": "line tangent to circle; distance from center equals radius"
+    },
+    {
+     "n": 21,
+     "archetype": "pigeonhole",
+     "secondary": null,
+     "confidence": "low",
+     "why": "extremal set; upper bound via pairing x with max-x"
+    },
+    {
+     "n": 22,
+     "archetype": "tangents-radii-and-tangent-lengths",
+     "secondary": "coordinate-geometry-and-the-shoelace-formula",
+     "confidence": "medium",
+     "why": "mutually tangent circles; center distances are radius sums"
+    },
+    {
+     "n": 23,
+     "archetype": "the-law-of-cosines",
+     "secondary": "angle-addition-and-the-double-angle",
+     "confidence": "medium",
+     "why": "three sides give cos B; half-angle for the bisector"
+    },
+    {
+     "n": 24,
+     "archetype": "bijection-and-symmetry",
+     "secondary": "combinations-and-selection",
+     "confidence": "medium",
+     "why": "no interior local minimum forces unimodal; each digit goes left or right of max"
+    },
+    {
+     "n": 25,
+     "archetype": "geometric-probability",
+     "secondary": null,
+     "confidence": "high",
+     "why": "random point in square; region bounded by circles and lines"
+    }
+   ],
+   "models": [
+    {
+     "source": 6,
+     "archetype": "angle-chasing-and-polygons",
+     "question": "In regular pentagon $ABCDE$, diagonals $\\overline{AC}$ and $\\overline{BD}$ cross at point $P$. What is the degree measure of $\\angle APB$?",
+     "answer": "72",
+     "note": "Triangle $BPC$ has two $36^\\circ$ angles.",
+     "check": "import math\nV=[(math.cos(math.radians(90+72*i)),math.sin(math.radians(90+72*i))) for i in range(5)]\nA,B,C,D,E=V\ndef inter(p1,p2,p3,p4):\n    x1,y1=p1;x2,y2=p2;x3,y3=p3;x4,y4=p4\n    den=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4)\n    t=((x1-x3)*(y3-y4)-(y1-y3)*(x3-x4))/den\n    return (x1+t*(x2-x1),y1+t*(y2-y1))\nP=inter(A,C,B,D)\nu=(A[0]-P[0],A[1]-P[1]);v=(B[0]-P[0],B[1]-P[1])\nang=math.degrees(math.acos((u[0]*v[0]+u[1]*v[1])/math.hypot(*u)/math.hypot(*v)))\nprint(round(ang,9))\n",
+     "check_output": "72.0",
+     "review": "OK"
+    },
+    {
+     "source": 7,
+     "archetype": "polynomial-roots-remainder-and-factor-theorems",
+     "question": "A polynomial $f(x)$ leaves remainder $5$ when divided by $x-2$ and remainder $-5$ when divided by $x+3$. What is the remainder when $f(x)$ is divided by $x^2+x-6$?",
+     "answer": "2x+1",
+     "note": "Remainder theorem at both roots of the quadratic divisor.",
+     "check": "import sympy as sp, random\nx=sp.symbols('x')\n# remainder r=ax+b must satisfy r(2)=5, r(-3)=-5; test with random polynomials having those remainders\na,b=sp.symbols('a b'); sol=sp.solve([2*a+b-5,-3*a+b+5],[a,b]); r=sol[a]*x+sol[b]\nfor _ in range(5):\n    q=sum(random.randint(-9,9)*x**k for k in range(5))\n    f=sp.expand((x**2+x-6)*q+r)\n    assert f.subs(x,2)==5 and f.subs(x,-3)==-5\n    assert sp.rem(f,x**2+x-6,x)==r\nprint(r)\n",
+     "check_output": "2*x + 1",
+     "review": "TOO_CLOSE",
+     "dropped": "duplicates the 2023 10A #21 companion"
+    },
+    {
+     "source": 10,
+     "archetype": "the-pythagorean-theorem-and-triples",
+     "question": "A circle passes through two adjacent vertices of a square of side $8$ and is tangent to the side of the square opposite them. What is the radius of the circle?",
+     "answer": "5",
+     "note": "Right triangle from center: $(8-r)^2+4^2=r^2$.",
+     "check": "import sympy as sp\nr=sp.symbols('r',positive=True)\n# square [0,8]^2, circle through (0,0),(8,0), tangent to y=8 -> center (4,8-r)\ns=[v for v in sp.solve(sp.Eq(4**2+(8-r)**2,r**2),r)]\nfor v in s: assert abs(sp.sqrt(16+(8-v)**2)-v)<1e-12 and 0<8-v<8\nprint(s)\n",
+     "check_output": "[5]",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 11,
+     "archetype": "arithmetic-sequences-and-series",
+     "question": "The interior angles of a convex pentagon, measured in degrees, are integers forming a strictly increasing arithmetic sequence. How many such sequences are possible?",
+     "answer": "35",
+     "note": "Sum fixes the middle angle at $108$; bound largest below $180$.",
+     "check": "cnt=0\nfor a in range(1,180):\n    for d in range(1,180):\n        angs=[a+k*d for k in range(5)]\n        if sum(angs)==540 and max(angs)<180: cnt+=1\nprint(cnt)\n",
+     "check_output": "35",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 12,
+     "archetype": "casework-on-a-pivot-variable",
+     "question": "How many ordered triples $(a,b,c)$ of integers from $1$ to $10$ satisfy $b>a$ and $b>c$?",
+     "answer": "285",
+     "note": "Fix the pivot $b$; then $(b-1)^2$ choices.",
+     "check": "print(sum(1 for a in range(1,11) for b in range(1,11) for c in range(1,11) if b>a and b>c))\n",
+     "check_output": "285",
+     "review": "TOO_CLOSE",
+     "dropped": "duplicates the 2023 10A #20 companion (middle digit larger than both neighbours)"
+    },
+    {
+     "source": 13,
+     "archetype": "geometric-sequences-and-infinite-series",
+     "question": "A ball is dropped from a height of $10$ meters. After each bounce it rises to $\\frac{3}{5}$ of the height from which it last fell. What total vertical distance does the ball travel before coming to rest?",
+     "answer": "40",
+     "note": "Down-and-up legs form geometric series with ratio $3/5$.",
+     "check": "from fractions import Fraction as F\nh=F(10); tot=h; \nfor _ in range(200):\n    h*=F(3,5); tot+=2*h\nprint(float(tot), 10+2*10*F(3,5)/(1-F(3,5)))\n",
+     "check_output": "40.0 40",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 14,
+     "archetype": "circular-arrangements",
+     "question": "A round table has $8$ equally spaced seats. Three people each take one of the seats, with every set of three seats equally likely. What is the probability that exactly two of the three are next to each other and the third is next to neither?",
+     "answer": "\\frac{4}{7}",
+     "note": "$8$ adjacent pairs, $4$ valid spots for the third; over $\\binom{8}{3}$.",
+     "check": "from itertools import combinations\nfrom fractions import Fraction as F\ngood=0;tot=0\nadj=lambda a,b:(a-b)%8 in (1,7)\nfor s in combinations(range(8),3):\n    tot+=1\n    pairs=sum(adj(a,b) for a,b in combinations(s,2))\n    if pairs==1: good+=1\nprint(F(good,tot))\n",
+     "check_output": "4/7",
+     "review": "OK"
+    },
+    {
+     "source": 15,
+     "archetype": "similar-triangles",
+     "question": "Right triangle $ABC$ has its right angle at $C$, with $AC=8$ and $BC=6$. The foot of the perpendicular from $C$ to $\\overline{AB}$ is $D$. What is the area of triangle $ACD$?",
+     "answer": "\\frac{384}{25}",
+     "note": "$\\triangle ACD\\sim\\triangle ABC$ with ratio $\\frac{8}{10}$.",
+     "check": "from sympy import *\nC=Point(0,0);A=Point(8,0);B=Point(0,6)\nD=Line(A,B).projection(C)\nprint(abs(Triangle(A,C,D).area))\n",
+     "check_output": "384/25",
+     "review": "OK"
+    },
+    {
+     "source": 16,
+     "archetype": "expected-value-and-linearity",
+     "question": "Two fair six-sided dice are rolled. What is the expected value of the larger of the two numbers shown (either one if they are equal)?",
+     "answer": "\\frac{161}{36}",
+     "note": "$P(\\max=k)=\\frac{2k-1}{36}$.",
+     "check": "from fractions import Fraction as F\nprint(sum(F(max(a,b),36) for a in range(1,7) for b in range(1,7)))\n",
+     "check_output": "161/36",
+     "review": "OK"
+    },
+    {
+     "source": 17,
+     "archetype": "gcd-lcm-and-the-euclidean-algorithm",
+     "question": "Let $d$ be the largest positive integer for which $2023$, $2655$, and $3603$ all leave the same remainder upon division by $d$. What is that common remainder?",
+     "answer": "127",
+     "note": "$d=\\gcd(632,948)=316$.",
+     "check": "nums=[2023,2655,3603]\nd=max(d for d in range(1,4000) if len({n%d for n in nums})==1)\nprint(d, nums[0]%d)\n",
+     "check_output": "316 127",
+     "review": "OK"
+    },
+    {
+     "source": 18,
+     "archetype": "vieta-s-formulas",
+     "question": "Let $r$, $s$, and $t$ be the roots of $x^3-6x^2+5x-1$. What is $(1+r)(1+s)(1+t)$?",
+     "answer": "13",
+     "note": "Equals $-f(-1)$ by the factored form.",
+     "check": "import sympy as sp\nx=sp.symbols('x'); f=x**3-6*x**2+5*x-1\nrts=sp.Poly(f).nroots()\nimport math\np=1\nfor z in rts: p*=(1+z)\nprint(sp.N(p,12), -f.subs(x,-1))\n",
+     "check_output": "13.0000000000 13",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 19,
+     "archetype": "pascal-s-identity-and-the-hockey-stick",
+     "question": "Cannonballs are stacked in a pyramid whose layers, from the top, contain $1, 3, 6, 10, \\ldots$ balls (each layer a triangular number). How many cannonballs are in a complete pyramid with $10$ layers?",
+     "answer": "220",
+     "note": "Hockey stick: $\\sum_{k=2}^{11}\\binom{k}{2}=\\binom{12}{3}$.",
+     "check": "from math import comb\nprint(sum(k*(k+1)//2 for k in range(1,11)), comb(12,3))\n",
+     "check_output": "220 220",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 20,
+     "archetype": "lines-and-circles-in-coordinates",
+     "question": "Two different lines pass through the point $(7,1)$ and are tangent to the circle $x^2+y^2=25$. What is the sum of their slopes?",
+     "answer": "\\frac{7}{12}",
+     "note": "Distance from origin equals $5$ gives $24m^2-14m-24=0$.",
+     "check": "from sympy import *\nm=symbols('m')\nsols=solve(Eq((1-7*m)**2,25*(1+m**2)),m)\n# check tangency directly: line y=m x+(1-7m) meets circle in a double point\nx=symbols('x')\nfor s in sols:\n    print(s, simplify(discriminant(expand(x**2+(s*x+1-7*s)**2-25),x)))\nprint(nsimplify(sum(sols)))\n",
+     "check_output": "-3/4 0\n4/3 0\n7/12",
+     "review": "OK"
+    },
+    {
+     "source": 22,
+     "archetype": "tangents-radii-and-tangent-lengths",
+     "question": "Circles of radii $4$ and $9$ are externally tangent and both rest on a line. A third circle sits between them on the same line, tangent to the line and to both circles. What is its radius?",
+     "answer": "\\frac{36}{25}",
+     "note": "Tangent-point spacing $2\\sqrt{Rr}$; then $\\frac1{\\sqrt r}=\\frac12+\\frac13$.",
+     "check": "from sympy import *\nr,a=symbols('r a',positive=True)\n# big circles centers (0,4),(d,9) on line y=0; d=2*sqrt(36)=12\nd=sqrt((4+9)**2-(9-4)**2)\ns=solve([Eq(a**2+(r-4)**2,(r+4)**2),Eq((d-a)**2+(9-r)**2,(9+r)**2)],[a,r],dict=True)\nprint(d,[ (simplify(t[a]),simplify(t[r])) for t in s])\n",
+     "check_output": "12 [(24/5, 36/25)]",
+     "review": "OK"
+    },
+    {
+     "source": 23,
+     "archetype": "the-law-of-cosines",
+     "question": "Triangle $ABC$ has $AB=6$, $AC=4$, and $BC=8$. The bisector of $\\angle A$ meets $\\overline{BC}$ at $D$. What is $AD$?",
+     "answer": "\\frac{6\\sqrt{6}}{5}",
+     "note": "$\\cos A=-\\frac14$; $AD=\\frac{2bc\\cos(A/2)}{b+c}$.",
+     "check": "from sympy import *\nA=Point(0,0);B=Point(6,0)\nx,y=symbols('x y',real=True)\ns=solve([x**2+y**2-16,(x-6)**2+y**2-64],[x,y],dict=True)\nC=[Point(t[x],t[y]) for t in s if t[y]>0][0]\n# bisector from A hits BC at D with BD:DC=AB:AC=6:4\nD=B+(C-B)*Rational(6,10)\nprint(nsimplify(simplify(A.distance(D))), C)\n",
+     "check_output": "6*sqrt(6)/5 Point2D(-1, sqrt(15))",
+     "review": "OK"
+    },
+    {
+     "source": 24,
+     "archetype": "bijection-and-symmetry",
+     "question": "In how many permutations $(a_1,a_2,\\ldots,a_8)$ of $1,2,\\ldots,8$ is each term after the first either larger than all earlier terms or smaller than all earlier terms?",
+     "answer": "128",
+     "note": "Build backwards: last term must be $1$ or $8$.",
+     "check": "from itertools import permutations\nc=0\nfor p in permutations(range(1,9)):\n    if all(p[i]>max(p[:i]) or p[i]<min(p[:i]) for i in range(1,8)): c+=1\nprint(c)\n",
+     "check_output": "128",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 25,
+     "archetype": "geometric-probability",
+     "question": "Two numbers $x$ and $y$ are chosen independently and uniformly at random from the interval $[0,1]$. What is the probability that $x$, $y$, and $1$ are the side lengths of an \\emph{obtuse} triangle?",
+     "answer": "\\frac{\\pi-2}{4}",
+     "note": "Region between line $x+y=1$ and unit circle.",
+     "check": "import sympy as sp\nx,y=sp.symbols('x y',positive=True)\n# obtuse with 1 the longest side: x+y>1 and x^2+y^2<1, x,y in (0,1)\nA=sp.integrate(sp.sqrt(1-x**2)-(1-x),(x,0,1))\nprint(sp.simplify(A))",
+     "check_output": "-1/2 + pi/4",
+     "review": "TOO_CLOSE"
+    }
+   ]
+  },
+  {
+   "paper": "2025AMC10B",
+   "problems": [
+    {
+     "n": 1,
+     "archetype": null,
+     "secondary": null,
+     "confidence": "high",
+     "why": "Single division with rounding down; no technique."
+    },
+    {
+     "n": 2,
+     "archetype": "cyclicity-of-powers",
+     "secondary": "modular-arithmetic",
+     "confidence": "medium",
+     "why": "Units digits of squares repeat with period 10."
+    },
+    {
+     "n": 3,
+     "archetype": "pascal-s-identity-and-the-hockey-stick",
+     "secondary": null,
+     "confidence": "low",
+     "why": "Pascal-type triangle; row sums roughly double each row."
+    },
+    {
+     "n": 4,
+     "archetype": "base-representation",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Same two digits read in base 7 and base 9."
+    },
+    {
+     "n": 5,
+     "archetype": "circles-the-inscribed-angle-theorem",
+     "secondary": "angle-chasing-and-polygons",
+     "confidence": "high",
+     "why": "Obtuse inscribed angle gives central angle; isosceles triangle with center."
+    },
+    {
+     "n": 6,
+     "archetype": "coordinate-geometry-and-the-shoelace-formula",
+     "secondary": "quadratics-discriminant-vertex-completing-the-square",
+     "confidence": "medium",
+     "why": "Area under a line in coordinates split by a vertical line."
+    },
+    {
+     "n": 7,
+     "archetype": "the-pythagorean-theorem-and-triples",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Two routes with right-triangle legs; equate total lengths."
+    },
+    {
+     "n": 8,
+     "archetype": "divisibility-rules-and-digit-sums",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Hidden-digit total must be divisible by 36 (rules for 4 and 9)."
+    },
+    {
+     "n": 9,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": "absolute-value-floor-and-piecewise",
+     "confidence": "low",
+     "why": "Linear inequalities; change of variables or case analysis on lattice points."
+    },
+    {
+     "n": 10,
+     "archetype": "polynomial-roots-remainder-and-factor-theorems",
+     "secondary": "clever-factoring",
+     "confidence": "high",
+     "why": "Two cubics share factors found by testing roots; ratio reduces."
+    },
+    {
+     "n": 11,
+     "archetype": "inclusion-exclusion",
+     "secondary": "probability-as-ratio-uniform-sample-space",
+     "confidence": "high",
+     "why": "Exactly k fixed points of a random matching uses derangements."
+    },
+    {
+     "n": 12,
+     "archetype": "regular-polygons-and-decomposition",
+     "secondary": "inscribed-and-circumscribed-circles",
+     "confidence": "medium",
+     "why": "Compare disk area to enclosing polygon area via decomposition."
+    },
+    {
+     "n": 13,
+     "archetype": "mass-points-and-cevians",
+     "secondary": "special-right-triangles",
+     "confidence": "medium",
+     "why": "Altitude and median (two cevians) cross; find division ratio."
+    },
+    {
+     "n": 14,
+     "archetype": "conditional-probability",
+     "secondary": "combinations-and-selection",
+     "confidence": "medium",
+     "why": "Place the top three sequentially into distinct groups without replacement."
+    },
+    {
+     "n": 15,
+     "archetype": "telescoping-sums-and-products",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Partial fractions of 1/(k(k+2)(k+4)) telescope."
+    },
+    {
+     "n": 16,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": "inclusion-exclusion",
+     "confidence": "medium",
+     "why": "Labeled cycle colorings with two of each color, no neighbors equal."
+    },
+    {
+     "n": 17,
+     "archetype": "arithmetic-sequences-and-series",
+     "secondary": null,
+     "confidence": "medium",
+     "why": "Running average drops by a constant, so terms form an arithmetic sequence."
+    },
+    {
+     "n": 18,
+     "archetype": "absolute-value-floor-and-piecewise",
+     "secondary": "arithmetic-sequences-and-series",
+     "confidence": "high",
+     "why": "Sum of floor of square roots grouped by value."
+    },
+    {
+     "n": 19,
+     "archetype": "similar-solids-and-scaling",
+     "secondary": "solids-volume-surface-area-diagonals",
+     "confidence": "high",
+     "why": "Frustum container: extend to pyramid; volumes scale as cube."
+    },
+    {
+     "n": 20,
+     "archetype": "tangents-radii-and-tangent-lengths",
+     "secondary": "the-pythagorean-theorem-and-triples",
+     "confidence": "high",
+     "why": "Tangent circles: center distance equals sum of radii."
+    },
+    {
+     "n": 21,
+     "archetype": "casework-on-a-pivot-variable",
+     "secondary": "counting-under-group-action-burnside",
+     "confidence": "low",
+     "why": "Neighbor-condition colorings of a 3x3 grid up to symmetry."
+    },
+    {
+     "n": 22,
+     "archetype": "divisibility-rules-and-digit-sums",
+     "secondary": "conditional-probability",
+     "confidence": "medium",
+     "why": "Near-maximal digit sum plus alternating-sum test for 11."
+    },
+    {
+     "n": 23,
+     "archetype": "linear-diophantine-equations",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Equal labels give 9(r-1)=14(c-1); count integer solutions in range."
+    },
+    {
+     "n": 24,
+     "archetype": "recursion-and-state-counting",
+     "secondary": "conditional-probability",
+     "confidence": "medium",
+     "why": "Absorption probabilities from a system of state equations."
+    },
+    {
+     "n": 25,
+     "archetype": "transformations-and-the-reflection-trick",
+     "secondary": null,
+     "confidence": "high",
+     "why": "Unfold billiard reflections into a straight line on a lattice."
+    }
+   ],
+   "models": [
+    {
+     "source": 6,
+     "archetype": "coordinate-geometry-and-the-shoelace-formula",
+     "question": "What is the area of the quadrilateral with vertices $(1,2)$, $(6,1)$, $(8,7)$, and $(3,9)$, taken in that order?",
+     "answer": "\\frac{71}{2}",
+     "note": "Shoelace formula.",
+     "check": "P=[(1,2),(6,1),(8,7),(3,9)]\ns=sum(P[i][0]*P[(i+1)%4][1]-P[(i+1)%4][0]*P[i][1] for i in range(4))\nprint(abs(s)/2)\n",
+     "check_output": "35.5",
+     "review": "TOO_CLOSE",
+     "dropped": "shoelace area already well covered in the book"
+    },
+    {
+     "source": 7,
+     "archetype": "the-pythagorean-theorem-and-triples",
+     "question": "A rectangular park is $20$ meters long. Walking from one corner to the opposite corner along two adjacent edges is $8$ meters longer than cutting straight across the diagonal. How wide is the park?",
+     "answer": "\\frac{32}{3}",
+     "note": "Square $(w+12)^2=400+w^2$.",
+     "check": "from sympy import symbols, sqrt, solve, Eq\nw = symbols('w', positive=True)\nprint(solve(Eq(20 + w, sqrt(400 + w**2) + 8), w))",
+     "check_output": "[32/3]",
+     "review": "OK"
+    },
+    {
+     "source": 8,
+     "archetype": "divisibility-rules-and-digit-sums",
+     "question": "How many four-digit positive integers have four distinct odd digits and are divisible by $9$?",
+     "answer": "24",
+     "note": "Digit sum must be $18$: only $\\{1,3,5,9\\}$ works.",
+     "check": "print(sum(1 for n in range(1000,10000) if n%9==0 and len(set(str(n)))==4 and all(int(d)%2 for d in str(n))))\n",
+     "check_output": "24",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 10,
+     "archetype": "polynomial-roots-remainder-and-factor-theorems",
+     "question": "Find the sum of all real numbers $c$ for which the polynomials $x^3+cx^2-4$ and $x^2-x-2$ have a common root.",
+     "answer": "4",
+     "note": "Factor theorem at each root $2$ and $-1$.",
+     "check": "import sympy as sp\nx,c=sp.symbols('x c')\nvals=set()\nfor r in sp.solve(x**2-x-2,x):\n    vals|=set(sp.solve((x**3+c*x**2-4).subs(x,r),c))\nprint(sorted(vals), sum(vals))\n",
+     "check_output": "[-1, 5] 4",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 11,
+     "archetype": "inclusion-exclusion",
+     "question": "How many integers from $1$ to $1000$ are divisible by \\emph{none} of $6$, $10$, and $15$?",
+     "answer": "734",
+     "note": "Inclusion-exclusion on three overlapping divisibility sets.",
+     "check": "print(sum(1 for n in range(1,1001) if n%6 and n%10 and n%15))\n",
+     "check_output": "734",
+     "review": "TOO_CLOSE",
+     "dropped": "near-copy of existing inclusion-exclusion isomorphs"
+    },
+    {
+     "source": 12,
+     "archetype": "regular-polygons-and-decomposition",
+     "question": "A circle is inscribed in a square of side $2$, and in each corner of the square a smaller circle is drawn tangent to the two sides at that corner and to the inscribed circle. What fraction of the area of the square is covered by the five disks?",
+     "answer": "\\frac{3(23-16\\sqrt{2})\\pi}{4}",
+     "note": "Corner radius $\\rho$: $\\sqrt{2}(1-\\rho)=1+\\rho$, so $\\rho=3-2\\sqrt{2}$.",
+     "check": "from sympy import symbols, solve, sqrt, pi, nsimplify, simplify\nr = symbols('r', positive=True)\n# square [0,2]^2, big circle center (1,1) radius 1; corner circle center (r,r)\nrho = [s for s in solve(sqrt(2)*(1 - r) - (1 + r), r) if s < 1][0]\nratio = simplify(pi*(1 + 4*rho**2)/4)\nprint(simplify(rho), ratio, simplify(ratio - (69 - 48*sqrt(2))*pi/4))\nimport math\nrr = float(rho); print(math.hypot(1-rr,1-rr), 1+rr)",
+     "check_output": "3 - 2*sqrt(2) 3*pi*(23 - 16*sqrt(2))/4 0\n1.17157287525381 1.17157287525381",
+     "review": "OK"
+    },
+    {
+     "source": 13,
+     "archetype": "mass-points-and-cevians",
+     "question": "In triangle $ABC$, point $D$ lies on $\\overline{BC}$ with $BD:DC=2:3$, and point $E$ lies on $\\overline{AC}$ with $AE:EC=1:2$. Segments $\\overline{AD}$ and $\\overline{BE}$ meet at $P$. What is $\\frac{AP}{PD}$?",
+     "answer": "\\frac{5}{4}",
+     "note": "Masses $4,3,2$ at $A,B,C$.",
+     "check": "import sympy as sp\nA=sp.Matrix([0,0]);B=sp.Matrix([7,0]);C=sp.Matrix([2,5])\nD=B+sp.Rational(2,5)*(C-B); E=A+sp.Rational(1,3)*(C-A)\nt,u=sp.symbols('t u'); s=sp.solve(list(A+t*(D-A)-(B+u*(E-B))),[t,u])\nprint(s[t]/(1-s[t]))\n",
+     "check_output": "5/4",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 14,
+     "archetype": "conditional-probability",
+     "question": "A box holds three coins: two are fair and one has heads on both sides. A coin is drawn at random and flipped twice, landing heads both times. What is the probability that it is the two-headed coin?",
+     "answer": "\\frac{2}{3}",
+     "note": "Bayes: condition on two heads.",
+     "check": "from fractions import Fraction as F\nnum=F(1,3)*1; den=num+F(2,3)*F(1,4)\nprint(num/den)\n",
+     "check_output": "2/3",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 15,
+     "archetype": "telescoping-sums-and-products",
+     "question": "Evaluate $\\displaystyle\\prod_{k=2}^{50}\\left(1-\\frac{1}{k^2}\\right)$.",
+     "answer": "\\frac{51}{100}",
+     "note": "Factor each term; product telescopes.",
+     "check": "from fractions import Fraction as F\np=F(1)\nfor k in range(2,51): p*=1-F(1,k*k)\nprint(p)\n",
+     "check_output": "51/100",
+     "review": "TOO_CLOSE",
+     "dropped": "near-copy of an existing isomorph"
+    },
+    {
+     "source": 16,
+     "archetype": "casework-on-a-pivot-variable",
+     "question": "How many ordered pairs $(a,b)$ of positive integers satisfy $a^2+b<50$?",
+     "answer": "203",
+     "note": "Case on $a$ from $1$ to $6$.",
+     "check": "print(sum(1 for a in range(1,60) for b in range(1,60) if a*a+b<50))\n",
+     "check_output": "203",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 17,
+     "archetype": "arithmetic-sequences-and-series",
+     "question": "In how many ways can $100$ be written as the sum of two or more consecutive positive integers?",
+     "answer": "2",
+     "note": "Sum $=k(2a+k-1)/2$; analyse factor pairs of $200$.",
+     "check": "c=0\nfor a in range(1,101):\n    for k in range(2,101):\n        if k*(2*a+k-1)//2==100 and k*(2*a+k-1)%2==0: c+=1\nprint(c)\n",
+     "check_output": "2",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 18,
+     "archetype": "absolute-value-floor-and-piecewise",
+     "question": "Find the positive real number $x$ such that $x\\lfloor x\\rfloor=38$.",
+     "answer": "\\frac{19}{3}",
+     "note": "$\\lfloor x\\rfloor=n$ forces $n^2\\le 38<n(n+1)$.",
+     "check": "from fractions import Fraction as F\nimport math\nsols=[F(38,n) for n in range(1,40) if math.floor(F(38,n))==n]\nprint(sols)\n",
+     "check_output": "[Fraction(19, 3)]",
+     "review": "TOO_CLOSE",
+     "dropped": "duplicates the 2023 10B #22 companion"
+    },
+    {
+     "source": 19,
+     "archetype": "similar-solids-and-scaling",
+     "question": "Two statues are geometrically similar; the smaller is $30$ cm tall and needs $90$ grams of paint to cover its surface. How many grams of paint are needed for the larger statue, which is $50$ cm tall?",
+     "answer": "250",
+     "note": "Surface area scales with the square of length.",
+     "check": "from fractions import Fraction as F\nprint(90*F(50,30)**2)\n",
+     "check_output": "250",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 20,
+     "archetype": "tangents-radii-and-tangent-lengths",
+     "question": "In square $ABCD$ with side $4$ and bottom side $\\overline{AB}$, quarter-circle arcs of radius $4$ are centered at $A$ and at $B$. One circle is tangent to side $\\overline{CD}$ and externally tangent to both arcs; another lies inside both arcs, tangent to them and to side $\\overline{AB}$. Find the ratio of the larger radius to the smaller.",
+     "answer": "6",
+     "note": "Center distances: $4+r$ for external, $4-r$ for internal tangency.",
+     "check": "from sympy import symbols, solve, sqrt, Eq\nr = symbols('r', positive=True)\ns = 4\nsmall = solve(Eq(sqrt((s/2)**2 + (s - r)**2), s + r), r)\nbig = solve(Eq(sqrt((s/2)**2 + r**2), s - r), r)\nprint(small, big, big[0]/small[0])",
+     "check_output": "[0.250000000000000] [1.50000000000000] 6.00000000000000",
+     "review": "OK"
+    },
+    {
+     "source": 22,
+     "archetype": "divisibility-rules-and-digit-sums",
+     "question": "What is the smallest positive multiple of $11$ whose digits add up to $23$?",
+     "answer": "869",
+     "note": "Alternating-sum rule plus digit-sum constraint.",
+     "check": "n=11\nwhile sum(map(int,str(n)))!=23: n+=11\nprint(n)\n",
+     "check_output": "869",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 23,
+     "archetype": "linear-diophantine-equations",
+     "question": "Tiles in a hallway are numbered $1$ to $2000$. Ana steps on tiles $7, 18, 29, \\ldots$ (every eleventh tile) and Ben steps on tiles $5, 18, 31, \\ldots$ (every thirteenth tile). How many tiles are stepped on by both?",
+     "answer": "14",
+     "note": "Solve $11i-13j=-2$; common tiles are $18+143t$.",
+     "check": "ana = set(range(7, 2001, 11)); ben = set(range(5, 2001, 13))\ncommon = sorted(ana & ben)\nprint(len(common), common[:3], common[-1])",
+     "check_output": "14 [18, 161, 304] 1877",
+     "review": "OK"
+    },
+    {
+     "source": 24,
+     "archetype": "recursion-and-state-counting",
+     "question": "A fair coin is flipped repeatedly until two heads appear in a row. What is the probability that this happens on exactly the $8$th flip?",
+     "answer": "\\frac{13}{256}",
+     "note": "Strings with no HH counted by a Fibonacci recursion.",
+     "check": "from itertools import product\nfrom fractions import Fraction as F\nc=0\nfor s in product('HT',repeat=8):\n    t=''.join(s)\n    if t.endswith('HH') and 'HH' not in t[:-1]: c+=1\nprint(F(c,2**8))\n",
+     "check_output": "13/256",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 25,
+     "archetype": "transformations-and-the-reflection-trick",
+     "question": "Rectangle $ABCD$ has $A=(0,0)$, $B=(10,0)$, $C=(10,6)$, $D=(0,6)$. A ball leaves $A$ aimed at the point $(4,6)$ and bounces off the sides (angle in equals angle out) until it first reaches a corner. How long is its path?",
+     "answer": "10\\sqrt{13}",
+     "note": "Unfold: first lattice point on $y=\\frac32x$ is $(20,30)$.",
+     "check": "from fractions import Fraction as F\nimport math\nW, Hh = 10, 6\nx, y = F(0), F(0); dx, dy = F(4), F(6)   # aimed from A=(0,0) at (4,6)\nL = 0.0; corners = {(0,0):'A',(10,0):'B',(10,6):'C',(0,6):'D'}\nfor _ in range(100):\n    ts = []\n    ts.append(((W - x)/dx) if dx > 0 else (-x/dx))\n    ts.append(((Hh - y)/dy) if dy > 0 else (-y/dy))\n    t = min(ts)\n    x, y = x + t*dx, y + t*dy\n    L += t*math.hypot(dx, dy)\n    if (x, y) in corners:\n        print(corners[(x, y)], L, 10*math.sqrt(13)); break\n    if x in (0, W): dx = -dx\n    if y in (0, Hh): dy = -dy",
+     "check_output": "D 36.05551275463989 36.05551275463989",
+     "review": "OK"
+    }
+   ]
+  }
+ ]
+}

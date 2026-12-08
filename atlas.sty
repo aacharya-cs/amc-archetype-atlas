@@ -257,6 +257,19 @@
   colback=accent!7,left=12pt,right=12pt,top=4pt,bottom=4pt,halign=center,
   before skip=6pt,after skip=6pt}
 
+% ---------------------------------------------------------------- past contests
+% \amcref{2024}{10A}{14}: a citation (never the text) of a past AMC problem,
+% linked to its page on the AoPS Wiki.
+\newcommand{\amcref}[3]{\href{https://artofproblemsolving.com/wiki/index.php/#1\string_AMC\string_#2\string_Problems/Problem\string_#3}{#1~AMC~#2~\##3}}
+% One line under the trigger: where this archetype has appeared on recent contests.
+\newtcolorbox{seenontheamc}{enhanced,breakable,sharp corners,boxrule=0pt,frame hidden,
+  colback=white,borderline west={1.2pt}{0pt}{accent!50},left=9pt,right=4pt,top=1pt,bottom=1pt,
+  before skip=0pt,after skip=6pt,fontupper=\small,
+  before upper={\textsf{\bfseries\color{accent}Seen on the AMC.}\enspace\ignorespaces}}
+% Heading inside the isomorphs for companion problems to past contest problems.
+\newcommand{\modelledhead}{\par\addvspace{4pt}\noindent
+  {\sffamily\small\bfseries\color{accent}Companions to recent AMC problems}\par\nopagebreak\vspace{1pt}}
+
 % ---------------------------------------------------------------- isomorphs
 % Each problem number links to its answer; each answer number links back.
 \newcommand{\isolabel}[1]{\hypertarget{iso:\currarch:#1}{}%
