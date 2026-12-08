@@ -6,8 +6,8 @@ Theory, Algebra, Geometry, Trigonometry, Complex Numbers), each with a trigger, 
 worked examples, 30+ original practice problems ("isomorphs") and a confusable-with note,
 plus a hyperlinked answer key: 2,621 problems in all, every answer code-verified.
 
-**Read online:** https://aacharya-cs.github.io/amc/AMC-Archetype-Atlas.pdf (opens in the browser)<br>
-**Download:** https://github.com/aacharya-cs/amc/releases/latest/download/AMC-Archetype-Atlas.pdf
+**Read online:** https://aacharya-cs.github.io/amc-archetype-atlas/AMC-Archetype-Atlas.pdf (opens in the browser)<br>
+**Download:** https://github.com/aacharya-cs/amc-archetype-atlas/releases/latest/download/AMC-Archetype-Atlas.pdf
 
 Every push to `main` is built by CI, and the new PDF replaces the one on the **Latest build**
 release and on the GitHub Pages site, so both links always serve the current book.
