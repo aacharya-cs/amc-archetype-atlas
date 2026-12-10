@@ -1,7 +1,7 @@
 % !TEX root = ../main.tex
 \chaptertheme{atlasblue}{0}
 \chapter{Counting and Probability}\label{ch:counting}
-\chapterlead{Twenty-two archetypes, and a foundation beneath them.}
+\chapterlead{Twenty-seven archetypes, and a foundation beneath them.}
 
 Counting is the chapter where students most often \emph{get the right answer for
 the wrong reason}, and where they most often cannot tell whether their answer is
@@ -2537,6 +2537,154 @@ Expected value is an \emph{average}, not a probability. It need not be an outcom
 --- 3.5 is not a face of a die, and a family cannot have 2.3 children.
 \end{confusable}
 
+\archetype{mean-median-mode-and-range}{Mean, Median, Mode, and Range}
+\begin{trigger}
+``The average of the remaining scores.'' ``When one more number is added, the mean rises by 2.'' ``A list of seven positive integers has median 10 and a unique mode.'' ``What is the largest possible value in the list?'' A table or chart of running averages. Any time the words \emph{mean}, \emph{median}, \emph{mode} or \emph{range} appear with an unknown entry.
+\end{trigger}
+%<amc-generated>
+\begin{seenontheamc}
+\amcref{2024}{10A}{12}.
+\end{seenontheamc}
+%</amc-generated>
+
+\subsection{Theory}
+
+\begin{definition}[The four statistics]
+Let $a_1\le a_2\le\cdots\le a_n$ be a list written in increasing order. Its \emph{mean} is $\bar a = (a_1+\cdots+a_n)/n$. Its \emph{median} is $a_{(n+1)/2}$ if $n$ is odd and $\tfrac12\bigl(a_{n/2}+a_{n/2+1}\bigr)$ if $n$ is even. A \emph{mode} is a value occurring most often; the mode is \emph{unique} if exactly one value attains the maximum count. The \emph{range} is $a_n-a_1$.
+\end{definition}
+
+The mean is the only one of the four that depends on every entry, and it depends on them only through their sum. That is the whole archetype for the mean:
+
+\begin{keyidea}
+\textbf{Convert every average into a total.} Sum $=$ count $\times$ mean. Work with totals; divide only at the end.
+\end{keyidea}
+
+\begin{theorem}[Adding or removing one value]
+Let a list of $n$ numbers have mean $m$. Appending a value $x$ produces a list of $n+1$ numbers with mean $m'$ if and only if
+\[x = (n+1)m' - nm, \qquad\text{equivalently}\qquad x - m = (n+1)(m'-m).\]
+Removing a value $x$ from a list of $n$ numbers with mean $m$ leaves mean $m'$ if and only if $x = nm-(n-1)m'$.
+\end{theorem}
+
+\begin{proof}
+The original total is $nm$ and the new total is $(n+1)m'$; the difference of the totals is the added value. Rearranging, $x - m = (n+1)m' - (n+1)m$. Removal is the same statement read backwards.
+\end{proof}
+
+The second form says: the newcomer's excess over the old mean is shared equally among all $n+1$ members, each receiving $m'-m$. A value equal to the mean changes nothing; a value $12$ above the mean of $5$ numbers raises the mean by $12/6=2$.
+
+\begin{corollary}[Running means]
+If $M_k$ is the mean of the first $k$ terms of a sequence, then the $k$th term is $kM_k-(k-1)M_{k-1}$.
+\end{corollary}
+
+\begin{proof}
+The first $k$ terms total $kM_k$ and the first $k-1$ total $(k-1)M_{k-1}$; subtract.
+\end{proof}
+
+The median depends only on the middle of the sorted list, which gives it two useful properties.
+
+\begin{proposition}[What the median controls]
+In a sorted list of odd length $n=2r+1$ with median $a_{r+1}=M$, the $r$ entries $a_1,\dots,a_r$ are at most $M$ and the $r$ entries $a_{r+2},\dots,a_n$ are at least $M$; changing any entry without moving it past $M$ leaves the median unchanged. For even length the same holds with the two middle entries in place of $a_{r+1}$.
+\end{proposition}
+
+\begin{proof}
+Immediate from the sorted order: an entry below the middle position stays below it as long as it does not cross the middle value, so the middle position is still occupied by the same value.
+\end{proof}
+
+When a list has an unknown entry $x$, the median is a \emph{piecewise} function of $x$: it depends on where $x$ falls among the known values. Do casework on that position, solve in each case, and keep only solutions consistent with the case.
+
+\begin{proposition}[Extremal construction]
+Suppose the sum $S$ of a list is fixed (by its mean and length). Then the largest entry is as large as possible exactly when the sum of the other entries is as small as possible subject to the constraints. And the largest entry of $n$ entries is always at least $S/n$, so to make it small, push the entries toward equality.
+\end{proposition}
+
+\begin{proof}
+The largest entry equals $S$ minus the sum of the others, so maximising it is minimising that sum. For the second claim, if the largest entry is $L$, then each of the $n$ entries is at most $L$, so $S\le nL$.
+\end{proof}
+
+In practice: fix the median position, then fill the slots below it with the smallest admissible values, the slots above it with the smallest values at least the median, and check the mode condition last, since a unique mode forbids other values from repeating as often.
+
+\subsection{Worked examples}
+
+\begin{example}
+\emph{Five quiz scores have mean $84$. When the lowest score is dropped, the remaining four have mean $88$. What was the lowest score?}
+
+Totals: $5\cdot 84=420$ and $4\cdot 88=352$. The dropped score is $420-352=68$. Note that we never needed the four individual scores.
+\end{example}
+
+\begin{example}
+\emph{A list of numbers has mean $20$. When the number $44$ is appended, the mean becomes $23$. How many numbers were in the original list?}
+
+By the theorem, $44-20=(n+1)(23-20)$, so $n+1=8$ and $n=7$. Check: $7\cdot 20+44=184=8\cdot 23$.
+\end{example}
+
+\begin{example}
+\emph{The six numbers $3,8,11,15,20,x$ have median equal to their mean. Find the sum of all possible real values of $x$.}
+
+The mean is $(57+x)/6$. The median depends on where $x$ sits.
+\begin{itemize}
+\item $x\le 8$: the middle pair is $8,11$, median $9.5$, so $57+x=57$ and $x=0$. Consistent.
+\item $8\le x\le 15$: the middle pair is $x,11$ (in some order), so $(57+x)/6=(x+11)/2$, giving $57+x=3x+33$ and $x=12$. Consistent.
+\item $x\ge 15$: the middle pair is $11,15$, median $13$, so $57+x=78$ and $x=21$. Consistent.
+\end{itemize}
+The sum is $0+12+21=33$. Forgetting the first and last cases is the usual error.
+\end{example}
+
+\begin{example}
+\emph{A list of $7$ positive integers has median $10$, a unique mode of $12$, and mean $11$. What is the largest possible value in the list?}
+
+The total is $77$. Sorted, $a_4=10$, so $12$ can only occupy positions $5$ to $7$. If $12$ appears three times, then $a_7=12$. Otherwise $12$ appears exactly twice, at $a_5=a_6=12$, and every other value appears at most once. Then $a_1<a_2<a_3$ are distinct and below $10$ (if $a_3=10$, then $10$ would also appear twice), so $a_1+a_2+a_3\ge 1+2+3$. Hence
+\[a_7 \le 77-6-10-24 = 37,\]
+attained by $1,2,3,10,12,12,37$.
+\end{example}
+
+\begin{example}
+\emph{For every $n$, the mean of the first $n$ terms of a sequence is $n+4$. What is the $10$th term?}
+
+By the running-mean corollary the $10$th term is $10\cdot 14-9\cdot 13=140-117=23$. (In general the $n$th term is $n(n+4)-(n-1)(n+3)=2n+3$.)
+\end{example}
+
+\subsection{Isomorphs}
+\begin{isomorphs}
+\item Six numbers have mean $15$. Four of them have mean $12$. What is the mean of the other two?
+\item Find the median of $14,3,9,21,7,12,18,2$.
+\item A student's mean on eight tests is $85$. What score on the ninth test makes the mean exactly $86$?
+\item Seven numbers have mean $10$. One is removed and the remaining six have mean $9$. Which number was removed?
+\item A class of $20$ students has mean score $72$. A new student joins and the mean becomes $73$. What did the new student score?
+\item Five consecutive odd integers have mean $37$. What is the largest of them?
+\item The median of the six numbers $2,5,9,13,20,x$ is $10$. Find $x$.
+\item The list $3,5,5,9,12,x$, with $x$ an integer, has a unique mode, and its mean is $2$ more than its mode. Find $x$.
+\item Six positive integers have mean $10$. What is the largest possible value of the largest one?
+\item Five different positive integers have mean $12$. What is the largest possible value of the largest one?
+\item Thirty students reported their number of siblings: six said $0$, twelve said $1$, eight said $2$, three said $3$, and one said $4$. Find the mean minus the median.
+\item A teacher computes the mean of $25$ scores as $80$, then notices that a score of $96$ was entered as $69$. What is the correct mean?
+\item In a class, the $12$ boys have mean score $70$ and the $18$ girls have mean score $80$. What is the mean score of the whole class?
+\item A cyclist rides $60$ km at $30$ km/h and then $60$ km at $60$ km/h. What is her average speed for the whole trip?
+\item A chart shows a cyclist's running mean distance after each of the first five days: $20,25,24,26,27$ km. How far did she ride on day $5$?
+\item A seller's running mean of daily sales after each of six days was $40,46,44,47,46,45$. On which day were sales greatest, and what were they?
+\item A student's mean on four tests is $82$. Each test is scored out of $100$. What is the least number of further tests needed to raise the mean to at least $90$?
+\item Ten numbers have mean $50$. Removing the largest leaves mean $48$; removing the smallest (and keeping the largest) leaves mean $53$. What is the range of the ten numbers?
+\item Seven positive integers have median $9$ and mean $9$. What is the largest possible value of the largest one?
+\item Five positive integers have mean $6$, median $7$, and a unique mode of $8$. How many such lists (in increasing order) are there?
+\item For every $n$, the mean of the first $n$ terms of a sequence is $3n$. Find the $20$th term.
+\item Four numbers have median $10$ and mean $12$. The largest is three times the smallest, and the two middle numbers differ by $4$. Find the largest.
+\item Find the mean minus the median of the first $50$ positive perfect squares.
+\item Appending $21$ to a list raises its mean by $2$; appending $3$ to the original list instead lowers its mean by $1$. How many numbers are in the original list?
+\item Eleven positive integers have mean $11$ and median $11$. What is the largest possible range?
+\item Seven different positive integers have median $9$ and mean $9$. What is the smallest possible value of the largest one?
+\item Six positive integers have mean $7$, median $6$, unique mode $3$, and range $10$. Find the largest.
+\item Five positive integers have range $8$, mean $6$, median $5$, and $5$ as their only mode. Find every possible value of the largest.
+\item Find the sum of all real $x$ for which the median of $3,6,10,14,x$ equals the mean.
+\item Nine positive integers have mean $10$, median $6$, and a unique mode of $4$. What is the largest possible value of the largest one?
+\end{isomorphs}
+%<amc-generated>
+\modelledhead
+\begin{isomorphs}[resume]
+\item After each of her first five chemistry tests, Priya recomputed the average of all her tests so far. The five averages, in order, were $72$, $78$, $76$, $79$, and $80$. What is the difference between her highest and her lowest single test score?
+\end{isomorphs}
+%</amc-generated>
+
+\begin{confusable}
+\emph{Mixtures and Weighted Averages}. If the data arrive as \emph{groups} with their own means and sizes (two classes, two solutions), the tool is the weighted average or lever rule. If the data are \emph{individual entries} of one list and the question involves adding, removing or arranging those entries --- or the median, mode or range --- it is this archetype.
+\end{confusable}
+
 \archetype{geometric-probability}{Geometric Probability}
 \begin{trigger}
 A continuous sample space. "A point is chosen at random in a square." "Two people arrive at random times." Any probability whose answer is an area ratio.
@@ -2996,6 +3144,246 @@ so much as the technique underneath \emph{Overcounting and Division by Symmetry}
 \emph{habit} of looking for it must be trained explicitly.
 \end{confusable}
 
+\archetype{double-counting-and-eulers-formula}{Double Counting and Euler's Formula}
+\begin{trigger}
+Every object of one kind ``touches'' a fixed number of objects of another kind: each edge has two ends, each face has five sides, each member sits on three committees. A polyhedron or a map described only by its faces and the edges at each vertex, with one count missing. Labels on vertices, totals asked for on faces or edges. A sum over all subsets, or over all pairs, that seems to need a long list.
+\end{trigger}
+%<amc-generated>
+\begin{seenontheamc}
+\amcref{2023}{10A}{6}, \amcref{2023}{10A}{18}.
+\end{seenontheamc}
+%</amc-generated>
+
+\subsection{Theory}
+
+One set, counted two ways. That is the whole archetype; Euler's formula is the
+one extra equation that turns it into a machine for polyhedra.
+
+\begin{theorem}[Double counting]
+Let $A$ and $B$ be finite sets and let $R$ be a set of pairs $(a,b)$ with
+$a\in A$, $b\in B$ (the \emph{incidences}). Write $r(a)$ for the number of pairs
+containing $a$ and $r(b)$ for the number containing $b$. Then
+\[\sum_{a\in A} r(a) \;=\; |R| \;=\; \sum_{b\in B} r(b).\]
+In particular, if every $a$ lies in exactly $s$ pairs and every $b$ in exactly
+$t$ pairs, then $s|A| = t|B|$.
+\end{theorem}
+
+\begin{proof}
+Sort the pairs of $R$ by their first entry: the class of $a$ has $r(a)$ pairs and
+the classes partition $R$, so by the addition principle $|R|=\sum_a r(a)$. Sorting
+by the second entry gives $|R|=\sum_b r(b)$.
+\end{proof}
+
+Picture $R$ as a $0$--$1$ table with a row for each $a$ and a column for each $b$.
+Row sums and column sums both add up to the number of $1$s. Every result below is
+that sentence with a particular table.
+
+\begin{corollary}[Handshake lemma]
+In any graph, $\sum_v \deg v = 2E$. Hence the number of vertices of odd degree is even.
+\end{corollary}
+
+\begin{proof}
+Incidences are pairs (vertex, edge at that vertex). Each vertex $v$ is in $\deg v$
+of them; each edge has two ends, so is in exactly $2$. If an odd number of degrees
+were odd, the sum of degrees would be odd, but it equals $2E$.
+\end{proof}
+
+\begin{corollary}[Polyhedron incidences]
+For a polyhedron with $V$ vertices, $E$ edges and $F$ faces, let $s_f$ be the number
+of sides of face $f$ and $d_v$ the number of edges at vertex $v$. Then
+\[\sum_f s_f = 2E = \sum_v d_v .\]
+Since every face has at least $3$ sides and every vertex at least $3$ edges,
+$3F\le 2E$ and $3V\le 2E$.
+\end{corollary}
+
+\begin{proof}
+Count (face, edge on that face) pairs: each edge borders exactly two faces. Count
+(vertex, edge at that vertex) pairs: each edge has exactly two ends.
+\end{proof}
+
+Incidence counts give relations between $V$, $E$, $F$ but never pin all three. The
+missing equation is Euler's. The book's convention is to say what is assumed, and
+here two facts from topology are imported, not proved.
+
+\textbf{Imported facts.} (i) \emph{Jordan curve theorem}: a closed curve drawn in the
+plane without self-crossings separates the plane into exactly two regions, an inside
+and an outside. (ii) A drawing of a connected graph with no cycle leaves the plane in
+one piece. (iii) The vertices and edges of a convex polyhedron can be drawn in the
+plane without crossings so that its faces become the regions of the drawing (one
+face becoming the unbounded region): look through one face from just outside it,
+or project radially onto a sphere and then onto a plane.
+
+\begin{lemma}[Trees]
+A connected graph with $V$ vertices and no cycle has exactly $V-1$ edges.
+\end{lemma}
+
+\begin{proof}
+Induct on $V$; $V=1$ is clear. For $V\ge2$ take a longest path. Its endpoint $u$ has
+no neighbour off the path (that would lengthen the path) and none on it other than
+its successor (that would close a cycle), so $\deg u=1$. Deleting $u$ and its edge
+leaves a connected graph with no cycle on $V-1$ vertices, which has $V-2$ edges by
+induction; put the edge back.
+\end{proof}
+
+\begin{theorem}[Euler's formula]
+A connected graph drawn in the plane without crossings, with $V$ vertices, $E$ edges
+and $F$ regions (the unbounded one included), satisfies
+\[V-E+F=2.\]
+By imported fact (iii), the same holds for every convex polyhedron.
+\end{theorem}
+
+\begin{proof}
+Induct on $E$. If the graph has no cycle, it has $E=V-1$ by the lemma and $F=1$ by
+fact (ii), so $V-E+F=V-(V-1)+1=2$. Otherwise choose an edge $e$ lying on a cycle.
+By fact (i) the cycle has an inside and an outside, so the regions on the two sides
+of $e$ are different. Erase $e$: those two regions merge into one, so $F$ drops by $1$;
+$E$ drops by $1$; $V$ is unchanged; and the graph stays connected, because the rest
+of the cycle still joins the ends of $e$. So $V-E+F$ is unchanged, and it equals
+$2$ by induction.
+\end{proof}
+
+\begin{keyidea}
+\textbf{Two incidence equations plus Euler give three equations in $V$, $E$, $F$.}
+Write each count you know as a sum over faces or over vertices, set it equal to $2E$,
+and finish with $V-E+F=2$.
+\end{keyidea}
+
+The most useful packaging combines all three into one identity.
+
+\begin{proposition}[Charge identity]
+For any convex polyhedron (or connected plane drawing),
+\[\sum_f (6-s_f) + 2\sum_v (3-d_v) = 12.\]
+So if every vertex has degree $3$, then $\sum_f (6-s_f)=12$; and if every face is a
+triangle, then $\sum_v (6-d_v)=12$.
+\end{proposition}
+
+\begin{proof}
+By the incidence corollary, $\sum_f(6-s_f)=6F-2E$ and $2\sum_v(3-d_v)=6V-4E$. The
+total is $6(V-E+F)=12$. If all $d_v=3$ the second sum vanishes. If all $s_f=3$, then
+$3F=2E$ and the identity reads $2E+6V-4E=12$, i.e.\ $\sum_v(6-d_v)=6V-2E=12$.
+\end{proof}
+
+Read it as: hexagons and degree-$3$ vertices are ``free''; everything else costs or
+earns charge, and the books must balance at $12$. That is why every soccer ball has
+exactly $12$ pentagons, however many hexagons it has.
+
+\begin{corollary}[Edge bounds]
+A simple graph drawn in the plane without crossings, with $V\ge3$ vertices, has
+$E\le 3V-6$. If it has no triangle, $E\le 2V-4$.
+\end{corollary}
+
+\begin{proof}
+If the graph is disconnected, join its pieces by extra edges (bridges) drawn without crossings; this raises $E$ and, since a bridge lies on no cycle, creates no triangle. So assume it is connected. Each region is bounded
+by at least $3$ edge-sides (at least $4$ with no triangle), and the edge-sides of all
+regions total $2E$, so $3F\le 2E$ (resp.\ $4F\le 2E$). Substitute $F=2-V+E$.
+\end{proof}
+
+\subsection{Worked examples}
+
+\begin{example}
+\emph{Every face of a convex polyhedron is a triangle, and every vertex meets either
+$5$ or $6$ edges. The polyhedron has $32$ faces. How many vertices meet $6$ edges?}
+
+Faces: $3F=2E$ gives $E=48$. Euler: $V=2-32+48=18$. If $a$ vertices have degree $5$
+and $b$ have degree $6$, then $a+b=18$ and $5a+6b=2E=96$, so $b=6$ (and $a=12$).
+
+The charge identity predicts $a=12$ before any arithmetic: degree-$6$ vertices are
+free, so $\sum_v(6-d_v)=a=12$ always. The face count only decides $b$.
+\end{example}
+
+\begin{example}
+\emph{Twelve students form clubs. Every club has exactly $4$ members and every
+student is in exactly $3$ clubs. How many clubs are there? Could the same be
+arranged with $15$ students?}
+
+Count (student, club) memberships: $12\cdot 3 = 4c$, so $c=9$. With $15$ students,
+$45 = 4c$ has no integer solution, so no.
+
+The second answer is the archetype at its sharpest: a single double count proves an
+impossibility with no case analysis at all.
+\end{example}
+
+\begin{example}
+\emph{The $20$ vertices of a regular dodecahedron are labelled $1,2,\dots,20$. Each
+face receives the sum of the labels at its five vertices. Find the total of the $12$
+face sums, and show some face sum is at least $53$.}
+
+Count (vertex, face) incidences weighted by the label. Every vertex lies on $3$
+faces, so each label is counted $3$ times:
+\[\text{total} = 3(1+2+\cdots+20) = 3\cdot 210 = 630.\]
+The average face sum is $630/12 = 52.5$, so some face sum is at least $53$.
+
+Sum by vertices, not by faces. The weight a label receives is the number of faces
+through its vertex, never the number of vertices on a face.
+\end{example}
+
+\begin{example}
+\emph{A convex polyhedron has $12$ pentagonal and $20$ hexagonal faces, with three
+faces at every vertex. Find $V$ and $E$.}
+
+Faces: $2E = 12\cdot5+20\cdot6 = 180$, so $E=90$. Vertices: $3V=2E$, so $V=60$.
+Check: $60-90+32=2$. Euler was not needed to find anything here; it is a free check
+that the data are consistent.
+\end{example}
+
+\begin{example}
+\emph{Show that neither $K_5$ (five points, all pairs joined) nor $K_{3,3}$ (three
+houses each joined to three utilities) can be drawn in the plane without crossings.}
+
+$K_5$ has $V=5$, $E=10>3\cdot5-6=9$. $K_{3,3}$ has no triangle (every edge joins a
+house to a utility, so any cycle alternates and is even), and $E=9>2\cdot6-4=8$.
+Both contradict the edge bounds.
+\end{example}
+
+\subsection{Isomorphs}
+\begin{isomorphs}
+\item A graph has nine vertices with degrees $1,2,2,3,3,4,4,5,6$. How many edges does it have?
+\item At a meeting of $12$ people, each person shakes hands with exactly $5$ others. How many handshakes occur?
+\item A convex polyhedron has $8$ vertices and $18$ edges. How many faces does it have?
+\item A convex polyhedron has $20$ faces, all triangles. How many vertices does it have?
+\item A pyramid has $30$ edges. How many faces does it have?
+\item For a prism whose bases are $9$-gons, find $V+E+F$.
+\item A club has $9$ committees of $6$ members each, and every member serves on exactly $3$ committees. How many members does the club have?
+\item Every vertex of a convex polyhedron meets exactly $3$ edges, and the polyhedron has $14$ faces. How many vertices does it have?
+\item A $6\times6$ grid of unit squares is drawn. How many unit-length segments does the drawing contain?
+\item A $4\times4\times4$ cube is built from $64$ unit cubes. How many pairs of unit cubes share a face?
+\item Find the sum of the sizes of all $1024$ subsets of $\{1,2,\dots,10\}$.
+\item For each $3$-element subset of $\{1,2,\dots,8\}$, add up its elements. Find the total over all such subsets.
+\item A convex polyhedron has $6$ square faces and $8$ hexagonal faces, with three faces at every vertex. How many edges does it have?
+\item Every face of a convex polyhedron is a triangle, and it has $30$ vertices. How many faces does it have?
+\item The eight faces of a regular octahedron are labelled $1$ through $8$. Each vertex receives the sum of the labels on the faces that meet there. Find the sum of the six vertex numbers.
+\item The vertices of a regular icosahedron are labelled $1$ through $12$. Each edge receives the sum of the labels at its ends. Find the total over all $30$ edges.
+\item A connected graph with $10$ vertices and $17$ edges is drawn in the plane without crossings. Into how many regions, including the unbounded one, does it divide the plane?
+\item What is the largest number of edges in a simple graph on $12$ vertices that can be drawn in the plane without crossings?
+\item How many segments joining two vertices of a regular icosahedron pass through its interior?
+\item A country has $25$ towns. Is it possible that every town is joined by direct roads to an odd number of other towns?
+\item In a class of $13$ students, friendship is mutual and every student has exactly $4$ or exactly $5$ friends in the class. At most how many students have exactly $5$ friends?
+\item A convex polyhedron has only pentagonal and hexagonal faces, three faces at every vertex, and exactly $30$ hexagons. How many vertices does it have?
+\item A convex polyhedron has $10$ faces, each a triangle or a quadrilateral, and exactly $4$ edges meet at every vertex. How many faces are triangles?
+\item A convex polyhedron has only triangular and hexagonal faces, with three faces meeting at every vertex. How many faces are triangles?
+\item On an $8\times8$ chessboard, how many unordered pairs of squares are a knight's move apart?
+\item Nine points are joined by straight ``lines'', each containing exactly $3$ of the points, so that every pair of points lies on exactly one line. How many lines are there?
+\item The faces of a cube are labelled $2,3,5,7,11,13$. Each vertex receives the sum of the labels on its three faces, and each edge receives the sum of the numbers at its two ends. Find the total of the $12$ edge numbers.
+\item Four triangles are drawn in the plane, no two touching. Counting the unbounded region, find $V-E+F$ for this drawing.
+\item A picture frame is a square slab with a square hole through it; split its top and bottom into $4$ trapezoids each, so all $16$ faces are quadrilaterals. Find $V-E+F$.
+\item What is the largest number of edges in a simple graph on $10$ vertices with no triangle that can be drawn in the plane without crossings?
+\end{isomorphs}
+%<amc-generated>
+\modelledhead
+\begin{isomorphs}[resume]
+\item A puzzle league has $20$ players. Every match is played by exactly $4$ players, and each player took part in exactly $5$ matches. At the start of each match, every player shakes hands once with each of the other three players in that match. Counting repeats, how many handshakes took place in total?
+\item A map on a globe divides its whole surface into countries. Each country is bordered by either $4$ or $6$ border segments, exactly three countries meet at every corner point, and exactly two of the countries are bordered by $6$ segments. How many corner points does the map have?
+\end{isomorphs}
+%</amc-generated>
+
+\begin{confusable}
+\emph{Bijection and Symmetry}. A bijection matches two \emph{different} sets one-to-one
+and concludes that they have the same size. Double counting takes \emph{one} set of
+incidences, adds it up by rows and then by columns, and sets the two expressions
+equal; the unknown lives inside one of the expressions, usually multiplied by a
+degree.
+\end{confusable}
+
 \archetype{counting-under-group-action-burnside}{Counting Under Group Action (Burnside)}
 \begin{trigger}
 "How many distinct colorings," where rotations (and maybe reflections) count as the same. Necklaces. Cube faces. A round table with identical objects.
@@ -3299,9 +3687,707 @@ Choosing \emph{these} boxes is the whole insight, and it comes from reading the 
 \end{isomorphs}
 
 \begin{confusable}
-Nothing, really. Pigeonhole is the only archetype in
-this chapter that proves \emph{existence without construction}. If a problem says
-``show there must be'' and asks for no number, it is almost certainly this.
+\emph{Extremal Problems: Bound, Then Construct}. Pigeonhole proves
+\emph{existence without construction}: ``show there must be'' with no number asked is
+almost certainly this. Once the question asks for the \emph{least} number that
+guarantees something, pigeonhole supplies only the bound, and you still owe the
+construction showing one fewer is not enough.
+\end{confusable}
+
+\archetype{invariants-parity-and-monovariants}{Invariants, Parity, and Monovariants}
+\begin{trigger}
+``Repeatedly,'' ``a move consists of,'' ``after some number of steps.'' Numbers erased and replaced on a board; coins flipped in groups; tiles on a board with squares removed. ``Is it possible to reach\ldots,'' ``what is the final number,'' ``must the process stop,'' ``how many moves.'' Any process with too many possible histories to follow one by one.
+\end{trigger}
+%<amc-generated>
+\begin{seenontheamc}
+\amcref{2024}{10A}{3}, \amcref{2024}{10B}{16}.
+\end{seenontheamc}
+%</amc-generated>
+
+\subsection{Theory}
+
+A process is a set of \emph{states} and a list of allowed \emph{moves}, each turning
+one state into another. You cannot follow every history. You look instead for a
+number attached to each state that the moves cannot change.
+
+\begin{definition}
+An \emph{invariant} is a function $I$ on states with $I(s')=I(s)$ whenever a move
+turns $s$ into $s'$. A \emph{monovariant} is a function that changes in only one
+direction: $M(s')<M(s)$ for every move (or $>$ for every move).
+\end{definition}
+
+\begin{theorem}[Invariance principle]
+If $I$ is an invariant and $I(\text{start})\ne I(\text{target})$, the target can
+never be reached. If the process is known to end in a single state, that state
+has the value $I(\text{start})$.
+\end{theorem}
+
+\begin{proof}
+Along any sequence of moves $s_0\to s_1\to\cdots\to s_n$, induction on $k$ gives
+$I(s_k)=I(s_0)$. So every reachable state has the starting value.
+\end{proof}
+
+The theorem is trivial; the skill is finding $I$. Ask what a move does to the
+obvious candidates, in roughly this order.
+
+\begin{keyidea}
+\textbf{Try the sum, the parity, the sum mod $n$, the product, a colouring.} Compute
+what one move does to it. If the change is $0$ (or $0$ mod something), you have an
+invariant. If the change is always negative, you have a monovariant.
+\end{keyidea}
+
+\begin{proposition}[Parity of a sum]
+If a move replaces $a$ and $b$ by $a+b$, by $|a-b|$, or by any number of the same
+parity as $a+b$, then the parity of the total sum is invariant.
+\end{proposition}
+
+\begin{proof}
+$|a-b|=a+b-2\min(a,b)\equiv a+b\pmod 2$. The other numbers are untouched, so the
+total changes by an even amount.
+\end{proof}
+
+The same argument gives invariants mod any $n$: if a move changes a quantity only by
+multiples of $n$, the quantity mod $n$ is invariant. Cutting a piece of paper into $4$
+adds $3$ pieces, so the count of pieces is fixed mod $3$.
+
+\begin{theorem}[Colouring]
+Colour a board like a chessboard. If a region has unequal numbers of black and white
+squares, it cannot be tiled by dominoes. More generally, at most
+$\min(\text{black},\text{white})$ dominoes fit without overlap.
+\end{theorem}
+
+\begin{proof}
+A domino covers two adjacent squares, which have opposite colours. So any set of
+$k$ non-overlapping dominoes covers $k$ black and $k$ white squares, and
+$k\le\min(\text{black},\text{white})$. A tiling would need equality on both sides.
+\end{proof}
+
+A colouring is an invariant in disguise: the quantity (black covered) $-$ (white
+covered) starts at $0$ and stays $0$ as dominoes are placed. For $1\times3$ pieces,
+colour square $(r,c)$ by $(r+c)\bmod 3$; each piece then covers one square of each
+colour.
+
+\begin{theorem}[Monovariant]
+If every move lowers a quantity $M$ that is always a nonnegative integer, the process
+stops after at most $M(\text{start})$ moves, whatever choices are made. If every
+move lowers $M$ by exactly $1$ and the process stops only when $M=0$, it lasts
+exactly $M(\text{start})$ moves.
+\end{theorem}
+
+\begin{proof}
+After $k$ moves, $M\le M(\text{start})-k$, and $M\ge0$, so $k\le M(\text{start})$.
+In the exact case $M=M(\text{start})-k$ after $k$ moves, and stopping means $M=0$.
+\end{proof}
+
+An invariant answers ``where can it end?''; a monovariant answers ``must it end, and
+when?'' Many problems need one of each: a monovariant to show the process stops, and
+an invariant to identify the state it stops in.
+
+\subsection{Worked examples}
+
+\begin{example}
+\emph{The numbers $1,2,\dots,20$ are on a board. A move erases two numbers $a$, $b$
+and writes $a+b-1$. After $19$ moves one number is left. What is it?}
+
+Each move lowers the total by exactly $1$. The total starts at $210$, so the last
+number is $210-19=191$, whatever the order.
+\end{example}
+
+\begin{example}
+\emph{Same board, but now a move writes $|a-b|$. Can the last number be $1$?}
+
+By the parity proposition, the parity of the total is invariant. It starts at $210$,
+even, so the last number is even. It cannot be $1$.
+
+Notice what the invariant does \emph{not} say: it does not claim every even number is
+reachable. Invariants prove impossibility; possibility needs a construction.
+\end{example}
+
+\begin{example}
+\emph{One square is removed from a $5\times5$ board. For how many of the $25$
+choices can the remaining $24$ squares be tiled by dominoes?}
+
+Colour with the corners black: $13$ black, $12$ white. Removing a white square leaves
+$13$ black and $11$ white, so by the colouring theorem no tiling exists. That leaves
+at most $13$ choices, the black squares $(r,c)$ with $r+c$ even.
+
+Each of them works. If $r$ and $c$ are both odd, the rows above and below the hole
+come in even numbers and are covered by vertical dominoes; in the hole's row, the
+cells to the left and right come in even numbers and are covered by horizontal ones.
+If $r$ and $c$ are both even, the $3\times3$ block centred at the hole is a ring of
+$8$ squares, tiled by $4$ dominoes; the rest of its three rows splits into blocks of
+even width, covered by horizontal dominoes; the remaining rows come in even numbers
+and are covered by vertical ones. The answer is $13$.
+\end{example}
+
+\begin{example}
+\emph{Ten coins in a row show $\mathrm{HHHHHTTTTT}$. A move picks two neighbouring
+coins showing $\mathrm{HT}$, in that order, and turns them into $\mathrm{TH}$. Must the
+process stop, and after how many moves?}
+
+Let $M$ be the number of pairs (head, tail) with the head somewhere to the left of the
+tail. A move swaps one adjacent such pair and changes no other pair's order, so $M$
+drops by exactly $1$. The process stops only when no head stands left of a tail, i.e.\
+$M=0$. Initially every head is left of every tail, so $M=5\cdot5=25$. The process
+always lasts exactly $25$ moves.
+\end{example}
+
+\begin{example}
+\emph{An island has $10$ red, $14$ green and $21$ blue lizards. When two lizards of
+different colours meet, both change to the third colour. Can all $45$ lizards ever be
+the same colour?}
+
+A meeting changes the counts $(r,g,b)$ by $(-1,-1,+2)$ in some order. Every pairwise
+difference then changes by $0$ or $\pm3$, so each difference mod $3$ is invariant.
+Initially $10,14,21\equiv1,2,0\pmod3$: all three differences are nonzero mod $3$. All
+one colour means two counts equal $0$, a difference of $0$. Impossible.
+\end{example}
+
+\subsection{Isomorphs}
+\begin{isomorphs}
+\item The numbers $1$ through $10$ are on a board. A move erases two numbers $a$, $b$ and writes $a+b+2$. What number remains at the end?
+\item The numbers $1$ through $9$ are on a board. A move erases two numbers and writes their positive difference (or $0$). What is the smallest possible final number?
+\item A $6\times8$ chocolate bar is broken along its grid lines, one piece at a time, into $48$ unit squares. How many breaks are needed?
+\item A sheet of paper is cut into $4$ pieces; then repeatedly one of the pieces is cut into $4$. What is the smallest number of pieces greater than $2024$ that can occur?
+\item The numbers $1$ through $5$ are on a board. A move erases $a$ and $b$ and writes $ab+a+b$. What number remains at the end?
+\item Nine coins all show heads. A move flips exactly two of them. Can all nine show tails?
+\item Starting from $1234$, a move either adds $9$ or rearranges the digits (no leading zero). Can you reach $4000$?
+\item A pile of $50$ stones is split repeatedly; splitting a pile into piles of sizes $a$ and $b$ scores $ab$. When all piles have size $1$, what is the total score?
+\item Ten coins show $\mathrm{HTHTHTHTHT}$. A move turns a neighbouring $\mathrm{HT}$ into $\mathrm{TH}$. How many moves are made before no move is possible?
+\item Can a knight start at the corner a1 of a chessboard, visit every square exactly once, and finish at the opposite corner h8?
+\item On an infinite chessboard, what is the fewest number of moves a knight needs to reach the square immediately to the right of its starting square?
+\item Start with the pair $(391,255)$. A move replaces the larger number by the larger minus the smaller. When the two numbers become equal, what is their common value?
+\item Two opposite corner squares are removed from a $10\times10$ board. At most how many dominoes can be placed on it without overlap?
+\item Ten coins show heads. A move flips exactly $4$ of them. What is the fewest number of moves that makes all ten show tails?
+\item A frog starts at $0$ on the number line and makes $10$ jumps, each of length $3$ or $5$ in either direction. How many different positions can it end at?
+\item Five lamps stand in a circle, all off. A move toggles two neighbouring lamps. How many of the $32$ on/off patterns can be reached?
+\item An island has $4$ red, $6$ green and $9$ blue lizards; two lizards of different colours that meet both turn the third colour. Which colour, if any, can all $19$ lizards end up?
+\item In a $3\times3$ grid of signs, all are $+$ except one corner, which is $-$. A move flips every sign in one row or one column. Can all signs become $+$?
+\item Three numbers $3,4,5$ are on a board. A move replaces two numbers $a$, $b$ by $\tfrac{a+b}{\sqrt2}$ and $\tfrac{a-b}{\sqrt2}$. Can the board ever read $1,1,7$?
+\item Around a circle stand six numbers $1,0,1,0,0,0$. A move adds $1$ to two neighbouring numbers. Can all six numbers become equal?
+\item A machine turns the pair $(a,b)$ into $(a+b,b)$ or $(a,a+b)$. Starting from $(1,1)$, can it reach $(12,18)$? Can it reach $(21,13)$, and if so in how few moves?
+\item The numbers $1$ through $6$ are on a board. A move erases $a$, $b$ and writes $\tfrac{ab}{a+b}$. What number remains at the end?
+\item Starting from $1000$, a move halves the number if it is even and subtracts $1$ if it is odd. How many moves does it take to reach $0$?
+\item One corner square is removed from an $8\times8$ board. Can the remaining $63$ squares be tiled by $1\times3$ rectangles?
+\item A $4\times4$ grid of coins all show heads. A move flips the four coins of any $2\times2$ block. How many patterns can be reached?
+\item Four tokens sit on squares $1$ to $4$ of a row of $12$ squares. A move slides one token one square to the right onto an empty square. How many moves are made before no move is possible?
+\item Can a $4\times4$ board be tiled by four T-shaped tetrominoes?
+\item Five integers are chosen. Must two of them have an even sum?
+\item The numbers $1$ to $9$ fill a $3\times3$ grid in reading order. A move adds $1$ to two side-adjacent cells, or subtracts $1$ from both. If all nine cells become equal, what is the common value?
+\item A row of boxes starts with $100$ tokens in box $1$. A move takes two tokens from any box and puts one token in the next box. How many moves are made before no move is possible?
+\end{isomorphs}
+%<amc-generated>
+\modelledhead
+\begin{isomorphs}[resume]
+\item A deck has $27$ cards numbered $1$ through $27$. A step removes any two cards from the deck and puts in one new card showing the units digit of the sum of the two removed numbers. Steps continue until a single card is left. What number does it show?
+\end{isomorphs}
+%</amc-generated>
+
+\begin{confusable}
+\emph{Pigeonhole}. Both prove existence or impossibility without a construction, but
+pigeonhole is static: a fixed collection is sorted into boxes and some box overflows.
+An invariant argument needs a \emph{process}: moves applied in sequence and a quantity
+that every move preserves (or always lowers). No moves, no invariant.
+\end{confusable}
+
+\archetype{extremal-problems-bound-and-construct}{Extremal Problems: Bound, Then Construct}
+\begin{trigger}
+``What is the largest number of \ldots{} such that \ldots'', ``the smallest number of
+\ldots{} needed to'', ``the fewest moves'', ``the minimum number of guesses that
+\emph{guarantees}''. The objects are subsets, placements, schedules or move sequences; a
+single number is asked for; and the condition is a rule every admissible object must obey,
+not a formula to evaluate. If you can picture both ``a good example'' and ``why you cannot
+do better'', you are here.
+\end{trigger}
+%<amc-generated>
+\begin{seenontheamc}
+\amcref{2023}{10B}{10}, \amcref{2024}{10A}{4}, \amcref{2024}{10A}{20}, \amcref{2024}{10B}{5}, \amcref{2024}{10B}{12}, \amcref{2025}{10A}{21}.
+\end{seenontheamc}
+%</amc-generated>
+
+\subsection{Theory}
+
+An extremal answer is a two-sided claim. To say that the largest admissible size is $M$
+is to say two different things, and each needs its own argument.
+
+\begin{definition}[The two halves]
+Let $\mathcal{A}$ be a family of admissible objects and $|X|$ the quantity to be
+maximized. Then $\max_{X\in\mathcal{A}}|X| = M$ means:
+\begin{itemize}
+\item \textbf{Bound:} every $X\in\mathcal{A}$ has $|X|\le M$;
+\item \textbf{Construction:} some $X\in\mathcal{A}$ has $|X| = M$.
+\end{itemize}
+For a minimum, reverse the inequality in the bound.
+\end{definition}
+
+\begin{keyidea}
+\textbf{A bound without a construction, or a construction without a bound, is not an
+answer.} The construction proves ``at least $M$''; the bound proves ``at most $M$''.
+\end{keyidea}
+
+On a multiple-choice paper a good construction often eliminates every smaller choice and
+the bound becomes a sanity check --- but a construction alone can never tell you that a
+larger choice is impossible, and a bound alone (``at most $\lceil 100/7\rceil$'') is very
+often not attained. The tools below are the standard ways to produce each half.
+
+\begin{theorem}[Block bound]
+Partition the ground set into blocks $B_1,\dots,B_k$. If every admissible set meets each
+block in at most $c$ elements, then every admissible set has at most $ck$ elements.
+\end{theorem}
+
+\begin{proof}
+An admissible $S$ is the disjoint union of the pieces $S\cap B_i$, so by the addition
+principle $|S| = \sum_i |S\cap B_i| \le ck$.
+\end{proof}
+
+The whole skill is choosing blocks so small that the condition caps each one, and so few
+that the cap is tight. The prototype:
+
+\begin{corollary}[Spacing]
+The largest subset of $\{1,\dots,n\}$ in which any two elements differ by at least $d$ has
+exactly $\lceil n/d\rceil$ elements.
+\end{corollary}
+
+\begin{proof}
+Bound: cut $\{1,\dots,n\}$ into $\lceil n/d\rceil$ runs of at most $d$ consecutive
+integers. Two elements of one run differ by less than $d$, so each run holds at most one
+chosen element. Construction: $1, 1+d, 1+2d,\dots$, the numbers $\le n$ that are
+$\equiv 1 \pmod d$; there are $\lceil n/d\rceil$ of them.
+\end{proof}
+
+For ``guarantee'' problems --- guesses, marks or shots that must hit a hidden object
+wherever it is --- the bound comes from disjointness.
+
+\begin{lemma}[Packing bounds hitting]
+Suppose a set $H$ of marked cells must meet every possible hidden target. If $m$ of the
+possible targets are pairwise disjoint, then $|H|\ge m$.
+\end{lemma}
+
+\begin{proof}
+Each of the $m$ disjoint targets contains a marked cell, and no cell lies in two of them,
+so these marked cells are distinct.
+\end{proof}
+
+So a minimum-guarantee problem is solved when you find $m$ disjoint targets and a marking
+of size $m$ that meets every target: the two halves meet. Marking cells whose coordinates
+satisfy $i+j\equiv c \pmod L$ hits every straight run of $L$ cells, because the run passes
+through all $L$ residues; this is the standard construction.
+
+For fewest steps, the bound comes from limiting what one step can achieve.
+
+\begin{lemma}[Potential bound]
+If a quantity $\varphi$ changes by at most $1$ per move, then reaching a state from a start
+needs at least $|\varphi(\text{end})-\varphi(\text{start})|$ moves.
+\end{lemma}
+
+\begin{proof}
+After $t$ moves $\varphi$ has changed by at most $t$, by the triangle inequality.
+\end{proof}
+
+For choosing as many items as possible under a budget, the bound is an exchange argument.
+
+\begin{proposition}[Cheapest first]
+Given items with costs $c_1\le c_2\le\cdots\le c_n$ and budget $B$, the largest number of
+items one can afford is the largest $k$ with $c_1+\cdots+c_k\le B$.
+\end{proposition}
+
+\begin{proof}
+Construction: the $k$ cheapest items are affordable. Bound: any set of $k+1$ items costs
+at least $c_1+\cdots+c_{k+1}$, since replacing each chosen item by a cheaper unchosen one
+(an exchange) never raises the total and ends at the $k+1$ cheapest. That sum exceeds $B$.
+\end{proof}
+
+The same exchange idea gives averaging bounds: $k$ distinct positive integers with largest
+element $m$ sum to at most $m+(m-1)+\cdots+(m-k+1)$.
+
+Finally, one classical bound whose proof shows the method at its sharpest.
+
+\begin{theorem}[Sum-free sets]
+Call $S$ sum-free if $x+y\notin S$ whenever $x,y\in S$ (with $x=y$ allowed). The largest
+sum-free subset of $\{1,\dots,n\}$ has $\lceil n/2\rceil$ elements.
+\end{theorem}
+
+\begin{proof}
+Bound: let $S=\{a_1<\dots<a_k\}$ be sum-free. The $k-1$ numbers $a_k-a_1,\dots,a_k-a_{k-1}$
+are distinct, lie in $\{1,\dots,a_k-1\}$, and none is in $S$, since
+$a_i+(a_k-a_i)=a_k\in S$. So $S$ and these differences are $2k-1$ distinct numbers in
+$\{1,\dots,a_k\}$, giving $2k-1\le a_k\le n$, that is $k\le \frac{n+1}{2}$.
+Construction: the odd numbers in $\{1,\dots,n\}$ (a sum of two odds is even). There are
+$\lceil n/2\rceil$ of them.
+\end{proof}
+
+\subsection{Worked examples}
+
+\begin{example}
+\emph{What is the largest subset of $\{1,\dots,40\}$ in which any two elements differ by
+at least $3$?}
+
+Bound: the blocks $\{1,2,3\},\{4,5,6\},\dots,\{37,38,39\},\{40\}$ are $14$ blocks, and a
+block holds at most one element. Construction: $1,4,7,\dots,40$, which is $14$ numbers.
+Answer: $14$.
+\end{example}
+
+\begin{example}
+\emph{A straight $1\times 3$ ship lies, horizontally or vertically, on a $5\times 5$ board.
+Each shot names one cell. What is the fewest shots, fixed in advance, that is certain to
+hit the ship?}
+
+Bound: remove the centre cell; the rest of the board splits, pinwheel fashion, into four
+$2\times 3$ rectangles, and each holds two parallel ships. That is $8$ disjoint ship
+positions. So at least $8$ shots are needed.
+Construction: label rows and columns $0$ to $4$ and shoot the cells with $i+j\equiv 0
+\pmod 3$. There are $1+4+3=8$ of them (sums $0$, $3$, $6$), and any three consecutive cells
+in a line have three consecutive values of $i+j$, one of which is a multiple of $3$.
+Answer: $8$.
+\end{example}
+
+\begin{example}
+\emph{Starting from $1$, each move either doubles the number or adds $1$. What is the
+fewest moves that reaches $100$?}
+
+Let $\varphi(n)$ be the number of binary digits of $n$ plus the number of $1$s among them.
+Doubling appends a $0$: $\varphi$ rises by exactly $1$. Adding $1$ to a number ending in
+$t\ge 0$ ones turns them to zeros and one $0$ to a $1$: the count of ones changes by
+$1-t$, and the length grows (by $1$) only when the number was all ones, where $t\ge 1$. In
+every case $\varphi$ rises by at most $1$. Since $\varphi(1)=2$ and
+$100=1100100_2$ gives $\varphi(100)=7+3=10$, at least $8$ moves are needed.
+Construction: $1\to2\to3\to6\to12\to24\to25\to50\to100$, which is $8$ moves.
+\end{example}
+
+\begin{example}
+\emph{A student has $100$ minutes and nine tasks taking $3,5,8,11,13,17,20,25,30$
+minutes. What is the largest number of tasks she can finish?}
+
+Cheapest first: $3+5+8+11+13+17+20=77\le 100$, so $7$ tasks are possible. Any $8$ tasks
+take at least $77+25=102>100$ minutes. Answer: $7$.
+\end{example}
+
+\begin{example}
+\emph{Seven distinct positive integers sum to $100$. What is the smallest possible value of
+the largest one?}
+
+The naive bound $\lceil 100/7\rceil=15$ is not attained: it ignores distinctness. If the
+largest is $m$, the sum is at most $m+(m-1)+\dots+(m-6)=7m-21$, so $7m-21\ge 100$ and
+$m\ge 18$. Construction: $7,13,14,15,16,17,18$ sums to $100$. Answer: $18$.
+
+This is the two-half discipline in miniature. The first bound you write is a bound, but
+only the matching construction tells you it is the answer.
+\end{example}
+
+\subsection{Isomorphs}
+\begin{isomorphs}
+\item What is the largest subset of $\{1,\dots,50\}$ in which any two elements differ by
+  at least $4$?
+\item What is the largest subset of $\{1,\dots,30\}$ that contains no two consecutive
+  integers?
+\item What is the largest subset of $\{1,\dots,20\}$ in which no two elements sum to
+  $21$?
+\item A shopper with $\$50$ sees eight different gifts priced $\$2,\$3,\$5,\$7,\$9,\$12,
+  \$15,\$20$. What is the largest number of gifts she can buy?
+\item Five distinct positive integers sum to $60$. What is the smallest possible value of
+  the largest?
+\item Five distinct positive integers sum to $60$. What is the largest possible value of
+  the largest?
+\item A hidden block of $4$ consecutive cells lies somewhere in a row of $20$ cells. What
+  is the fewest cells you must probe, chosen in advance, to be sure of probing a cell of
+  the block?
+\item What is the largest number of kings that can be placed on an $8\times 8$ board so
+  that no two attack each other (that is, no two are in adjacent squares, including
+  diagonally)?
+\item What is the smallest positive integer whose digits sum to $50$?
+\item What is the fewest coins, using values $1$, $5$, $10$ and $25$ cents, that make
+  exactly $99$ cents?
+\item What is the largest subset $S$ of $\{1,\dots,25\}$ such that $x+y\notin S$ for all
+  $x,y\in S$ (with $x=y$ allowed)?
+\item Eight distinct positive integers have mean $15$. What is the largest possible value
+  of the smallest?
+\item What is the fewest weights (each a whole number of grams) that, placed together on
+  one pan of a balance, can match every whole number of grams from $1$ to $60$?
+\item What is the fewest cells of a $4\times 4$ grid that must be marked so that every
+  $2\times 2$ square of four cells contains a marked cell?
+\item How many subsets of $\{1,\dots,10\}$ (including the empty set) contain no two
+  consecutive integers?
+\item Starting from $1$, each move doubles the number or adds $1$. What is the fewest
+  moves that reaches $200$?
+\item What is the fewest powers of $2$ (repetition allowed; $1=2^0$ counts) whose sum is
+  $2025$?
+\item What is the largest subset of $\{1,\dots,20\}$ in which no two elements differ by
+  exactly $5$?
+\item What is the largest subset of $\{1,\dots,40\}$ in which no element divides another?
+\item What is the fewest people needed in a room to be certain that two of them were born
+  in the same month?
+\item What is the largest subset of $\{1,\dots,30\}$ in which no element is three times
+  another?
+\item What is the largest subset of $\{1,\dots,100\}$ in which no two elements differ by
+  exactly $2$?
+\item A frog at $0$ on the number line jumps $5$ or $7$ units at a time, left or right.
+  What is the fewest jumps that lands it at $1$?
+\item What is the fewest moves a knight needs to travel from one corner of an $8\times 8$
+  board to the opposite corner?
+\item What is the largest number of integers that can be chosen from $\{1,\dots,50\}$ so
+  that no two chosen integers have a sum divisible by $7$?
+\item What is the largest number of cells of a $5\times 5$ grid that can be shaded so that
+  no $2\times 2$ square is entirely shaded?
+\item What is the fewest positive perfect squares (repetition allowed) whose sum is
+  $2023$?
+\item In a round-robin tournament of $7$ teams, every pair plays once and there are no
+  ties. What is the largest number of teams that can finish with exactly $5$ wins?
+\item What is the fewest cells of an $8\times 8$ board that must be marked so that every
+  straight row or column of $3$ consecutive cells contains a marked cell?
+\item What is the fewest cells of a $7\times 7$ board that must be marked so that every
+  straight row or column of $4$ consecutive cells contains a marked cell?
+\end{isomorphs}
+%<amc-generated>
+\modelledhead
+\begin{isomorphs}[resume]
+\item Tiles numbered $1$ through $40$ are in a bag, and tiles are drawn one at a time without replacement. What is the fewest tiles that must be drawn to be certain that two of the drawn tiles have numbers adding up to exactly $30$?
+\item A theatre has $8$ rows of $11$ seats, arranged in a rectangular grid. For one performance no two occupied seats may be next to each other in the same row, in the same column, or diagonally. What is the largest audience the theatre can seat?
+\item A jeweller has a two-pan balance and wants a set of brass weights, each a whole number of grams, so that any object weighing a whole number of grams from $1$ to $300$ can be balanced, with weights allowed on either pan. What is the fewest weights the set can contain?
+\item Seven friends each collect a different whole number of stamps, and together they have $100$ stamps. What is the largest possible number of stamps held by the friend with the third-most stamps?
+\end{isomorphs}
+%</amc-generated>
+
+\begin{confusable}
+\emph{Pigeonhole}. Pigeonhole proves that something \emph{must} happen and needs only one
+half, an existence argument, with the bad example usually trivial. An extremal problem
+asks for the exact optimum of a size or a count of moves, and both halves --- the bound
+and an explicit construction that meets it --- are real work.
+\end{confusable}
+
+\archetype{logic-and-truth-teller-puzzles}{Logic and Truth-Teller Puzzles}
+\begin{trigger}
+``Always tells the truth'' and ``always lies''; knights and knaves; ``exactly one of
+them is lying''; a numbered list of statements that talk about the list itself (``at
+least two of these statements are false''); a row or circle of people who all say
+the same sentence about their neighbours; a list of clues about who owns, plays or
+finished what. There are no numbers to compute until the very end. The work is
+deciding which assignments of true and false can hold at once.
+\end{trigger}
+%<amc-generated>
+\begin{seenontheamc}
+\amcref{2025}{10A}{8}.
+\end{seenontheamc}
+%</amc-generated>
+
+\subsection{Theory}
+
+Every puzzle of this kind has a finite set of unknowns, each with two values (knight or
+knave, true or false) or with values from a small list (who owns which pet). An
+\emph{assignment} gives every unknown a value. The puzzle is a list of constraints, and
+the answer is read off from the assignments that satisfy all of them.
+
+\begin{definition}[The speaking rule]
+A knight's statements are all true and a knave's are all false. So ``$P$ says $S$''
+is exactly the constraint
+\[ [P \text{ is a knight}] = [S \text{ is true}], \]
+where $[\cdot]$ is the truth value. A statement in a list that refers to the list obeys
+the same rule with ``$P$ is a knight'' replaced by ``this statement is true''.
+\end{definition}
+
+Two consequences are used constantly.
+
+\begin{lemma}[Two reflexes]
+\textup{(a)} No one can say ``I am a knave.''
+\textup{(b)} If $A$ says ``$B$ is a knight'', then $A$ and $B$ are of the same type; if
+$A$ says ``$B$ is a knave'', they are of opposite types.
+\end{lemma}
+
+\begin{proof}
+(a) A knight saying it would speak falsely; a knave saying it would speak truly. Either
+way the speaking rule fails. (b) The rule says $[A]=[B]$ in the first case and
+$[A]=[\text{not }B]$ in the second.
+\end{proof}
+
+\textbf{Case split and contradiction.} The basic method is to assume one value for a
+single unknown, follow the forced consequences, and either reach a contradiction (that
+case is impossible) or a full assignment. This is exhaustive because the two cases
+cover every assignment, so a puzzle with a unique answer is solved when every case but
+one has died.
+
+\begin{keyidea}
+\textbf{A case is eliminated only by a contradiction, and a survivor is accepted only
+after it is checked against every statement.} Forgetting the check is the commonest
+error: a hypothesis can avoid contradiction in the statements you used and still break
+one you skipped.
+\end{keyidea}
+
+Self-referential lists look tangled, but almost all of them collapse to one number.
+
+\begin{theorem}[Fixed-point method]
+Suppose each of $n$ statements says something whose truth depends only on the number $T$
+of true statements in the list. For each $T\in\{0,\dots,n\}$ let $c(T)$ be the number of
+statements that \emph{would} be true if exactly $T$ were true. Then the consistent
+assignments correspond exactly to the solutions of $c(T)=T$; for each solution the
+assignment is the one that makes true exactly the statements true at $T$.
+\end{theorem}
+
+\begin{proof}
+In a consistent assignment with $T$ true statements, the true statements are exactly
+those whose content holds at $T$, and there are $c(T)$ of them, so $c(T)=T$. Conversely,
+if $c(T)=T$, declare true the $c(T)$ statements whose content holds at $T$. Then exactly
+$T$ statements are true, so each statement's declared value matches its content.
+\end{proof}
+
+Since ``$F$ are false'' is ``$n-F$ are true'', statements that count false ones fit the
+theorem too. Note that the equation can have no solution (the list is a paradox), one
+solution, or many; ``how many consistent assignments'' is a fair question.
+
+\textbf{Rows and circles.} When everyone makes the same claim about their neighbours,
+each person's type is tied to the types of the people next to them. Translate the claim
+into a local rule (``every knight has only knave neighbours'', ``every knave has a knight
+neighbour''), then describe the allowed patterns as blocks. Counting consistent
+assignments becomes counting arrangements of blocks.
+
+\textbf{Grid deductions.} Who-owns-what puzzles are about bijections between finite sets.
+Each clue deletes some pairings; when a person, or an object, is left with one possible
+partner, it is fixed, and that partner is deleted for everyone else. When elimination
+stalls, case-split on the unknown with the fewest remaining options.
+
+\subsection{Worked examples}
+
+\begin{example}
+\emph{$A$ says ``$B$ is a knave.'' $B$ says ``$A$ and $C$ are of the same type.'' $C$
+says ``$A$ is a knave.'' Determine each type.}
+
+By the second reflex, $A$ is opposite to $B$ and also opposite to $C$, so $A$ and $C$
+are of different types. Then $B$'s statement is false, so $B$ is a knave, $A$ is a knight,
+and $C$ is a knave. Check: $A$ truly says $B$ is a knave; $B$ falsely says $A$ and $C$
+match; $C$ falsely calls $A$ a knave.
+\end{example}
+
+\begin{example}
+\emph{Five statements are written on a card. For $k=1,\dots,5$, statement $k$ reads
+``Exactly $k$ of the statements on this card are false.'' Which statements are true?}
+
+Two statements name different counts, so at most one is true: $T\le 1$. If $T=0$, all
+five are false, so statement $5$ is true --- a contradiction. If $T=1$, then four are
+false, so statement $4$ is true and the others false; that is one true statement, as
+assumed. In the language of the theorem, $c(0)=1\ne 0$ and $c(1)=1$. Only statement $4$
+is true.
+\end{example}
+
+\begin{example}
+\emph{Ten islanders sit around a round table, and each says ``Both of my neighbours are
+knaves.'' How many assignments of knights and knaves are consistent?}
+
+A knight's two neighbours are knaves. A knave's claim is false, so a knave has at least
+one knight neighbour. Hence no two knights are adjacent, and no three knaves are
+consecutive (the middle one would have no knight neighbour). Reading clockwise from each
+knight, the table splits into blocks $KN$ and $KNN$, of lengths $2$ and $3$.
+
+Write $10=2a+3b$: $(a,b)=(5,0)$ or $(2,2)$. Count tilings of the circle by listing the
+blocks clockwise, starting with the block that covers seat $1$; that block can sit in
+$b_1$ positions over seat $1$, where $b_1$ is its length. Five $2$-blocks: one sequence,
+$b_1=2$, giving $2$. Two of each: $\binom{4}{2}=6$ sequences, three starting with a
+$2$-block and three with a $3$-block, giving $3\cdot 2+3\cdot 3=15$. Total: $17$.
+\end{example}
+
+\begin{example}
+\emph{Ava, Ben, Cal and Dee play the cello, drums, flute and harp, one each.
+(1) Ava plays neither cello nor harp. (2) Dee plays the harp or the drums. (3) Cal plays
+neither the harp nor the flute. (4) If Ava plays the flute, then Ben plays the cello.
+(5) Ben does not play the cello. Who plays what?}
+
+Case split on Ava, who by (1) plays drums or flute. If Ava plays the flute, then (4) makes
+Ben the cellist, contradicting (5). So Ava plays the drums. By (2) Dee plays the harp, by
+(3) Cal plays the cello, and Ben plays the flute. Check all five clues: each holds (clue
+(4) holds because its hypothesis is false).
+\end{example}
+
+\begin{example}
+\emph{Exactly one of four suspects stole the pie, and exactly one of their four statements
+is true. $A$: ``$B$ did it.'' $B$: ``$D$ did it.'' $C$: ``I did not do it.''
+$D$: ``$B$ is lying.'' Who did it?}
+
+$D$'s statement is the negation of $B$'s, so exactly one of them is true. That uses up the
+one true statement, so $A$ and $C$ are both lying. $C$ lying means $C$ did it. Check: $A$
+and $B$ are false, $D$ is true, and only one statement is true.
+
+Notice the move: a pair of statements that contradict each other contains exactly one
+truth, whatever the facts are. Spot such pairs first.
+\end{example}
+
+\subsection{Isomorphs}
+\begin{isomorphs}
+\item $A$ says ``We are both knaves.'' Determine the types of $A$ and $B$.
+\item $A$ says ``At least one of us two is a knave.'' Determine the types of $A$ and $B$.
+\item $A$ says ``$B$ is a knight.'' $B$ says ``$A$ and I are of opposite types.''
+  Determine both types.
+\item $A$ says ``Exactly one of us three is a knight.'' $B$ says ``Exactly two of us are
+  knights.'' $C$ says ``All three of us are knaves.'' Determine all three types.
+\item Eight statements are written on a page; for $k=1,\dots,8$, statement $k$ reads
+  ``Exactly $k$ of these statements are true.'' How many assignments of true and false to
+  the eight statements are consistent?
+\item Ten statements are numbered $1$ to $10$; statement $k$ reads ``At least $k$ of these
+  statements are false.'' How many of them are false?
+\item Six statements are numbered $1$ to $6$; statement $k$ reads ``At most $k$ of these
+  statements are true.'' How many consistent assignments of true and false are there?
+\item One hundred islanders sit around a round table and each says ``The person on my
+  left is a knave.'' How many of them are knights?
+\item One hundred and one islanders sit around a round table and each says ``The person on
+  my left is a knave.'' How many consistent assignments are there?
+\item Twelve islanders sit around a round table and each says ``Both of my neighbours are
+  knaves.'' What is the fewest knights there can be?
+\item Nine islanders sit around a round table and each says ``Both of my neighbours are
+  knaves.'' How many consistent assignments are there?
+\item Eight islanders stand in a row, and each says ``Everyone to my right is a knave.''
+  (For the rightmost person, who has nobody to the right, the claim counts as true.) How
+  many are knights?
+\item Ten islanders stand in a row, and each says ``At least one person to my right is a
+  knave.'' (For the rightmost person the claim is false.) How many are knights?
+\item Twenty islanders each say ``Fewer than half of the other nineteen are knights.'' How
+  many knights are there?
+\item Ana, Bo and Cy live in a red, a blue and a green house and own a cat, a dog and a
+  fish, one each. The dog's owner lives in the red house. Ana lives in the blue house.
+  Cy does not live in the red house. The cat's owner does not live in the blue house.
+  Who owns the fish?
+\item Exactly one of four people broke a vase, and exactly one of their four statements is
+  a lie. $A$: ``$C$ did it.'' $B$: ``I didn't.'' $C$: ``$D$ did it.'' $D$: ``$C$ is
+  lying.'' Who broke the vase?
+\item $A$ says ``$B$ claims to be a knave.'' What can be concluded about $A$, and about
+  $B$?
+\item A lion lies on Mondays, Tuesdays and Wednesdays and tells the truth on the other
+  days. One day he says ``I lied yesterday, and I will lie tomorrow.'' On how many days of
+  the week could he have said this?
+\item Statement $1$: ``Statement $2$ is false.'' Statement $2$: ``Statement $3$ is false.''
+  Statement $3$: ``Statements $1$ and $2$ are both false.'' Which statements are true?
+\item Six islanders sit around a round table and each says ``Exactly one of my two
+  neighbours is a knight.'' How many consistent assignments are there?
+\item How many strings of five letters, each $K$ or $N$, contain no two adjacent $N$s?
+\item Each of five islanders is, independently, a knight with probability $\frac12$. What
+  is the probability that exactly two of them are knights?
+\item Five islanders are numbered $1$ to $5$, and islander $k$ says ``Exactly $k$ of us
+  five are knaves.'' How many knaves are there?
+\item Nine islanders stand on the cells of a $3\times 3$ grid, and each says ``At least one
+  of the people in the cells sharing a side with mine is a knave.'' How many consistent
+  assignments are there?
+\item Ann, Bo, Cy and Di ran a race with no ties. Ann did not win. Bo finished immediately
+  behind Cy. Di beat Ann. Cy was not last. In how many finishing orders is this possible?
+\item Ten statements are numbered $1$ to $10$; statement $k$ reads ``At least $k$ of these
+  statements are true.'' How many consistent assignments of true and false are there?
+\item Six statements are numbered $1$ to $6$; statement $k$ reads ``The number of false
+  statements in this list is a multiple of $k$.'' (Zero is a multiple of every integer.)
+  How many consistent assignments are there?
+\item Thirty islanders sit around a round table and each says ``At least one of my two
+  neighbours is a knave.'' What is the largest possible number of knights?
+\item $A$ says ``Exactly one of $B$ and $C$ is a knave.'' Then $B$ is asked ``Are $A$ and
+  $C$ of the same type?'' What does $B$ answer?
+\item Twelve islanders sit around a round table and each says ``My two neighbours are of
+  different types.'' How many consistent assignments are there?
+\end{isomorphs}
+%<amc-generated>
+\modelledhead
+\begin{isomorphs}[resume]
+\item Sixteen islanders, each either a knight (who always tells the truth) or a knave (who always lies), stand in single file facing forward. Each one announces: ``Among the people standing behind me, the knaves number at least twice the knights.'' For the last person in line nobody stands behind, and the claim $0\ge 2\cdot 0$ counts as true. How many of the sixteen are knights?
+\end{isomorphs}
+%</amc-generated>
+
+\begin{confusable}
+\emph{Casework on a Pivot Variable}. Both split into cases, but for opposite purposes. In
+casework every case contributes to a count and the cases are added; in a logic puzzle
+the cases are hypotheses, most of them die by contradiction, and the survivors must be
+checked against every statement. If the conditions refer to their own truth, or to
+speakers who lie, it is this archetype.
 \end{confusable}
 
 \begin{answerkey}
@@ -3992,6 +5078,42 @@ expected size.
 %</amc-generated>
 \end{answerset}
 
+\begin{answerset}{mean-median-mode-and-range}
+\ans{1} $21$ --- $(90-48)/2$.
+\ans{2} $\frac{21}{2}$ --- sorted middle pair $9,12$.
+\ans{3} $94$ --- $9\cdot 86-8\cdot 85$.
+\ans{4} $16$ --- $70-54$.
+\ans{5} $93$ --- $21\cdot 73-20\cdot 72$.
+\ans{6} $41$ --- the mean is the middle term.
+\ans{7} $11$ --- only the case $9\le x\le 13$ is consistent.
+\ans{8} $8$ --- mode $5$, mean $7$; $x=3$ would spoil the unique mode.
+\ans{9} $55$ --- the other five are all $1$.
+\ans{10} $50$ --- the others are $1,2,3,4$.
+\ans{11} $\frac{11}{30}$ --- mean $\frac{41}{30}$, median $1$.
+\ans{12} $\frac{2027}{25}=81.08$ --- the total rises by $27$.
+\ans{13} $76$ --- a trap: groups with means, so a weighted average (Mixtures).
+\ans{14} $40$ km/h --- a trap: total distance over total time, not the mean of $30$ and $60$.
+\ans{15} $31$ km --- $135-104$.
+\ans{16} Day $4$, with $56$ --- daily values $40,52,40,56,42,40$.
+\ans{17} $4$ --- $328+100k\ge 90(4+k)$ needs $k\ge 3.2$.
+\ans{18} $45$ --- largest $68$, smallest $23$.
+\ans{19} $33$ --- $1,1,1,9,9,9,33$.
+\ans{20} $3$ --- $(1,6),(2,5),(3,4)$ below the median, then $7,8,8$.
+\ans{21} $117$ --- $20\cdot 60-19\cdot 57$; in general $6n-3$.
+\ans{22} $21$ --- the list is $7,8,12,21$.
+\ans{23} $208$ --- mean $858.5$, median $650.5$.
+\ans{24} $5$ --- $21-m=2(n+1)$ and $3-m=-(n+1)$ give $n=5$, $m=9$.
+\ans{25} $60$ --- $1,1,1,1,1,11,11,11,11,11,61$.
+\ans{26} $12$ --- $6,7,8,9,10,11,12$; the entries above $9$ must total at least $33$.
+\ans{27} $13$ --- the list is $3,3,3,9,11,13$ or $3,3,4,8,11,13$ or $3,3,5,7,11,13$.
+\ans{28} $10$ or $11$ --- the lists $2,5,5,8,10$ and $3,5,5,6,11$.
+\ans{29} $\frac{89}{4}$ --- solutions $x=-3,\ \frac{33}{4},\ 17$.
+\ans{30} $51$ --- $1,4,4,4,6,6,7,7,51$; three $4$s let other values repeat twice.
+%<amc-generated>
+\ans{31} $16$ --- Running means to totals: scores 72, 84, 72, 88, 84; companion to \amcref{2024}{10A}{12}.
+%</amc-generated>
+\end{answerset}
+
 \begin{answerset}{geometric-probability}
 \ans{1} $1-\left(\frac{40}{60}\right)^2 = 1-\frac{4}{9} = \frac{5}{9}$.
 \ans{2} The region closer to the centre than to every edge is bounded by four
@@ -4114,6 +5236,43 @@ involution.
 %</amc-generated>
 \end{answerset}
 
+\begin{answerset}{double-counting-and-eulers-formula}
+\ans{1} $15$ --- degree sum $30$, halved.
+\ans{2} $30$ --- $12\cdot5/2$.
+\ans{3} $12$ --- $F=2-8+18$; a hexagonal bipyramid realises it.
+\ans{4} $12$ --- $E=30$, then $V=2-20+30$.
+\ans{5} $16$ --- an $n$-gon pyramid has $2n$ edges, so $n=15$ and $F=n+1$.
+\ans{6} $56$ --- $18+27+11$.
+\ans{7} $18$ --- $9\cdot6=3m$.
+\ans{8} $24$ --- $E=\tfrac32V$ in $V-E+14=2$.
+\ans{9} $84$ --- $7$ lines of $6$ segments, each way.
+\ans{10} $144$ --- $3$ directions, $4\cdot4\cdot3$ pairs each.
+\ans{11} $5120$ --- each element lies in $2^9$ subsets.
+\ans{12} $756$ --- each element lies in $\binom72=21$ subsets; $36\cdot21$.
+\ans{13} $36$ --- $2E=24+48$.
+\ans{14} $56$ --- $E=\tfrac32F$ in $30-E+F=2$.
+\ans{15} $108$ --- each face has $3$ vertices: $3\cdot36$. The trap is $4\cdot36$.
+\ans{16} $390$ --- each vertex has degree $5$: $5\cdot78$.
+\ans{17} $9$ --- $F=2-10+17$.
+\ans{18} $30$ --- $3V-6$, attained by any triangulation.
+\ans{19} $36$ --- $\binom{12}{2}-30$; triangular faces have no diagonals.
+\ans{20} No --- $25$ odd degrees would make the degree sum odd.
+\ans{21} $12$ --- the number of odd degrees is even, and $12$ fives with one four is realisable.
+\ans{22} $80$ --- charge forces $12$ pentagons; $2E=60+180$, $V=\tfrac23E$.
+\ans{23} $8$ --- $V=E/2$ gives $E=16$; then $3t+4q=32$, $t+q=10$. The square antiprism.
+\ans{24} $4$ --- $\sum(6-s_f)=12$ and each triangle contributes $3$.
+\ans{25} $168$ --- half the sum of knight degrees, $336/2$.
+\ans{26} $12$ --- $\binom92=36$ pairs, $3$ per line.
+\ans{27} $492$ --- vertex total $4\cdot41=164$; each vertex on $3$ edges.
+\ans{28} $5$ --- a trap: the drawing is not connected; $V-E+F=1+(\text{pieces})$.
+\ans{29} $0$ --- a trap: the frame has a hole, so Euler's formula does not apply ($V=16$, $E=32$, $F=16$).
+\ans{30} $16$ --- $2V-4$, attained by $K_{2,8}$.
+%<amc-generated>
+\ans{31} $150$ --- Count memberships: 25 matches, then 6 handshakes per match; companion to \amcref{2023}{10A}{6}.
+\ans{32} $12$ --- Charge identity forces six 4-sided countries; then 2E=3V; companion to \amcref{2023}{10A}{18}.
+%</amc-generated>
+\end{answerset}
+
 \begin{answerset}{counting-under-group-action-burnside}
 \ans{1} $\frac{1}{4}\left(2^4+2^1+2^2+2^1\right) = \frac{24}{4} = 6$.
 \ans{2} $\frac{1}{5}\left(3^5+4\cdot3\right) = \frac{243+12}{5} = 51$.
@@ -4189,6 +5348,117 @@ avoids it, so $25+1$.
 \ans{29} $4$ --- $3+1$.
 \ans{30} $5$ --- $4$ residues, $+1$.
 \ans{31} $4$ --- $2\times2$ grid of $4$ cells.
+\end{answerset}
+
+\begin{answerset}{invariants-parity-and-monovariants}
+\ans{1} $73$ --- total rises by $2$ in each of $9$ moves: $55+18$.
+\ans{2} $1$ --- the total $45$ is odd, so the end is odd; $1$ is attainable.
+\ans{3} $47$ --- each break adds one piece.
+\ans{4} $2026$ --- pieces are always $\equiv1\pmod3$.
+\ans{5} $719$ --- $\prod(x+1)$ is invariant: $6!-1$.
+\ans{6} No --- the number of heads keeps its parity, and $9$ is odd.
+\ans{7} No --- both moves preserve the number mod $9$; $1234\equiv1$, $4000\equiv4$.
+\ans{8} $1225$ --- $\binom{50}{2}$ whatever the splits.
+\ans{9} $15$ --- the number of (head, tail) pairs in that order: $5+4+3+2+1$.
+\ans{10} No --- $63$ moves end on the opposite colour, but a1 and h8 match.
+\ans{11} $3$ --- each knight move changes colour, so an odd number is needed, and $1$ is impossible.
+\ans{12} $17$ --- the gcd is invariant; the sum is a monovariant.
+\ans{13} $48$ --- the removed corners share a colour, leaving $48$ of it.
+\ans{14} $3$ --- $2$ moves give only $8$ flips; $3$ moves work.
+\ans{15} $51$ --- every jump is odd, so the end is even; all even values in $[-50,50]$ occur.
+\ans{16} $16$ --- exactly the patterns with an even number of lamps on.
+\ans{17} Red only --- green and blue counts agree mod $3$, so only they can both reach $0$.
+\ans{18} No --- the product of the signs in any $2\times2$ corner block is invariant.
+\ans{19} No --- the sum of squares is invariant: $50\ne51$.
+\ans{20} No --- the alternating sum is invariant at $2$; equal numbers give $0$.
+\ans{21} No; yes, in $6$ moves --- the gcd is invariant; run Euclid backwards from $(21,13)$.
+\ans{22} $\tfrac{20}{49}$ --- the sum of reciprocals is invariant: $\tfrac{49}{20}$.
+\ans{23} $15$ --- $1000$ has $10$ binary digits, $6$ of them $1$s: $9+6$.
+\ans{24} No --- colour by $(r+c)\bmod3$: counts $21,22,21$, and the corner has a colour with $21$.
+\ans{25} $512$ --- the $9$ block moves act independently: $2^9$.
+\ans{26} $32$ --- the sum of positions rises by exactly $1$ per move, from $10$ to $42$.
+\ans{27} Yes --- a trap: no invariant blocks it, so construct it.
+\ans{28} Yes --- a trap: no process, just pigeonhole on parity.
+\ans{29} $5$ --- (black sum) $-$ (white sum) is invariant at $5$ and equals the common value.
+\ans{30} $97$ --- each move removes one token; the end state is $100$ in binary, $3$ tokens.
+%<amc-generated>
+\ans{31} $8$ --- Sum of the deck mod 10 is invariant: 378; companion to \amcref{2024}{10B}{16}.
+%</amc-generated>
+\end{answerset}
+
+\begin{answerset}{extremal-problems-bound-and-construct}
+\ans{1} $13$ --- blocks of $4$; construction $1,5,\dots,49$.
+\ans{2} $15$ --- pairs $\{2i-1,2i\}$; the odd numbers.
+\ans{3} $10$ --- $10$ pairs summing to $21$; take $1,\dots,10$.
+\ans{4} $6$ --- $2+3+5+7+9+12=38$; any $7$ cost at least $53$.
+\ans{5} $14$ --- $5m-10\ge 60$; $10,11,12,13,14$.
+\ans{6} $50$ --- the other four are at least $1+2+3+4$.
+\ans{7} $5$ --- five disjoint blocks; probe cells $4,8,12,16,20$.
+\ans{8} $16$ --- $16$ blocks of $2\times 2$; kings on odd rows and odd columns.
+\ans{9} $599999$ --- five digits sum to at most $45$; then make the leading digit small.
+\ans{10} $9$ --- three quarters, two dimes, four pennies; greedy is optimal here.
+\ans{11} $13$ --- $\lceil 25/2\rceil$; the odd numbers.
+\ans{12} $11$ --- $8s+28\le 120$; $11,\dots,17,22$.
+\ans{13} $6$ --- $5$ weights give at most $31$ nonempty subsets; $1,2,4,8,16,32$.
+\ans{14} $4$ --- four disjoint corner squares; mark the four cells of the centre $2\times 2$.
+\ans{15} $144$ --- a counting problem, not an extremal one (a trap).
+\ans{16} $9$ --- $200=11001000_2$, $\varphi=8+3$.
+\ans{17} $8$ --- a repeated power merges into the next; $2025$ has eight binary $1$s.
+\ans{18} $10$ --- five residue chains of length $4$, each holding at most $2$.
+\ans{19} $20$ --- $20$ chains by odd part; take $21,\dots,40$.
+\ans{20} $13$ --- pure pigeonhole, a single half; the confusable, not this archetype.
+\ans{21} $22$ --- split into chains $m,3m,9m,27m$; take every other element of each chain.
+\ans{22} $50$ --- blocks $\{4i+1,\dots,4i+4\}$ hold at most $2$; take $1,2,5,6,\dots$.
+\ans{23} $5$ --- $3\cdot 5-2\cdot 7=1$; no shorter solution of $5a+7b=1$.
+\ans{24} $6$ --- each move adds at most $3$ to $x+y$, and the colour parity forces an even count.
+\ans{25} $23$ --- one multiple of $7$, plus the larger class from each of $\{1,6\}$, $\{2,5\}$, $\{3,4\}$ ($8+7+7$).
+\ans{26} $21$ --- four disjoint $2\times 2$ squares force $4$ blanks; four blanks suffice.
+\ans{27} $4$ --- $2023\equiv 7\pmod 8$ rules out three squares; e.g.\ $43^2+13^2+2^2+1^2$.
+\ans{28} $3$ --- four such teams would leave the other three at most $1$ win, though they play $3$ games among themselves.
+\ans{29} $21$ --- $21$ disjoint straight trominoes fit; mark one residue class of $i+j \bmod 3$.
+\ans{30} $12$ --- pinwheel packing of $12$ strips; mark $i+j\equiv 3\pmod 4$.
+%<amc-generated>
+\ans{31} $27$ --- Pigeonhole: 14 pairs plus 12 safe tiles; bound and construct; companion to \amcref{2023}{10B}{10}.
+\ans{32} $24$ --- Partition into 2-by-2 blocks; use odd rows and odd seats; companion to \amcref{2024}{10A}{20}.
+\ans{33} $6$ --- Each weight has three states; powers of 3 achieve it; companion to \amcref{2024}{10B}{12}.
+\ans{34} $29$ --- Minimize others: 1,2,3,4 then x,x+1,x+2; companion to \amcref{2025}{10A}{21}.
+%</amc-generated>
+\end{answerset}
+
+\begin{answerset}{logic-and-truth-teller-puzzles}
+\ans{1} $A$ knave, $B$ knight --- a knight cannot say it, so the claim is false.
+\ans{2} $A$ knight, $B$ knave --- a knave would be saying something true.
+\ans{3} Both knaves --- same type by the reflex, and then $B$ lies.
+\ans{4} $A$ knight, $B$ and $C$ knaves --- $C$ cannot be a knight, so not all are knaves.
+\ans{5} $2$ --- all false, or only statement $1$ true.
+\ans{6} $5$ --- $c(T)=10-T$, so $T=5$.
+\ans{7} $0$ --- $c(T)=7-T$ for $T\ge1$ and $c(0)=6$; never a fixed point.
+\ans{8} $50$ --- the types alternate.
+\ans{9} $0$ --- alternation around an odd circle is impossible.
+\ans{10} $4$ --- every gap between knights holds at most two knaves.
+\ans{11} $12$ --- tilings by $KN$ and $KNN$: $9=3+3+3$ or $2+2+2+3$.
+\ans{12} $1$ --- only the rightmost is a knight.
+\ans{13} $9$ --- the rightmost is a knave, which makes everyone else truthful.
+\ans{14} $10$ --- knights need $k\le 10$, knaves need $k\ge 10$.
+\ans{15} Ana --- Bo lives in red and owns the dog; Ana's blue house rules out the cat.
+\ans{16} $C$ --- $C$ and $D$ contradict each other, so the liar is one of them.
+\ans{17} $A$ is a knave; $B$ could be either --- no one claims to be a knave.
+\ans{18} $2$ --- Monday or Wednesday.
+\ans{19} Only statement $2$.
+\ans{20} $4$ --- the patterns $KKN\,KKN$ ($3$ rotations) and all knaves.
+\ans{21} $13$ --- plain counting (a Fibonacci number); no one is speaking. A trap.
+\ans{22} $\frac{5}{16}$ --- a binomial probability, not a logic puzzle.
+\ans{23} $4$ --- at most one knight; if none, islander $5$ tells the truth.
+\ans{24} $10$ --- the knaves form a maximal set of cells with no two sharing a side.
+\ans{25} $3$.
+\ans{26} $11$ --- $c(T)=T$ for every $T$.
+\ans{27} $1$ --- all six true.
+\ans{28} $20$ --- each knave is flanked by knights; repeat $KKN$.
+\ans{29} No --- the answer is ``no'' in every consistent case.
+\ans{30} $4$ --- all knaves, or $KKN$ repeated ($3$ rotations).
+%<amc-generated>
+\ans{31} $6$ --- Types are forced from the back of the line forward; companion to \amcref{2025}{10A}{8}.
+%</amc-generated>
 \end{answerset}
 
 \end{answerkey}

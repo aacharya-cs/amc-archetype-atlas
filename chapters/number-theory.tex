@@ -1,7 +1,7 @@
 % !TEX root = ../main.tex
 \chaptertheme{atlasteal}{1}
 \chapter{Number Theory}\label{ch:number-theory}
-\chapterlead{Fifteen archetypes, and a foundation beneath them.}
+\chapterlead{Sixteen archetypes, and a foundation beneath them.}
 
 This chapter is the one that most visibly separates the trained student from the
 untrained one, because American schools teach essentially none of it while the
@@ -1701,6 +1701,139 @@ $7 \equiv 1 \pmod 6$, so $7^i \equiv 1$ and $N \equiv \sum d_i \pmod 6$. Exactly
 10 and the question is about divisibility, it's divisibility rules. If the base is
 anything else, or the question is about the representation itself, it's \emph{Base
 Representation}.
+\end{confusable}
+
+\archetype{estimation-powers-of-ten-and-digit-counts}{Estimation, Powers of Ten, and Digit Counts}
+\begin{trigger}
+``How many digits,'' ``the sum of the digits of $2^{a}5^{b}$,'' ``which is largest,'' ``closest to,'' ``leading digit.'' Numbers far too large to write out, built from prime powers with a $2$ and a $5$ in sight, or towers like $a^b$ against $c^d$. On the AMC 8: an ugly product of decimals whose answer choices differ by factors of ten.
+\end{trigger}
+%<amc-generated>
+\begin{seenontheamc}
+\amcref{2023}{10A}{5}.
+\end{seenontheamc}
+%</amc-generated>
+
+\subsection{Theory}
+
+All logarithms here are base $10$.
+
+\begin{theorem}[Digit count]
+A positive integer $N$ has $d$ digits if and only if $10^{d-1}\le N<10^{d}$. Hence $N$ has $\lfloor\log N\rfloor+1$ digits.
+\end{theorem}
+
+\begin{proof}
+The $d$-digit integers run from $10^{d-1}$ (a $1$ and $d-1$ zeros) to $10^d-1$ (all nines). Taking logs of $10^{d-1}\le N<10^d$ gives $d-1\le\log N<d$, i.e.\ $d-1=\lfloor\log N\rfloor$.
+\end{proof}
+
+Logarithms are the general tool, but the AMC usually builds the number so that no logarithm is needed.
+
+\begin{proposition}[Regrouping into powers of ten]
+If $N=m\cdot10^k$ with $m$ a positive integer not divisible by $10$, then $N$ ends in exactly $k$ zeros and has $D(m)+k$ digits, where $D(m)$ is the number of digits of $m$; its nonzero digits are those of $m$. In particular, for $a\ge b$,
+\[2^a5^b=2^{a-b}\cdot10^b,\]
+which has $D(2^{a-b})+b$ digits and digit sum equal to that of $2^{a-b}$ (and symmetrically when $b>a$).
+\end{proposition}
+
+\begin{proof}
+Multiplying by $10^k$ appends $k$ zeros to the decimal string of $m$, which itself ends in a nonzero digit. The power of $2$ is not divisible by $10$ because it has no factor $5$.
+\end{proof}
+
+More generally the number of trailing zeros of $N$ is $\min(v_2(N),v_5(N))$, since each factor $10$ uses one $2$ and one $5$; but the \emph{total} digit count depends on everything else in $N$, and that is where the regrouping is needed.
+
+\begin{proposition}[Leading digit]
+Write $N=m\cdot10^k$ with $1\le m<10$. Then the leading digit of $N$ is $\lfloor m\rfloor$, and $m=10^{\{\log N\}}$, where $\{\cdot\}$ is the fractional part. So the leading digit is $j$ exactly when $\log j\le\{\log N\}<\log(j+1)$.
+\end{proposition}
+
+\begin{proof}
+$\log N=k+\log m$ with $0\le\log m<1$, so $k=\lfloor\log N\rfloor$ and $\log m=\{\log N\}$. Shifting the decimal point by $k$ places does not change the leading digit, which for $1\le m<10$ is $\lfloor m\rfloor$.
+\end{proof}
+
+Memorise $\log2\approx0.30103$, $\log3\approx0.47712$, $\log7\approx0.84510$, and $2^{10}=1024\approx10^3$; then $\log5=1-\log2\approx0.69897$.
+
+\begin{lemma}[Comparing powers]
+For positive $x,y$ and a positive integer $n$, $x<y$ if and only if $x^n<y^n$. So to compare $a^b$ and $c^d$ with $g$ dividing both $b$ and $d$, compare $a^{b/g}$ with $c^{d/g}$.
+\end{lemma}
+
+\begin{proof}
+$y^n-x^n=(y-x)(y^{n-1}+y^{n-2}x+\cdots+x^{n-1})$, and the second factor is positive. Apply this with $x=a^{b/g}$, $y=c^{d/g}$, $n=g$.
+\end{proof}
+
+When the exponents share no useful factor, either compare $b\log a$ with $d\log c$, or sandwich: find a single power of a small prime that lies between them, as in $31^{12}<32^{12}=2^{60}=16^{15}<17^{15}$.
+
+Estimation for answer choices is the same bookkeeping done roughly. Write each factor as (a number near $1$ to $10$)$\times10^{e}$, combine the powers of ten exactly, and the small parts approximately. If each of $n$ factors is off by at most a factor of $1+\varepsilon$, the result is off by at most $(1+\varepsilon)^n$; choices a factor of $10$ apart survive even crude rounding.
+
+\begin{keyidea}
+\textbf{Pair every $5$ with a $2$, and count the tens separately.} What is left over is small enough to write down.
+\end{keyidea}
+
+\subsection{Worked examples}
+
+\begin{example}
+\emph{How many digits does $4^{12}\cdot5^{20}$ have?}
+
+$4^{12}5^{20}=2^{24}5^{20}=2^4\cdot10^{20}=16\cdot10^{20}$: the digits $1,6$ followed by $20$ zeros, so $22$ digits.
+\end{example}
+
+\begin{example}
+\emph{Order $2^{50}$, $3^{30}$, $5^{20}$, $6^{25}$ from smallest to largest.}
+
+Every exponent is a multiple of $5$: the numbers are $(2^{10})^5=1024^5$, $(3^6)^5=729^5$, $(5^4)^5=625^5$, $(6^5)^5=7776^5$. By the lemma, compare the bases:
+\[5^{20}<3^{30}<2^{50}<6^{25}.\]
+\end{example}
+
+\begin{example}
+\emph{Using $\log2\approx0.30103$, find the number of digits and the leading digit of $2^{100}$.}
+
+$\log2^{100}\approx30.103$, so $2^{100}$ has $31$ digits. The fractional part $0.103$ is below $\log2\approx0.301$, so the leading digit is $1$. (Indeed $10^{0.103}\approx1.27$.)
+\end{example}
+
+\begin{example}
+\emph{Let $N=20^{10}\cdot15^6$. How many digits does $N$ have, how many of them are trailing zeros, and what is its digit sum?}
+
+$N=2^{20}5^{10}\cdot3^65^6=2^{20}3^6 5^{16}=2^4 3^6\cdot10^{16}=11664\cdot10^{16}$. So $N$ has $5+16=21$ digits, $16$ trailing zeros, and digit sum $1+1+6+6+4=18$. The trailing-zero count needed only $\min(20,16)$; the digit count needed the regrouping.
+\end{example}
+
+\begin{example}
+\emph{Between which two consecutive powers of ten does $\dfrac{0.000207\times4012000}{0.0198}$ lie?}
+
+Round to $\dfrac{(2\times10^{-4})(4\times10^{6})}{2\times10^{-2}}=4\times10^{4}$. Each rounding is off by less than $4\%$, so the true value is within a factor $1.04^3<1.13$ of $40000$, comfortably between $10^4$ and $10^5$. (It is about $41944$.)
+\end{example}
+
+\subsection{Isomorphs}
+\begin{isomorphs}
+\item How many digits does $2^{12}\cdot5^{10}$ have?
+\item How many digits does $8^5\cdot5^{13}$ have?
+\item How many digits does $16^4\cdot25^5$ have?
+\item How many digits does $20^8$ have?
+\item Find the sum of the digits of $2^{30}\cdot5^{27}$.
+\item How many digits does $12^{10}\cdot5^{20}$ have?
+\item Which is closer to $5^{10}$: $10^6$ or $10^7$?
+\item Which is larger, $2^{40}$ or $3^{25}$?
+\item Order $2^{75}$, $3^{50}$ and $5^{25}$ from smallest to largest.
+\item Which is larger, $10^{20}$ or $20^{15}$?
+\item How many digits does $999{,}999^2$ have?
+\item The number $4^{15}\cdot5^{25}$ is written out in full. How many digits does it have, and how many of them are trailing zeros?
+\item Estimate $\dfrac{49.8\times0.0201\times3020}{0.00099}$ to one significant figure.
+\item What is the smallest positive integer $n$ for which $2^n$ has at least $10$ digits?
+\item Using $\log2\approx0.30103$, how many digits does $2^{50}$ have?
+\item What is the leading digit of $2^{50}$?
+\item Using $\log2\approx0.30103$, find the leading digit of $5^{30}$.
+\item Let $N=6^{10}\cdot15^8$. How many trailing zeros does $N$ have, and how many of its digits are \emph{not} trailing zeros?
+\item Using $\log3\approx0.47712$, how many digits does $3^{100}$ have?
+\item A colony starts with one cell, and every cell splits in two every $20$ minutes. How many digits does the number of cells have after exactly $24$ hours?
+\item A sheet of paper $0.1$ mm thick is folded in half $40$ times. To the nearest power of ten, how many kilometres thick is the stack?
+\item How many digits does $2^{20}+5^{20}$ have?
+\item How many trailing zeros does $30!$ have?
+\item Which is larger, $99^{100}$ or $100^{99}$?
+\item Which is larger, $31^{12}$ or $17^{15}$?
+\item How many digits does the integer part of $\sqrt{2\cdot10^{15}}$ have?
+\item What is the smallest positive integer $n$ with $7^n>10^{10}$? (Use $\log7\approx0.8451$.)
+\item The numbers $2^{60}$ and $5^{60}$ are written one after the other. How many digits are written in total?
+\item Find the smallest positive integer $k$ for which $2^{15}\cdot5^k$ has exactly $20$ digits.
+\item For how many integers $n$ with $1\le n\le100$ does $2^n$ have leading digit $1$? (Use $\log2\approx0.30103$.)
+\end{isomorphs}
+
+\begin{confusable}
+\emph{Legendre's Formula}. Trailing zeros are $\min(v_2,v_5)$ in both archetypes; when the number is a factorial or a binomial coefficient, finding $v_5$ is the whole problem, and that is Legendre. When the number is handed over as a product of prime powers and the question is about \emph{all} its digits, its size or its leading digit, pair the $2$s with the $5$s or take logarithms: this archetype. (Against \emph{Logarithms and Exponents}: there the logarithm is part of the equation; here it is only a ruler.)
 \end{confusable}
 
 \archetype{linear-diophantine-equations}{Linear Diophantine Equations}
@@ -3419,6 +3552,39 @@ i.e.~$b \in \{5,6,7,8,9,10\}$.
 %<amc-generated>
 \ans{32} $7$ --- Factor $b^3+b^2+b+1=(b+1)(b^2+1)$; companion to \amcref{2024}{10A}{18}.
 %</amc-generated>
+\end{answerset}
+
+\begin{answerset}{estimation-powers-of-ten-and-digit-counts}
+\ans{1} $11$ --- $4\cdot10^{10}$.
+\ans{2} $14$ --- $2^{15}5^{13}=4\cdot10^{13}$.
+\ans{3} $12$ --- $2^{16}5^{10}=64\cdot10^{10}$.
+\ans{4} $11$ --- $256\cdot10^8$.
+\ans{5} $8$ --- $8\cdot10^{27}$.
+\ans{6} $25$ --- $3^{10}\cdot10^{20}=59049\cdot10^{20}$.
+\ans{7} $10^7$ --- $5^{10}=9765625$.
+\ans{8} $2^{40}$ --- $256^5>243^5$.
+\ans{9} $5^{25}<2^{75}<3^{50}$ --- compare $5$, $8$, $9$.
+\ans{10} $10^{20}$ --- $20^{15}=32768\cdot10^{15}<10^{20}$.
+\ans{11} $12$ --- $10^{12}-2\cdot10^6+1$.
+\ans{12} $27$ digits, $25$ trailing zeros --- $32\cdot10^{25}$.
+\ans{13} $3\times10^6$ --- $\frac{50\cdot0.02\cdot3000}{0.001}$; exactly about $3.05\times10^6$.
+\ans{14} $30$ --- $2^{30}=1073741824$.
+\ans{15} $16$ --- $\log 2^{50}\approx15.05$.
+\ans{16} $1$ --- fractional part $0.05<\log2$.
+\ans{17} $9$ --- $\log5^{30}\approx20.969$, and $0.969>\log9\approx0.954$.
+\ans{18} $8$ trailing zeros, $10$ other digits --- $N=4\cdot3^{18}\cdot10^8$ and $4\cdot3^{18}=1549681956$.
+\ans{19} $48$ --- $\log3^{100}\approx47.71$.
+\ans{20} $22$ --- $2^{72}$; $72\log2\approx21.67$.
+\ans{21} $10^5$ --- $10^{-7}\,\text{km}\cdot2^{40}\approx1.1\times10^5$ km.
+\ans{22} $14$ --- a sum, so no regrouping; $5^{20}\approx9.5\times10^{13}$ dominates and $2^{20}$ does not carry it past $10^{14}$.
+\ans{23} $7$ --- a trap: a factorial, so this is Legendre, $6+1$.
+\ans{24} $99^{100}$ --- the ratio is $100\cdot0.99^{100}\approx100/e>1$.
+\ans{25} $17^{15}$ --- $31^{12}<2^{60}<17^{15}$.
+\ans{26} $8$ --- $\sqrt{20}\cdot10^7\approx4.47\cdot10^7$.
+\ans{27} $12$ --- $n>10/0.8451\approx11.8$.
+\ans{28} $61$ --- if they have $a$ and $b$ digits, $10^{a+b-2}<10^{60}<10^{a+b}$.
+\ans{29} $21$ --- for $k\le15$ the count is at most $16$; for $k>15$ it is $15+D(5^{k-15})$, and $5^6=15625$ is the first 5-digit power.
+\ans{30} $30$ --- $2^n$ starts with $1$ exactly when it has one more digit than $2^{n-1}$; $D(2^{100})-D(2^0)=30$.
 \end{answerset}
 
 \begin{answerset}{linear-diophantine-equations}

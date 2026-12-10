@@ -1,7 +1,7 @@
 % !TEX root = ../main.tex
 \chaptertheme{atlasplum}{2}
 \chapter{Algebra}\label{ch:algebra}
-\chapterlead{Sixteen archetypes, and a foundation beneath them.}
+\chapterlead{Eighteen archetypes, and a foundation beneath them.}
 
 The student has met perhaps a third of this in school, which is a mixed blessing:
 the familiar material comes with habits that must be broken. School algebra
@@ -536,6 +536,138 @@ $\log_a b = \dfrac{1}{\log_b a}$.
 \begin{proof}
 Change of base with $c = b$: $\log_a b = \frac{\log_b b}{\log_b a} = \frac{1}{\log_b a}$.
 \end{proof}
+
+\archetype{words-to-equations-linear-models-and-units}{From Words to Equations: Linear Models and Units}
+\begin{trigger}
+A story with one or two unknown quantities and sentences that are really equations: ``three times as many,'' ``in $20$ years she will be twice as old.'' A new scale that is ``a linear function of'' an old one, given by two matching readings. ``A fixed fee plus so much per hour.'' Measurements in mixed units, especially square or cubic ones. ``How many full glasses,'' ``how many buses are needed.''
+\end{trigger}
+%<amc-generated>
+\begin{seenontheamc}
+\amcref{2023}{10A}{2}, \amcref{2023}{10A}{8}, \amcref{2023}{10B}{4}, \amcref{2023}{10B}{5}, \amcref{2024}{10A}{2}, \amcref{2025}{10B}{1}.
+\end{seenontheamc}
+%</amc-generated>
+
+\subsection{Theory}
+
+Most of the work is done before any algebra, by choosing what the letter stands for.
+
+\begin{keyidea}
+\textbf{Name the unknown the question asks for} (or the one that makes every sentence short), translate each sentence into one equation, solve, then \textbf{read the answer back into the original words}.
+\end{keyidea}
+
+A sentence like ``there are three times as many dimes as quarters'' becomes $d=3q$, not $3d=q$: test it on a small case (one quarter, three dimes) before trusting it. The final check against the words catches both mistranslations and answers that are impossible in context (a fractional bus, a negative age).
+
+\begin{definition}[Linear relationship]
+A quantity $y$ is \emph{linear} in $x$ if $y=mx+b$ for constants $m,b$. The constant $b$ is the value at $x=0$ (a fixed fee, a starting height, a freezing point) and $m$ is the change in $y$ per unit change in $x$ (a rate).
+\end{definition}
+
+\begin{theorem}[Two points fix a line]
+If $y$ is linear in $x$ and takes the values $y_1,y_2$ at $x_1\ne x_2$, then for every $x$
+\[\frac{y-y_1}{y_2-y_1} = \frac{x-x_1}{x_2-x_1}\qquad (y_1\ne y_2),\]
+that is, $y$ is the same fraction of the way from $y_1$ to $y_2$ as $x$ is from $x_1$ to $x_2$.
+\end{theorem}
+
+\begin{proof}
+From $y_1=mx_1+b$ and $y_2=mx_2+b$, subtraction gives $m=(y_2-y_1)/(x_2-x_1)$. Then $y-y_1=m(x-x_1)$; divide by $y_2-y_1=m(x_2-x_1)$.
+\end{proof}
+
+So a temperature scale, a fee schedule, a spring, or a candle burning at a steady rate is determined by any two readings, and the ``fraction of the way'' form usually makes the arithmetic mental. Two linear scales $y=mx+b$ and $y=x$ agree where $mx+b=x$, which has exactly one solution when $m\ne 1$.
+
+\begin{proposition}[Units multiply like numbers]
+If $1\ \text{(big unit)} = k\ \text{(small units)}$, then $1$ square big unit $=k^2$ square small units and $1$ cubic big unit $=k^3$ cubic small units. Consequently a scale drawing with ratio $1:k$ multiplies lengths by $k$, areas by $k^2$ and volumes by $k^3$.
+\end{proposition}
+
+\begin{proof}
+A square of side $1$ big unit has side $k$ small units, so it is tiled by $k\times k$ unit squares; a cube of edge $1$ big unit is filled by $k\times k\times k$ unit cubes. Any area or volume is a multiple of these.
+\end{proof}
+
+Thus $1\ \text{yd}^2=9\ \text{ft}^2$ (not $3$) and $1\ \text{yd}^3=27\ \text{ft}^3$. The safe habit is to carry the units through every multiplication and multiply by fractions such as $\frac{12\text{ in}}{1\text{ ft}}$, each equal to $1$, until the unwanted units cancel.
+
+\begin{proposition}[Full containers]
+If an amount $A$ is divided into portions of size $s>0$, the number of \emph{full} portions is $\lfloor A/s\rfloor$, and the number of containers of size $s$ \emph{needed} to hold all of $A$ is $\lceil A/s\rceil$.
+\end{proposition}
+
+\begin{proof}
+$k$ full portions use $ks\le A$, so $k\le A/s$, and the largest such integer is $\lfloor A/s\rfloor$. $k$ containers hold everything when $ks\ge A$, and the least such integer is $\lceil A/s\rceil$.
+\end{proof}
+
+Which way to round is a question about the words, not the arithmetic; this is the most common place where the final check earns its keep.
+
+\subsection{Worked examples}
+
+\begin{example}
+\emph{On the Q scale, water freezes at $-10^\circ$Q and boils at $140^\circ$Q, and Q is a linear function of Celsius. At what temperature do the Celsius and Q readings agree?}
+
+The two points $(0,-10)$ and $(100,140)$ give slope $\frac{150}{100}=\frac32$, so $Q=\frac32C-10$. Setting $Q=C$ gives $\frac12C=10$, so $C=20$. Check: $\frac32\cdot 20-10=20$.
+\end{example}
+
+\begin{example}
+\emph{A gym charges a one-time joining fee plus a fixed monthly fee. Five months cost $\$170$ in total and nine months cost $\$270$. What do twelve months cost?}
+
+Four extra months cost $\$100$, so the monthly fee is $\$25$ and the joining fee is $170-5\cdot 25=\$45$. Twelve months cost $45+12\cdot 25=\$345$.
+\end{example}
+
+\begin{example}
+\emph{A garden bed $20$ ft by $15$ ft is to be covered with mulch $4$ inches deep. Mulch is sold only in whole cubic yards. How many cubic yards must be bought?}
+
+Convert the depth first: $4$ in $=\frac13$ ft. Volume $=20\cdot 15\cdot\frac13=100\ \text{ft}^3$. Since $1\ \text{yd}^3=27\ \text{ft}^3$, this is $\frac{100}{27}\approx 3.7$ cubic yards, and because every bit of mulch must be bought, round \emph{up}: $4$. Dividing by $3$ instead of $27$ gives the nonsense answer $34$.
+\end{example}
+
+\begin{example}
+\emph{A jar holds only dimes and quarters, with three times as many dimes as quarters. The coins are worth $\$4.95$. How many coins are in the jar?}
+
+Let $q$ be the number of quarters, so there are $3q$ dimes. In cents, $25q+10\cdot 3q=495$, so $55q=495$ and $q=9$. There are $9+27=36$ coins. Check: $\$2.25+\$2.70=\$4.95$.
+\end{example}
+
+\begin{example}
+\emph{A candle burns down at a constant rate. It is $30$ cm tall when lit and $24$ cm tall two hours later. After how many hours will it be $9$ cm tall?}
+
+Height is linear in time with slope $-3$ cm per hour, so $h=30-3t$. Setting $h=9$ gives $t=7$. Read back: after $7$ hours it has lost $21$ cm, leaving $9$.
+\end{example}
+
+\subsection{Isomorphs}
+\begin{isomorphs}
+\item Twice a number, increased by $7$, is $31$. Find the number.
+\item Three consecutive even integers have sum $138$. What is the largest?
+\item How many square inches are in $3$ square feet?
+\item How many cubic feet are in $2$ cubic yards?
+\item Pens cost $\$1.20$ each. How many can be bought with $\$10$?
+\item A school trip has $150$ students, and each bus holds $44$. How many buses are needed?
+\item A plumber charges a fixed call-out fee plus an hourly rate. A $2$-hour job costs $\$150$ and a $5$-hour job costs $\$285$. What is the call-out fee?
+\item Express $72$ km/h in metres per second.
+\item A spring is $12$ cm long when holding $2$ kg and $18$ cm long when holding $5$ kg, and its length is linear in the load. What is its length with no load?
+\item A room measures $27$ ft by $15$ ft. What is its floor area in square yards?
+\item One phone plan costs $\$15$ a month plus $10$ cents per text; another costs $\$25$ a month plus $5$ cents per text. For how many texts in a month do they cost the same?
+\item Thirty coins, all nickels and dimes, are worth $\$2.40$. How many are nickels?
+\item A mother is four times as old as her son. In $20$ years she will be twice as old as he is then. How old is the son now?
+\item Carpet costs $\$3$ per square foot. What is its price per square yard?
+\item A recipe uses $3$ eggs for $4$ servings. Using only whole eggs, how many eggs are needed for $18$ servings?
+\item A tree, growing at a constant rate, was $4$ ft tall in 2015 and $10$ ft tall in 2019. In what year will it be $19$ ft tall?
+\item How many full $1$-litre bottles can be filled from a tank measuring $50$ cm by $40$ cm by $30$ cm?
+\item How many $8$-inch by $8$-inch tiles exactly cover a floor $12$ ft by $10$ ft?
+\item On scale A water freezes at $10$ and boils at $60$; on scale B it freezes at $-20$ and boils at $180$. Each scale is linear in the other. What does B read when A reads $35$?
+\item For the scales of the previous problem, at what reading do A and B agree?
+\item Using $F=\frac95C+32$, at what Fahrenheit temperature is the Fahrenheit reading exactly twice the Celsius reading?
+\item A price is raised by $20\%$, and the new price is then lowered by $20\%$, giving $\$48$. What was the original price?
+\item A colony of cells doubles every hour. It has $100$ cells at noon and $400$ cells at 2 pm. How many does it have at 1 pm?
+\item A carton holds $1.75$ litres of juice. How many full $300$ mL glasses can be poured from it?
+\item One gallon is $231$ cubic inches. How many gallons does a box $24$ in by $11$ in by $21$ in hold?
+\item A taxi charges $\$3.50$ for the first fifth of a mile and $40$ cents for each additional fifth of a mile or part of one. What is the fare for a $2.3$-mile ride?
+\item A tank is one-third full. After $40$ litres are added it is three-quarters full. What is its capacity in litres?
+\item A print shop charges a setup fee plus a fixed price per page. $40$ copies of a $10$-page booklet cost $\$26$, and $30$ copies of a $20$-page booklet cost $\$34$. What do $1000$ pages cost?
+\item If a rectangle's length is increased by $3$ and its width decreased by $2$, its area is unchanged. If instead its length is decreased by $2$ and its width increased by $3$, its area grows by $15$. Find the area.
+\item A $1:50$ scale model of a building has volume $1800\ \text{cm}^3$. What is the volume of the real building in cubic metres?
+\end{isomorphs}
+%<amc-generated>
+\modelledhead
+\begin{isomorphs}[resume]
+\item A taxi company charges a fixed pickup fee plus a fixed amount per mile. A $4$-mile ride costs $\$11.00$ and a $9$-mile ride costs $\$18.50$. What is the greatest whole number of miles a passenger can ride for at most $\$40$?
+\end{isomorphs}
+%</amc-generated>
+
+\begin{confusable}
+\emph{Rate, Time, Distance, and Work}. If the story is about agents moving or working at rates that combine (two travellers, two pipes, ``together''), the rates themselves add and that archetype applies. If a single quantity changes steadily and you are given two readings, or the difficulty is translating sentences and converting units, it is this one.
+\end{confusable}
 
 \archetype{vieta-s-formulas}{Vieta's Formulas}
 \begin{trigger}
@@ -2295,6 +2427,155 @@ This is an arithmetic sequence in disguise: $f(n) = 5+2(n-1)$.
 $+c$ recursion is literally an arithmetic sequence.
 \end{confusable}
 
+\archetype{functions-and-graph-transformations}{Functions, Composition, and Graph Transformations}
+\begin{trigger}
+An explicit formula for $f$, and then something done \emph{to} it: ``$y=f(x-a)$,'' ``$y=2f(x)+1$,'' ``reflected over the $y$-axis,'' ``$f^{-1}$,'' ``$f(g(x))$.'' Or a question about \emph{how many} intersections, crossings or shifts --- which is always a question about how many real roots some equation has. Also: ``$f$ is odd,'' ``$f$ is even,'' a graph drawn in the problem.
+\end{trigger}
+%<amc-generated>
+\begin{seenontheamc}
+\amcref{2025}{10A}{9}.
+\end{seenontheamc}
+%</amc-generated>
+
+\subsection{Theory}
+
+\begin{definition}
+A function $f$ has a \emph{domain} (the inputs where its formula makes sense, or that the problem allows) and a \emph{range} (the set of outputs). The composition $f\circ g$ is $x\mapsto f(g(x))$; its domain is the set of $x$ in the domain of $g$ with $g(x)$ in the domain of $f$. If $f$ is one-to-one, its \emph{inverse} $f^{-1}$ sends $q$ back to the unique $p$ with $f(p)=q$.
+\end{definition}
+
+Every transformation question is one bookkeeping fact, applied to points.
+
+\begin{theorem}[The transformation dictionary]
+Let $a,b\ne0$ and $h,k$ be real. The point $(p,q)$ lies on $y=f(x)$ if and only if the point $\left(\tfrac{p}{b}+h,\ aq+k\right)$ lies on
+\[y = a\,f\big(b(x-h)\big)+k.\]
+\end{theorem}
+
+\begin{proof}
+Put $x=\frac pb+h$ into the right side: $b(x-h)=p$, so the right side is $af(p)+k$. This equals $aq+k$ exactly when $f(p)=q$.
+\end{proof}
+
+So: inside the bracket, everything acts on $x$ \emph{backwards} (divide by $b$, then add $h$); outside, everything acts on $y$ \emph{forwards} (multiply by $a$, then add $k$). Taking $b=-1$ reflects in the $y$-axis, $a=-1$ in the $x$-axis. Roots are the points with $q=0$: if $f$ has roots $r_i$, then $af(b(x-h))$ has roots $\frac{r_i}{b}+h$. A vertex or any other marked point moves by the same rule. Two warnings. First, $f(2x-4)=f(2(x-2))$ is a shift by $2$, not by $4$; factor $b$ out before reading $h$. Second, the new $y$-intercept is \emph{not} the old one transformed (the point with $x=0$ does not map to a point with $x=0$); just compute $af(-bh)+k$.
+
+\begin{theorem}[Intersections are roots]
+The graphs of $y=f(x)$ and $y=g(x)$ meet exactly at the points $(r,f(r))$ with $f(r)=g(r)$, so the number of intersection points is the number of distinct real solutions of $f(x)-g(x)=0$. In particular, the shifted graph $y=f(x-h)$ passes through $(x_0,y_0)$ if and only if $t=x_0-h$ solves $f(t)=y_0$, and $h\mapsto x_0-h$ is a bijection; so the number of such shifts $h$ equals the number of real solutions of $f(t)=y_0$.
+\end{theorem}
+
+\begin{proof}
+A point $(r,s)$ is on both graphs iff $s=f(r)$ and $s=g(r)$, iff $f(r)=g(r)$ and $s=f(r)$. Distinct roots $r$ give distinct points. For the second statement apply the definition of the graph at $x=x_0$.
+\end{proof}
+
+How many solutions does $f(t)=c$ have? Slice the line $y=c$ across the graph.
+
+\begin{proposition}[Counting by monotone pieces]
+If $f$ is continuous and strictly monotone on an interval $I$, it takes each value strictly between its limits at the ends of $I$ exactly once on $I$, and no value outside them. Consequently a cubic with local maximum value $M$ and local minimum value $m<M$ takes the value $c$ three times if $m<c<M$, twice if $c\in\{m,M\}$, and once otherwise.
+\end{proposition}
+
+\begin{proof}
+Existence is the intermediate value theorem; uniqueness is strict monotonicity, which forbids two inputs with the same output. The cubic splits into three monotone pieces at its two turning points; apply the first part to each piece, and count a turning value once.
+\end{proof}
+
+Composition with itself has one clean special case.
+
+\begin{theorem}[Increasing functions have no 2-cycles]
+If $f$ is strictly increasing, then $f(f(x))=x$ if and only if $f(x)=x$. Consequently the graphs of $f$ and $f^{-1}$ meet only on the line $y=x$.
+\end{theorem}
+
+\begin{proof}
+If $f(x)>x$, applying $f$ gives $f(f(x))>f(x)>x$. If $f(x)<x$, likewise $f(f(x))<f(x)<x$. So $f(f(x))=x$ forces $f(x)=x$; the converse is clear. If $f(x)=f^{-1}(x)$, apply $f$: $f(f(x))=x$. The graph of $f^{-1}$ is the graph of $f$ reflected in $y=x$, since $(p,q)$ is on one iff $(q,p)$ is on the other.
+\end{proof}
+
+For a \emph{decreasing} $f$ the theorem fails: $f(x)=3-x$ satisfies $f(f(x))=x$ for every $x$, but $f(x)=x$ only at $x=\frac32$.
+
+\begin{proposition}[Even and odd parts]
+Call $f$ even if $f(-x)=f(x)$ (graph symmetric in the $y$-axis) and odd if $f(-x)=-f(x)$ (graph symmetric through the origin). On a domain symmetric about $0$, every $f$ is uniquely $E+O$ with $E$ even and $O$ odd, namely
+\[E(x)=\tfrac12\big(f(x)+f(-x)\big),\qquad O(x)=\tfrac12\big(f(x)-f(-x)\big).\]
+An odd function defined at $0$ has $f(0)=0$.
+\end{proposition}
+
+\begin{proof}
+The displayed $E$ and $O$ are visibly even and odd and add to $f$. If also $f=E'+O'$, then $E-E'=O'-O$ is both even and odd, so it equals its own negative and is $0$. For the last claim, $f(0)=-f(0)$.
+\end{proof}
+
+\begin{keyidea}
+\textbf{Move points, not formulas; count roots, not curves.} A transformation is a rule for moving points. An intersection count is a root count.
+\end{keyidea}
+
+\subsection{Worked examples}
+
+\begin{example}
+\emph{Let $f(x)=x^2-6x+5$. Find the roots of $y=f(x+1)$, and the vertex and $y$-intercept of $y=2f(x+1)-3$.}
+
+$f(x)=(x-1)(x-5)=(x-3)^2-4$: roots $1,5$, vertex $(3,-4)$. Here $h=-1$, so every $x$-coordinate drops by $1$: the roots of $f(x+1)$ are $0$ and $4$. For $2f(x+1)-3$ the vertex goes to $(3-1,\ 2(-4)-3)=(2,-11)$. The $y$-intercept is computed directly: $2f(1)-3=2\cdot0-3=-3$.
+\end{example}
+
+\begin{example}
+\emph{Let $f(x)=\dfrac{2x+1}{x-3}$. Find $f^{-1}$ and all $x$ with $f(x)=f^{-1}(x)$.}
+
+Solve $y=\frac{2x+1}{x-3}$ for $x$: $xy-3y=2x+1$, so $x(y-2)=3y+1$ and $f^{-1}(x)=\dfrac{3x+1}{x-2}$. Setting $f(x)=f^{-1}(x)$ and cross-multiplying, $(2x+1)(x-2)=(3x+1)(x-3)$, i.e.\ $x^2-5x-1=0$, so $x=\frac{5\pm\sqrt{29}}{2}$. These are exactly the fixed points ($f(x)=x$ is the same quadratic). Note $f$ is not increasing on its whole domain, so the theorem did not promise this; the equation had to be checked.
+\end{example}
+
+\begin{example}
+\emph{Find all real $x$ with $f(f(x))=x$, where $f(x)=\dfrac{x^3+6}{7}$.}
+
+Expanding $f(f(x))$ gives a degree-9 equation. Do not. Since $x^3$ is strictly increasing, so is $f$, and the theorem reduces the problem to $f(x)=x$: $x^3-7x+6=0$, which factors as $(x-1)(x-2)(x+3)=0$. The solutions are $-3,1,2$.
+\end{example}
+
+\begin{example}
+\emph{For how many integers $k$ does the horizontal line $y=k$ meet the graph of $y=x^3-3x$ in three points?}
+
+$f'(x)=3x^2-3$ vanishes at $x=\pm1$, giving local maximum $f(-1)=2$ and local minimum $f(1)=-2$. By the monotone-pieces proposition there are three intersections exactly when $-2<k<2$: the integers $-1,0,1$, so $3$.
+\end{example}
+
+\begin{example}
+\emph{$f$ is odd, $g$ is even, and $f(x)+g(x)=2^x+x$ for all $x$. Find $g(2)$.}
+
+$g$ is the even part of $2^x+x$: $g(x)=\frac12\big(2^x+x+2^{-x}-x\big)=\frac12(2^x+2^{-x})$, so $g(2)=\frac12\left(4+\frac14\right)=\frac{17}{8}$.
+\end{example}
+
+\subsection{Isomorphs}
+\begin{isomorphs}
+\item Let $f(x)=\dfrac{3x-2}{x+4}$. Find $f^{-1}(1)$.
+\item With $f(x)=2x+3$ and $g(x)=x^2-1$, compute $f(g(2))-g(f(2))$.
+\item The parabola $y=2(x-1)^2+3$ is shifted $4$ units left and $5$ units down. Find the vertex of the new parabola.
+\item Let $f(x)=x^3+1$. Compute $f^{-1}(28)+f^{-1}(-7)$.
+\item The graph of $y=f(x)$ passes through $(2,5)$. Name a point that must lie on the graph of $y=3f\!\left(\frac x2\right)-1$.
+\item Let $f(x)=x^2-6x+5$. Find the vertex of the graph of $y=-f(x+2)+3$.
+\item How many integers lie in the domain of $f(x)=\dfrac{\sqrt{6-x-x^2}}{x+1}$?
+\item The graph of $y=f(x)$ has $x$-intercepts exactly at $-2$, $1$ and $5$. Find the sum of the $x$-intercepts of $y=f(2x-4)$.
+\item Find the range of $f(x)=x^2-4x+7$ on the domain $0\le x\le5$.
+\item $f$ is odd and $f(3)=7$. If $g(x)=f(x)+x^2$, find $g(-3)$.
+\item Let $f(x)=ax^3+bx+5$ for some constants $a,b$. If $f(-4)=2$, find $f(4)$.
+\item The parabola $y=x^2+bx+c$ is reflected in the $y$-axis and then shifted up $3$ units, giving $y=x^2-4x+10$. Find $b+c$.
+\item For how many real numbers $a$ does the graph of $y=(x-a)^2+a$ contain the point $(3,5)$?
+\item Let $f(x)=\sqrt{x-1}$ and $g(x)=9-x^2$. How many integers are in the domain of $f\circ g$?
+\item Let $f(x)=x^3+x-8$. Find every real $x$ with $f(x)=f^{-1}(x)$.
+\item For which constant $a$ is $f(x)=\dfrac{ax+1}{x-2}$ its own inverse?
+\item In how many points do the graphs of $y=x^2-4$ and $y=|x|$ meet?
+\item $f$ is an even function with $f(x)=x^2-4x$ for $x\ge0$. How many real solutions does $f(x)=-3$ have?
+\item A ball's height in metres after $t$ seconds is $H(t)=-5t^2+20t+1$. A second ball's height is $H(t-3)+4$. At what time does the second ball reach its maximum height, and what is that height?
+\item Let $f(x)=3-x$. How many real $x$ satisfy $f(f(x))=x$?
+\item Let $f(x)=-x^3$. Find all real $x$ with $f(f(x))=x$.
+\item $f$ is odd and $f(x)=x^2-2x$ for $x>0$. Find the sum of all real solutions of $f(x)=1$.
+\item Let $g(x)=x^4-4x^2$. For how many real numbers $h$ does the graph of $y=g(x-h)$ pass through $(0,-3)$?
+\item For how many integers $k$ does the line $y=k$ meet the graph of $y=x^4-8x^2$ in exactly four points?
+\item How many real solutions does $2^x=x^2$ have?
+\item Find the area of the region enclosed by the graphs of $y=|x-2|-3$ and $y=4-|x+1|$.
+\item For how many integers $c$ does $|x^2-4x|=c$ have exactly four real solutions?
+\item The graph of $y=x^3-3x^2$ is shifted $h$ units right and $k$ units up, and the result is the graph of an odd function. Find $h+k$.
+\item Let $f(x)=x^2+4x+2$. Find all real solutions of $f(f(x))=x$.
+\item Let $f(x)=\dfrac{x^3+4}{5}$. Find the sum of the squares of all real solutions of $f(f(x))=x$.
+\end{isomorphs}
+%<amc-generated>
+\modelledhead
+\begin{isomorphs}[resume]
+\item The graph of $y=|x|$ is reflected across the line $y=4$, and the result is then translated $2$ units to the right. What is the area of the region that lies above the graph of $y=|x|$ and below the new graph?
+\end{isomorphs}
+%</amc-generated>
+
+\begin{confusable}
+\emph{Functional Equations and Iteration}. If the formula for $f$ is \emph{given} and the question is where its graph goes or how many points two graphs share, it is this archetype: move points, count roots. If $f$ is \emph{unknown} and pinned down only by an identity holding for all $x$, or iterated many times to find a cycle, it is a functional equation.
+\end{confusable}
+
 \archetype{logarithms-and-exponents}{Logarithms and Exponents}
 \begin{trigger}
 $\log$, $\ln$, exponential equations. "Solve $2^x = 8^{x-1}$." Occasionally on the AMC 10 --- more often on the 12, but the basics are in scope.
@@ -2713,7 +2994,7 @@ recurring shapes. \textbf{That claim does not extend to olympiad.} Olympiad
 inequalities are not a finite catalogue to be retrieved; they are a small toolkit
 plus an unbounded demand for ingenuity in combining it. What follows is the
 toolkit --- genuinely small, and genuinely learnable --- but do not expect the
-rest of the book's promise to carry over. There is no list of eighty-five olympiad
+rest of the book's promise to carry over. There is no list of ninety-seven olympiad
 archetypes, and anyone selling you one is selling you something.
 
 What this section is good for: it makes the next book you open legible.
@@ -2862,6 +3143,42 @@ summary: you now have the toolkit and none of the ingenuity, and only the second
 one is scarce.}
 
 \begin{answerkey}
+
+\begin{answerset}{words-to-equations-linear-models-and-units}
+\ans{1} $12$.
+\ans{2} $48$ --- $44+46+48$.
+\ans{3} $432$ --- $3\cdot 12^2$.
+\ans{4} $54$ --- $2\cdot 3^3$.
+\ans{5} $8$ --- $\lfloor 10/1.2\rfloor$.
+\ans{6} $4$ --- $\lceil 150/44\rceil$.
+\ans{7} $\$60$ --- the hourly rate is $\$45$.
+\ans{8} $20$ m/s.
+\ans{9} $8$ cm --- $2$ cm per kg.
+\ans{10} $45$ --- $405/9$.
+\ans{11} $200$.
+\ans{12} $12$ --- and $18$ dimes.
+\ans{13} $10$ --- $4s+20=2(s+20)$.
+\ans{14} $\$27$ --- $1\ \text{yd}^2=9\ \text{ft}^2$.
+\ans{15} $14$ --- $13.5$ rounded up.
+\ans{16} $2025$ --- $1.5$ ft per year.
+\ans{17} $60$ --- $60000\ \text{cm}^3$.
+\ans{18} $270$ --- $18\times 15$ tiles.
+\ans{19} $80$ --- halfway on A, so halfway on B.
+\ans{20} $20$ --- $B=4A-60$.
+\ans{21} $320^\circ$F --- at $160^\circ$C.
+\ans{22} $\$50$ --- a trap: the changes multiply to $0.96$; they do not cancel.
+\ans{23} $200$ --- a trap: the growth is not linear, so not $250$.
+\ans{24} $5$ --- with $250$ mL left over.
+\ans{25} $24$ --- $5544/231$.
+\ans{26} $\$7.90$ --- $11.5$ fifths: the first, then $11$ charged.
+\ans{27} $96$ --- $\frac{5}{12}C=40$.
+\ans{28} $\$50$ --- $400$ pages cost $\$26$, $600$ cost $\$34$; fee $\$10$, $4$ cents a page.
+\ans{29} $180$ --- $15$ by $12$.
+\ans{30} $225$ --- $1800\cdot 50^3\ \text{cm}^3=2.25\times 10^8\ \text{cm}^3$.
+%<amc-generated>
+\ans{31} $23$ --- Two data points fix fee 5 and rate 1.50; floor; companion to \amcref{2023}{10A}{8}.
+%</amc-generated>
+\end{answerset}
 
 \begin{answerset}{vieta-s-formulas}
 \ans{1} $\frac{e_1}{e_2} = \frac{4/3}{1/3} = 4$.
@@ -3425,6 +3742,42 @@ system.
 
 %<amc-generated>
 \ans{32} $\frac{898}{5}$ --- Sequence repeats with period 6; companion to \amcref{2024}{10A}{10}.
+%</amc-generated>
+\end{answerset}
+
+\begin{answerset}{functions-and-graph-transformations}
+\ans{1} $3$ --- solve $f(x)=1$: $3x-2=x+4$.
+\ans{2} $-39$ --- $f(3)=9$, $g(7)=48$.
+\ans{3} $(-3,-2)$.
+\ans{4} $1$ --- $3+(-2)$.
+\ans{5} $(4,14)$ --- $x/2=2$, $y=3\cdot5-1$.
+\ans{6} $(1,7)$ --- $(3,-4)\to(1,-4)\to(1,4)\to(1,7)$.
+\ans{7} $5$ --- domain $[-3,2]$ minus $x=-1$.
+\ans{8} $8$ --- $2x-4\in\{-2,1,5\}$ gives $x=1,\frac52,\frac92$.
+\ans{9} $[3,12]$ --- minimum at the vertex $x=2$, maximum at the far end $x=5$.
+\ans{10} $2$ --- $-7+9$.
+\ans{11} $8$ --- the odd part is $-3$ at $x=-4$, so $+3$ at $x=4$.
+\ans{12} $11$ --- undo: $x^2-4x+7$, reflect back: $x^2+4x+7$.
+\ans{13} $2$ --- $a^2-5a+4=0$.
+\ans{14} $5$ --- $9-x^2\ge1$ gives $|x|\le2$.
+\ans{15} $2$ --- $f$ increasing, so $f(x)=x$: $x^3=8$.
+\ans{16} $2$ --- $(ax+b)/(cx+d)$ is self-inverse when $a=-d$.
+\ans{17} $2$ --- $x=\pm\frac{1+\sqrt{17}}{2}$.
+\ans{18} $4$ --- $x=\pm1,\pm3$.
+\ans{19} $t=5$, height $25$ --- the vertex $(2,21)$ moves to $(5,25)$.
+\ans{20} Infinitely many --- $f(f(x))=x$ is an identity; a trap, since $f$ is decreasing.
+\ans{21} $-1,0,1$ --- $x^9=x$; $f$ is decreasing, so $f(x)=x$ (only $x=0$) misses two.
+\ans{22} $\sqrt2$ --- $x=1+\sqrt2$ and $x=-1$.
+\ans{23} $4$ --- $h^4-4h^2+3=0$, $h=\pm1,\pm\sqrt3$.
+\ans{24} $15$ --- four crossings for $-16<k<0$.
+\ans{25} $3$ --- $x=2$, $x=4$, and one negative root.
+\ans{26} $20$ --- a rectangle with corners $(2,-3)$, $(4,-1)$, $(-1,4)$, $(-3,2)$ and sides $2\sqrt2$ and $5\sqrt2$.
+\ans{27} $3$ --- $0<c<4$, below the bump at height $4$.
+\ans{28} $1$ --- the centre of symmetry $(1,-2)$ must go to the origin: $h=-1$, $k=2$.
+\ans{29} $-2$ and $-1$ --- with $u=x+2$ the equation is $u^4=u$.
+\ans{30} $10$ --- $f(x)=x$: $(x-1)(x^2+x-4)=0$; $1+(1+8)$.
+%<amc-generated>
+\ans{31} $30$ --- Reflection/translation give y=8-|x-2|; region is a rectangle; companion to \amcref{2025}{10A}{9}.
 %</amc-generated>
 \end{answerset}
 

@@ -13,10 +13,10 @@
     },
     {
      "n": 2,
-     "archetype": null,
+     "archetype": "words-to-equations-linear-models-and-units",
      "secondary": null,
      "confidence": "high",
-     "why": "a single linear equation from a word statement"
+     "why": "a single linear equation from a word statement [reclassified under a new archetype]"
     },
     {
      "n": 3,
@@ -27,24 +27,24 @@
     },
     {
      "n": 4,
-     "archetype": null,
+     "archetype": "triangle-inequality-and-integer-triangles",
      "secondary": null,
      "confidence": "high",
-     "why": "polygon inequality: longest side less than sum of others"
+     "why": "polygon inequality: longest side less than sum of others [reclassified under a new archetype]"
     },
     {
      "n": 5,
-     "archetype": null,
+     "archetype": "estimation-powers-of-ten-and-digit-counts",
      "secondary": "prime-factorization-divisor-count-divisor-sum",
      "confidence": "medium",
-     "why": "regroup prime powers into a power of ten times a small factor"
+     "why": "regroup prime powers into a power of ten times a small factor [reclassified under a new archetype]"
     },
     {
      "n": 6,
-     "archetype": null,
+     "archetype": "double-counting-and-eulers-formula",
      "secondary": "bijection-and-symmetry",
      "confidence": "medium",
-     "why": "double counting: each vertex contributes a fixed number of times"
+     "why": "double counting: each vertex contributes a fixed number of times [reclassified under a new archetype]"
     },
     {
      "n": 7,
@@ -55,10 +55,10 @@
     },
     {
      "n": 8,
-     "archetype": null,
+     "archetype": "words-to-equations-linear-models-and-units",
      "secondary": "lines-and-circles-in-coordinates",
      "confidence": "medium",
-     "why": "linear interpolation between two given points"
+     "why": "linear interpolation between two given points [reclassified under a new archetype]"
     },
     {
      "n": 9,
@@ -125,10 +125,10 @@
     },
     {
      "n": 18,
-     "archetype": null,
+     "archetype": "double-counting-and-eulers-formula",
      "secondary": "solids-volume-surface-area-diagonals",
      "confidence": "medium",
-     "why": "edge double counting plus Euler's formula (not in the sheet)"
+     "why": "edge double counting plus Euler's formula (not in the sheet) [reclassified under a new archetype]"
     },
     {
      "n": 19,
@@ -350,6 +350,36 @@
      "check": "from itertools import combinations\nprint(sum(1 for k in range(11) for c in combinations(range(1,11),k) if sum(c)>27))",
      "check_output": "512",
      "review": "TOO_CLOSE"
+    },
+    {
+     "source": 6,
+     "archetype": "double-counting-and-eulers-formula",
+     "question": "A puzzle league has $20$ players. Every match is played by exactly $4$ players, and each player took part in exactly $5$ matches. At the start of each match, every player shakes hands once with each of the other three players in that match. Counting repeats, how many handshakes took place in total?",
+     "answer": "150",
+     "note": "Count memberships: 25 matches, then 6 handshakes per match.",
+     "check": "from itertools import combinations\n# double count (player, match) memberships\nplayers, per_match, each = 20, 4, 5\nmatches = players*each//per_match\nassert players*each % per_match == 0\n# explicit witness: 5 rounds, each a partition of 20 players into groups of 4\nimport random\nsched = []\nfor r in range(5):\n    perm = list(range(20)); random.Random(r).shuffle(perm)\n    sched += [perm[4*g:4*g+4] for g in range(5)]\nassert len(sched) == matches and all(sum(p in m for m in sched) == 5 for p in range(20))\nprint(sum(len(list(combinations(m, 2))) for m in sched))",
+     "check_output": "150",
+     "review": "OK"
+    },
+    {
+     "source": 18,
+     "archetype": "double-counting-and-eulers-formula",
+     "question": "A map on a globe divides its whole surface into countries. Each country is bordered by either $4$ or $6$ border segments, exactly three countries meet at every corner point, and exactly two of the countries are bordered by $6$ segments. How many corner points does the map have?",
+     "answer": "12",
+     "note": "Charge identity forces six 4-sided countries; then 2E=3V.",
+     "check": "sols = []\nfor q in range(0, 50):\n    h = 2\n    if (4*q + 6*h) % 2: continue\n    E = (4*q + 6*h)//2\n    if (2*E) % 3: continue\n    V = 2*E//3\n    if V - E + (q + h) == 2: sols.append((q, V))\n# witness: hexagonal prism (6 squares, 2 hexagons, 12 corners, degree 3)\nn = 6\nfaces = [list(range(n)), list(range(n, 2*n))] + [[i, (i+1) % n, n+(i+1) % n, n+i] for i in range(n)]\nedges = {frozenset((f[i], f[(i+1) % len(f)])) for f in faces for i in range(len(f))}\ndeg = {v: sum(v in e for e in edges) for v in range(2*n)}\nassert len(edges) == 18 and set(deg.values()) == {3}\nassert sols == [(6, 12)]\nprint(sols[0][1])",
+     "check_output": "12",
+     "review": "OK"
+    },
+    {
+     "source": 8,
+     "archetype": "words-to-equations-linear-models-and-units",
+     "question": "A taxi company charges a fixed pickup fee plus a fixed amount per mile. A $4$-mile ride costs $\\$11.00$ and a $9$-mile ride costs $\\$18.50$. What is the greatest whole number of miles a passenger can ride for at most $\\$40$?",
+     "answer": "23",
+     "note": "Two data points fix fee 5 and rate 1.50; floor.",
+     "check": "from fractions import Fraction as F\nrate=(F(37,2)-11)/(9-4)\nfee=11-4*rate\nprint(max(m for m in range(200) if fee+rate*m<=40))",
+     "check_output": "23",
+     "review": "OK"
     }
    ]
   },
@@ -379,17 +409,17 @@
     },
     {
      "n": 4,
-     "archetype": null,
+     "archetype": "words-to-equations-linear-models-and-units",
      "secondary": null,
      "confidence": "high",
-     "why": "Pure unit conversion and a rectangle area."
+     "why": "Pure unit conversion and a rectangle area. [reclassified under a new archetype]"
     },
     {
      "n": 5,
-     "archetype": null,
+     "archetype": "words-to-equations-linear-models-and-units",
      "secondary": null,
-     "confidence": "high",
-     "why": "One linear equation from two descriptions of the same sum."
+     "confidence": "medium",
+     "why": "One linear equation from two descriptions of the same sum. [reclassified under a new archetype]"
     },
     {
      "n": 6,
@@ -421,10 +451,10 @@
     },
     {
      "n": 10,
-     "archetype": "pigeonhole",
-     "secondary": null,
-     "confidence": "low",
-     "why": "Minimum guesses to guarantee a hit; lower bound from disjoint domino placements."
+     "archetype": "extremal-problems-bound-and-construct",
+     "secondary": "pigeonhole",
+     "confidence": "medium",
+     "why": "Minimum guesses to guarantee a hit; lower bound from disjoint domino placements. [reclassified under a new archetype]"
     },
     {
      "n": 11,
@@ -696,6 +726,16 @@
      "check_output": "48",
      "review": "TOO_CLOSE",
      "dropped": "near-copy of an existing isomorph (dodecagon area)"
+    },
+    {
+     "source": 10,
+     "archetype": "extremal-problems-bound-and-construct",
+     "question": "Tiles numbered $1$ through $40$ are in a bag, and tiles are drawn one at a time without replacement. What is the fewest tiles that must be drawn to be certain that two of the drawn tiles have numbers adding up to exactly $30$?",
+     "answer": "27",
+     "note": "Pigeonhole: 14 pairs plus 12 safe tiles; bound and construct.",
+     "check": "from itertools import product\n# tiles 1..40; largest set with no two distinct numbers summing to 30, via brute force over pair choices\npairs=[(a,30-a) for a in range(1,15)]\nfree=[x for x in range(1,41) if not any(x in p for p in pairs)]\nbest=0\nfor ch in product(range(3),repeat=14):\n    S=set(free)\n    for (a,b),c in zip(pairs,ch):\n        if c==1:S.add(a)\n        if c==2:S.add(b)\n    ok=all(not(x!=y and x+y==30) for x in S for y in S) if len(S)>best else False\n    if ok: best=len(S)\nprint(\"max avoiding:\",best,\"answer:\",best+1)\n",
+     "check_output": "max avoiding: 26 answer: 27",
+     "review": "TOO_CLOSE"
     }
    ]
   },
@@ -711,24 +751,24 @@
     },
     {
      "n": 2,
-     "archetype": null,
+     "archetype": "words-to-equations-linear-models-and-units",
      "secondary": null,
      "confidence": "high",
-     "why": "Two data points fix two linear coefficients; plain linear system"
+     "why": "Two data points fix two linear coefficients; plain linear system [reclassified under a new archetype]"
     },
     {
      "n": 3,
-     "archetype": null,
+     "archetype": "invariants-parity-and-monovariants",
      "secondary": null,
      "confidence": "medium",
-     "why": "Parity of primes plus small search"
+     "why": "Parity of primes plus small search [reclassified under a new archetype]"
     },
     {
      "n": 4,
-     "archetype": null,
+     "archetype": "extremal-problems-bound-and-construct",
      "secondary": null,
-     "confidence": "high",
-     "why": "Divide by the largest two-digit number and round up"
+     "confidence": "medium",
+     "why": "Divide by the largest two-digit number and round up [reclassified under a new archetype]"
     },
     {
      "n": 5,
@@ -781,10 +821,10 @@
     },
     {
      "n": 12,
-     "archetype": "mixtures-and-weighted-averages",
-     "secondary": null,
-     "confidence": "low",
-     "why": "Average of cumulative scores is a weighted sum of daily changes"
+     "archetype": "mean-median-mode-and-range",
+     "secondary": "mixtures-and-weighted-averages",
+     "confidence": "medium",
+     "why": "Average of cumulative scores is a weighted sum of daily changes [reclassified under a new archetype]"
     },
     {
      "n": 13,
@@ -837,10 +877,10 @@
     },
     {
      "n": 20,
-     "archetype": "pigeonhole",
-     "secondary": null,
-     "confidence": "low",
-     "why": "Spacing constraints; bound density per period and construct periodic set"
+     "archetype": "extremal-problems-bound-and-construct",
+     "secondary": "pigeonhole",
+     "confidence": "medium",
+     "why": "Spacing constraints; bound density per period and construct periodic set [reclassified under a new archetype]"
     },
     {
      "n": 21,
@@ -1038,6 +1078,26 @@
      "check": "from itertools import product\nfrom fractions import Fraction\nt=sum(1 for x in product(range(1,7),repeat=3) if sorted(x)[0]+sorted(x)[1]>sorted(x)[2])\nprint(Fraction(t,216))\n",
      "check_output": "37/72",
      "review": "TOO_CLOSE"
+    },
+    {
+     "source": 20,
+     "archetype": "extremal-problems-bound-and-construct",
+     "question": "A theatre has $8$ rows of $11$ seats, arranged in a rectangular grid. For one performance no two occupied seats may be next to each other in the same row, in the same column, or diagonally. What is the largest audience the theatre can seat?",
+     "answer": "24",
+     "note": "Partition into 2-by-2 blocks; use odd rows and odd seats.",
+     "check": "R, C = 8, 11\ndef ok(p, m):\n    if m & (m << 1): return False\n    return p is None or not (p & m or p & (m << 1) or p & (m >> 1))\ndp = {m: bin(m).count(\"1\") for m in range(1 << C) if ok(None, m)}\nfor _ in range(R - 1):\n    dp = {m: max(v for p, v in dp.items() if ok(p, m)) + bin(m).count(\"1\")\n          for m in range(1 << C) if ok(None, m)}\nprint(max(dp.values()))",
+     "check_output": "24",
+     "review": "OK"
+    },
+    {
+     "source": 12,
+     "archetype": "mean-median-mode-and-range",
+     "question": "After each of her first five chemistry tests, Priya recomputed the average of all her tests so far. The five averages, in order, were $72$, $78$, $76$, $79$, and $80$. What is the difference between her highest and her lowest single test score?",
+     "answer": "16",
+     "note": "Running means to totals: scores 72, 84, 72, 88, 84.",
+     "check": "rm=[72,78,76,79,80]\ntot=[(k+1)*m for k,m in enumerate(rm)]\ns=[tot[0]]+[tot[k]-tot[k-1] for k in range(1,5)]\nprint(max(s)-min(s))",
+     "check_output": "16",
+     "review": "OK"
     }
    ]
   },
@@ -1074,10 +1134,10 @@
     },
     {
      "n": 5,
-     "archetype": null,
+     "archetype": "extremal-problems-bound-and-construct",
      "secondary": "arithmetic-sequences-and-series",
-     "confidence": "low",
-     "why": "Greedy flipping of the largest terms of an odd-number sum; mostly arithmetic."
+     "confidence": "medium",
+     "why": "Greedy flipping of the largest terms of an odd-number sum; mostly arithmetic. [reclassified under a new archetype]"
     },
     {
      "n": 6,
@@ -1123,10 +1183,10 @@
     },
     {
      "n": 12,
-     "archetype": "combinations-and-selection",
-     "secondary": "pigeonhole",
-     "confidence": "low",
-     "why": "Language sets must form an antichain of equal-size subsets; need C(n,k) at least 100."
+     "archetype": "extremal-problems-bound-and-construct",
+     "secondary": "combinations-and-selection",
+     "confidence": "medium",
+     "why": "Language sets must form an antichain of equal-size subsets; need C(n,k) at least 100. [reclassified under a new archetype]"
     },
     {
      "n": 13,
@@ -1151,10 +1211,10 @@
     },
     {
      "n": 16,
-     "archetype": null,
+     "archetype": "invariants-parity-and-monovariants",
      "secondary": "modular-arithmetic",
-     "confidence": "medium",
-     "why": "Parity invariant/monovariant on the count of odd numbers; not in the sheet."
+     "confidence": "high",
+     "why": "Parity invariant/monovariant on the count of odd numbers; not in the sheet. [reclassified under a new archetype]"
     },
     {
      "n": 17,
@@ -1396,6 +1456,26 @@
      "check": "print(sum(1 for n in range(1,101) if (n**3-n)%24==0))\n",
      "check_output": "62",
      "review": "TOO_CLOSE"
+    },
+    {
+     "source": 16,
+     "archetype": "invariants-parity-and-monovariants",
+     "question": "A deck has $27$ cards numbered $1$ through $27$. A step removes any two cards from the deck and puts in one new card showing the units digit of the sum of the two removed numbers. Steps continue until a single card is left. What number does it show?",
+     "answer": "8",
+     "note": "Sum of the deck mod 10 is invariant: 378.",
+     "check": "import random\nfinals = set()\nfor t in range(2000):\n    deck = list(range(1, 28)); rng = random.Random(t)\n    while len(deck) > 1:\n        a = deck.pop(rng.randrange(len(deck))); b = deck.pop(rng.randrange(len(deck)))\n        deck.append((a + b) % 10)\n    finals.add(deck[0])\nassert finals == {sum(range(1, 28)) % 10}\nprint(finals.pop())",
+     "check_output": "8",
+     "review": "OK"
+    },
+    {
+     "source": 12,
+     "archetype": "extremal-problems-bound-and-construct",
+     "question": "A jeweller has a two-pan balance and wants a set of brass weights, each a whole number of grams, so that any object weighing a whole number of grams from $1$ to $300$ can be balanced, with weights allowed on either pan. What is the fewest weights the set can contain?",
+     "answer": "6",
+     "note": "Each weight has three states; powers of 3 achieve it.",
+     "check": "from itertools import product\n# bound: with k weights each weight is on the object's pan, the other pan, or off,\n# so at most (3^k - 1)/2 distinct positive values can be balanced\ndef max_values(k): return (3**k - 1) // 2\nk = next(k for k in range(1, 10) if max_values(k) >= 300)\nassert max_values(k - 1) < 300\n# construction: 1, 3, 9, ..., 3^(k-1) balances every value 1..300\nws = [3**i for i in range(k)]\nvals = {sum(s * w for s, w in zip(sg, ws)) for sg in product((-1, 0, 1), repeat=k)}\nassert all(v in vals for v in range(1, 301))\nprint(k)",
+     "check_output": "6",
+     "review": "OK"
     }
    ]
   },
@@ -1418,10 +1498,10 @@
     },
     {
      "n": 3,
-     "archetype": "casework-on-a-pivot-variable",
-     "secondary": null,
-     "confidence": "low",
-     "why": "split on whether the longest side is a leg or the base"
+     "archetype": "triangle-inequality-and-integer-triangles",
+     "secondary": "casework-on-a-pivot-variable",
+     "confidence": "high",
+     "why": "split on whether the longest side is a leg or the base [reclassified under a new archetype]"
     },
     {
      "n": 4,
@@ -1453,17 +1533,17 @@
     },
     {
      "n": 8,
-     "archetype": null,
+     "archetype": "logic-and-truth-teller-puzzles",
      "secondary": null,
      "confidence": "high",
-     "why": "self-referential logic statements"
+     "why": "self-referential logic statements [reclassified under a new archetype]"
     },
     {
      "n": 9,
-     "archetype": "polynomial-roots-remainder-and-factor-theorems",
-     "secondary": "quadratics-discriminant-vertex-completing-the-square",
-     "confidence": "low",
-     "why": "horizontal shift reduces to counting real roots of a cubic"
+     "archetype": "functions-and-graph-transformations",
+     "secondary": "polynomial-roots-remainder-and-factor-theorems",
+     "confidence": "medium",
+     "why": "horizontal shift reduces to counting real roots of a cubic [reclassified under a new archetype]"
     },
     {
      "n": 10,
@@ -1544,10 +1624,10 @@
     },
     {
      "n": 21,
-     "archetype": "pigeonhole",
-     "secondary": null,
-     "confidence": "low",
-     "why": "extremal set; upper bound via pairing x with max-x"
+     "archetype": "extremal-problems-bound-and-construct",
+     "secondary": "pigeonhole",
+     "confidence": "high",
+     "why": "extremal set; upper bound via pairing x with max-x [reclassified under a new archetype]"
     },
     {
      "n": 22,
@@ -1750,6 +1830,36 @@
      "check": "import sympy as sp\nx,y=sp.symbols('x y',positive=True)\n# obtuse with 1 the longest side: x+y>1 and x^2+y^2<1, x,y in (0,1)\nA=sp.integrate(sp.sqrt(1-x**2)-(1-x),(x,0,1))\nprint(sp.simplify(A))",
      "check_output": "-1/2 + pi/4",
      "review": "TOO_CLOSE"
+    },
+    {
+     "source": 21,
+     "archetype": "extremal-problems-bound-and-construct",
+     "question": "Seven friends each collect a different whole number of stamps, and together they have $100$ stamps. What is the largest possible number of stamps held by the friend with the third-most stamps?",
+     "answer": "29",
+     "note": "Minimize others: 1,2,3,4 then x,x+1,x+2.",
+     "check": "# brute force: 7 distinct positive integers summing to 100, maximize the 3rd largest\ndef gen(k,lo,rem):\n    if k==0:\n        if rem==0: yield ()\n        return\n    for x in range(lo,rem+1):\n        if x*k+k*(k-1)//2>rem: break\n        for t in gen(k-1,x+1,rem-x): yield (x,)+t\nbest=0;arg=None;n=0\nfor t in gen(7,1,100):\n    n+=1\n    if t[4]>best: best=t[4];arg=t\nprint(n,\"partitions; max 3rd largest:\",best,arg)\n",
+     "check_output": "108869 partitions; max 3rd largest: 29 (1, 2, 3, 4, 29, 30, 31)",
+     "review": "TOO_CLOSE"
+    },
+    {
+     "source": 8,
+     "archetype": "logic-and-truth-teller-puzzles",
+     "question": "Sixteen islanders, each either a knight (who always tells the truth) or a knave (who always lies), stand in single file facing forward. Each one announces: ``Among the people standing behind me, the knaves number at least twice the knights.'' For the last person in line nobody stands behind, and the claim $0\\ge 2\\cdot 0$ counts as true. How many of the sixteen are knights?",
+     "answer": "6",
+     "note": "Types are forced from the back of the line forward.",
+     "check": "from itertools import product\nn = 16\nsols = [t for t in product([1, 0], repeat=n)\n        if all(t[i] == (sum(1 - x for x in t[i+1:]) >= 2 * sum(t[i+1:])) for i in range(n))]\nassert len(sols) == 1\nprint(sum(sols[0]))",
+     "check_output": "6",
+     "review": "OK"
+    },
+    {
+     "source": 9,
+     "archetype": "functions-and-graph-transformations",
+     "question": "The graph of $y=|x|$ is reflected across the line $y=4$, and the result is then translated $2$ units to the right. What is the area of the region that lies above the graph of $y=|x|$ and below the new graph?",
+     "answer": "30",
+     "note": "Reflection/translation give y=8-|x-2|; region is a rectangle.",
+     "check": "import sympy as sp\nx=sp.symbols('x',real=True)\nnew=8-sp.Abs(x-2)   # reflect y=|x| over y=4, then shift right 2\nxs=sp.solve(sp.Eq(sp.Abs(x),new),x)\nprint(\"intersections:\",xs)\nprint(\"area:\",sp.simplify(sp.integrate(new-sp.Abs(x),(x,min(xs),max(xs)))))\nN=200000;a,b=-10,10;h=(b-a)/N\nprint(\"numeric:\",round(sum(max(0,(8-abs(a+(i+.5)*h-2))-abs(a+(i+.5)*h)) for i in range(N))*h,4))\n",
+     "check_output": "intersections: [-3, 5]\narea: 30\nnumeric: 30.0",
+     "review": "TOO_CLOSE"
     }
    ]
   },
@@ -1758,10 +1868,10 @@
    "problems": [
     {
      "n": 1,
-     "archetype": null,
+     "archetype": "words-to-equations-linear-models-and-units",
      "secondary": null,
-     "confidence": "high",
-     "why": "Single division with rounding down; no technique."
+     "confidence": "medium",
+     "why": "Single division with rounding down; no technique. [reclassified under a new archetype]"
     },
     {
      "n": 2,

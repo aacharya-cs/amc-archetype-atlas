@@ -1,7 +1,7 @@
 % !TEX root = ../main.tex
 \chaptertheme{atlasamber}{3}
 \chapter{Geometry}\label{ch:geometry}
-\chapterlead{Eighteen archetypes, and a foundation beneath them.}
+\chapterlead{Twenty-two archetypes, and a foundation beneath them.}
 
 This chapter is last for a reason: it has the longest dependency chain, the
 highest variance, and it silently assumes the algebra of the previous chapter is
@@ -2272,6 +2272,145 @@ All three parallelograms have the same area, since each is twice the triangle $(
 hands you.
 \end{confusable}
 
+\archetype{picks-theorem-and-lattice-areas}{Pick's Theorem and Lattice-Grid Areas}
+\begin{trigger}
+A figure drawn on dot paper or a geoboard, with no coordinates given. ``Lattice points'' (points with integer coordinates) ``strictly inside'' or ``on'' a polygon, segment or triangle. Pairs of positive integers with $ax+by<c$. Half-integer areas. A question that hands you an area and asks for a count, or the other way round.
+\end{trigger}
+
+\subsection{Theory}
+
+A \emph{lattice polygon} is a simple polygon whose vertices are lattice points. Write $I$ for the number of lattice points strictly inside it and $B$ for the number on its boundary. Everything here rests on one theorem and one lemma.
+
+\begin{lemma}[Lattice points on a segment]
+The segment joining lattice points $(x_1,y_1)$ and $(x_2,y_2)$ contains exactly $\gcd(|\Delta x|,|\Delta y|)+1$ lattice points, endpoints included, where $\Delta x=x_2-x_1$, $\Delta y=y_2-y_1$ (and $\gcd(n,0)=n$).
+\end{lemma}
+
+\begin{proof}
+Let $g=\gcd(|\Delta x|,|\Delta y|)$ and write $\Delta x=gp$, $\Delta y=gq$ with $\gcd(p,q)=1$. The points of the segment are $(x_1+t\Delta x,\ y_1+t\Delta y)$ for $0\le t\le1$, and such a point is a lattice point exactly when $tgp$ and $tgq$ are both integers. If $tg$ is an integer, they clearly are. Conversely, choose integers $u,v$ with $up+vq=1$ (Bezout); then $tg=u(tgp)+v(tgq)$ is an integer. So the lattice points are those with $tg\in\{0,1,\dots,g\}$, and there are $g+1$ of them.
+\end{proof}
+
+\begin{corollary}
+The boundary count of a lattice polygon is $B=\sum \gcd(|\Delta x|,|\Delta y|)$, summed over its edges.
+\end{corollary}
+
+\begin{proof}
+Each edge contributes its $g+1$ points minus one endpoint; going round the polygon, each vertex is then counted exactly once.
+\end{proof}
+
+\begin{theorem}[Pick]
+For a lattice polygon, $[P]=I+\dfrac{B}{2}-1$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+A complete proof, by cutting into primitive triangles, is given in \emph{Coordinate Geometry and the Shoelace Formula}. Here is the other standard route, which builds every lattice polygon out of rectangles. Write $\pi(P)=I+\frac{B}{2}-1$.
+
+\emph{Additivity.} If a lattice segment with $k$ lattice points strictly between its ends cuts $P$ into $P_1$ and $P_2$, then $I=I_1+I_2+k$ and $B=B_1+B_2-2k-2$, so $\pi(P)=\pi(P_1)+\pi(P_2)$. Area adds the same way. Hence if Pick holds for two of $P$, $P_1$, $P_2$, it holds for the third --- we may \emph{subtract} pieces as well as add them.
+
+\emph{Rectangles.} An $m\times n$ rectangle with sides on grid lines has $I=(m-1)(n-1)$ and $B=2m+2n$, so $\pi=mn-m-n+1+m+n-1=mn$.
+
+\emph{Right triangles with legs on grid lines.} The diagonal of the $m\times n$ rectangle cuts it into two congruent triangles, which have equal $\pi$ (a half-turn swaps them and preserves lattice points). So by additivity each has $\pi=\frac{mn}{2}$, its area.
+
+\emph{Any lattice triangle.} Enclose it in its bounding box, an axis-parallel lattice rectangle with every vertex of the triangle on its boundary. The part of the box outside the triangle splits into at most three right triangles of the previous kind and at most one rectangle. Gluing these to the triangle one at a time along lattice segments rebuilds the box, so by additivity, run backwards, Pick holds for the triangle.
+
+\emph{Any lattice polygon.} Every polygon with more than three vertices has a diagonal inside it, which is a lattice segment. Cut along diagonals until only triangles remain, and apply additivity.
+\end{proof}
+
+\begin{keyidea}
+\textbf{Pick converts between an area and a count.} Get the area from shoelace or from a bounding box, get $B$ from gcds, then $I=[P]-\frac{B}{2}+1$. Or, given $I$ and $B$, read off the area without any geometry at all.
+\end{keyidea}
+
+\textbf{The bounding box} is the dot-paper version of shoelace. Draw the smallest grid rectangle around the figure. The pieces cut off at the corners are right triangles (and sometimes rectangles) whose legs you read off the grid, so the area is the box minus those pieces. It is the method of choice when the figure is drawn and no coordinates are given.
+
+Two consequences come up on their own. A lattice polygon has area a multiple of $\frac12$. And a lattice triangle whose only lattice points are its vertices has area exactly $\frac{0+3}{2}-1=\frac12$.
+
+\textbf{When Pick does not apply.} The vertices must be lattice points, and the polygon must be simple. A polygon with a non-lattice vertex obeys no such formula. A region with a hole obeys a shifted one:
+
+\begin{proposition}[One hole]
+Let $H$ be a lattice polygon lying strictly inside a lattice polygon $O$, and let $R$ be the region between them. Then $[R]=I+\dfrac{B}{2}$, where $I$ and $B$ count the lattice points of $R$ strictly inside it and on its two boundaries.
+\end{proposition}
+
+\begin{proof}
+The lattice points strictly inside $R$ are those strictly inside $O$ but neither inside nor on $H$: $I=I_O-I_H-B_H$. The boundary is both boundaries: $B=B_O+B_H$. By Pick for $O$ and $H$,
+\[[R]=[O]-[H]=I_O-I_H+\tfrac{B_O}{2}-\tfrac{B_H}{2}=I+\tfrac{B}{2}.\qedhere\]
+\end{proof}
+
+\subsection{Worked examples}
+
+\begin{example}
+\emph{How many lattice points lie strictly inside the triangle with vertices $(0,0)$, $(8,2)$, $(3,7)$?}
+
+The area by shoelace is $\frac12|8\cdot7-2\cdot3|=25$. The edges have $(\Delta x,\Delta y)=(8,2),(-5,5),(-3,-7)$, so
+\[B=\gcd(8,2)+\gcd(5,5)+\gcd(3,7)=2+5+1=8.\]
+Then $I=25-4+1=22$.
+\end{example}
+
+\begin{example}
+\emph{On a geoboard with pegs at the lattice points of $[0,6]\times[0,6]$, a quadrilateral has vertices $(1,0)$, $(6,2)$, $(4,6)$, $(0,3)$. Find its area and the number of pegs strictly inside it.}
+
+Every vertex lies on the boundary of the box $[0,6]\times[0,6]$, so the four corner pieces are right triangles with legs $5,2$; $2,4$; $4,3$ and $1,3$:
+\[36-\tfrac12(10+8+12+3)=36-\tfrac{33}{2}=\tfrac{39}{2}.\]
+For the count, $B=\gcd(5,2)+\gcd(2,4)+\gcd(4,3)+\gcd(1,3)=1+2+1+1=5$, so
+\[I=\tfrac{39}{2}-\tfrac52+1=18.\]
+\end{example}
+
+\begin{example}
+\emph{How many lattice points lie strictly inside the triangle with vertices $(0,0)$, $(12,0)$, $(0,9)$?}
+
+Area $\frac12\cdot12\cdot9=54$. The legs contribute $12$ and $9$ to $B$, and the hypotenuse $\gcd(12,9)=3$, so $B=24$. Hence $I=54-12+1=43$.
+
+The same question in disguise: how many pairs of positive integers satisfy $3x+4y<36$? That is the same open triangle, so again $43$. When the region is an inequality, \textbf{draw it first}; the trigger was buried in the algebra.
+\end{example}
+
+\begin{example}
+\emph{How many lattice points lie on the segment from $(-7,3)$ to $(29,51)$?}
+
+$\Delta x=36$, $\Delta y=48$, $\gcd=12$, so there are $13$ lattice points. They are equally spaced, with step $(3,4)$, which is $(\Delta x,\Delta y)$ divided by the gcd.
+\end{example}
+
+\begin{example}
+\emph{The square $[0,4]\times[0,4]$ has the square $[1,3]\times[1,3]$ cut out of it. Does Pick's formula give the area of the frame that remains?}
+
+The area is $16-4=12$. The boundary points are the $16$ on the outer square and the $8$ on the inner one, so $B=24$. Every remaining lattice point is either on one of the two boundaries or inside the hole, so $I=0$. Then $I+\frac B2-1=11\ne12$. \textbf{The frame has a hole, and Pick is off by exactly one.} The one-hole proposition gives the right answer, $0+12=12$.
+\end{example}
+
+\subsection{Isomorphs}
+\begin{isomorphs}
+\item How many lattice points lie on the segment from $(0,0)$ to $(12,18)$?
+\item How many lattice points lie on the segment from $(-3,5)$ to $(17,-10)$?
+\item A lattice polygon has $5$ interior lattice points and $8$ boundary lattice points. Find its area.
+\item How many lattice points lie strictly inside the triangle with vertices $(0,0)$, $(6,0)$, $(0,4)$?
+\item How many lattice points lie strictly inside the rectangle with vertices $(0,0)$, $(7,0)$, $(7,5)$, $(0,5)$? Check your count with Pick.
+\item How many lattice points lie strictly inside the triangle with vertices $(0,0)$, $(5,2)$, $(2,5)$?
+\item On a geoboard with pegs at the lattice points of $[0,4]\times[0,4]$, find the area of the quadrilateral with vertices $(0,1)$, $(3,0)$, $(4,4)$, $(1,3)$.
+\item A lattice triangle has area $10$ and $6$ lattice points on its boundary. How many lattice points are strictly inside it?
+\item A lattice heptagon contains no lattice points except its $7$ vertices. Find its area.
+\item How many lattice points lie strictly inside the triangle with vertices $(0,0)$, $(5,0)$, $(\frac52,5)$?
+\item Find the number of lattice points strictly inside the square with vertices $(0,0)$, $(3,1)$, $(2,4)$, $(-1,3)$.
+\item How many lattice points lie strictly inside the triangle with vertices $(1,1)$, $(10,4)$, $(3,9)$?
+\item How many lattice points lie strictly inside the triangle with vertices $(0,0)$, $(20,0)$, $(0,15)$?
+\item How many lattice points $(x,y)$ satisfy $|x|+|y|<5$?
+\item On a geoboard with pegs at the lattice points of $[0,4]\times[0,4]$, find the area of the triangle with vertices $(0,0)$, $(4,1)$, $(1,4)$.
+\item A lattice polygon has area $15$ and $12$ lattice points on its boundary. How many lattice points lie strictly inside it?
+\item The triangle with vertices $(0,0)$, $(10,0)$, $(k,6)$ has $k$ an integer. What is the least possible number of lattice points strictly inside it?
+\item How many lattice points lie strictly between $(0,0)$ and $(1001,429)$ on the segment joining them?
+\item A lattice triangle has no lattice points other than its vertices, either inside or on its sides. Find its area.
+\item Can an equilateral triangle have all three vertices at lattice points?
+\item The square $[0,6]\times[0,6]$ has the square $[2,4]\times[2,4]$ removed. How many lattice points lie strictly inside the remaining region (on neither square's boundary)?
+\item How many lattice points lie strictly inside the triangle with vertices $(0,0)$, $(9,0)$, $(9,6)$?
+\item Find the number of lattice points strictly inside the pentagon with vertices $(0,0)$, $(6,0)$, $(8,4)$, $(3,7)$, $(-1,3)$.
+\item The triangle with vertices $(0,0)$, $(n,0)$, $(0,n)$ has exactly $45$ lattice points strictly inside it. Find $n$.
+\item Find the number of lattice points strictly inside the square with vertices $(0,0)$, $(4,3)$, $(1,7)$, $(-3,4)$.
+\item A lattice quadrilateral has area $9$ and $6$ lattice points strictly inside it. How many lattice points lie on its boundary?
+\item How many lattice points lie strictly inside the triangle bounded by the coordinate axes and the line $3x+5y=60$?
+\item How many ordered pairs of positive integers $(x,y)$ satisfy $7x+11y<154$?
+\item The triangle with vertices $(0,0)$, $(4,0)$, $(a,b)$, where $a$ and $b>0$ are integers, has exactly one lattice point strictly inside it. Find $b$.
+\item How many lattice points lie strictly inside the hexagon with vertices $(0,0)$, $(6,0)$, $(9,4)$, $(6,8)$, $(0,8)$, $(-3,4)$?
+\end{isomorphs}
+
+\begin{confusable}
+\emph{Coordinate Geometry and the Shoelace Formula}. Shoelace turns coordinates into an area. Reach for Pick when the problem talks about \emph{lattice points}: it asks for a count of them, gives one, or draws the figure on dots without coordinates. Most Pick problems use shoelace for the area and then Pick for the count, so the deciding question is what is being asked for.
+\end{confusable}
+
 \archetype{lines-and-circles-in-coordinates}{Lines and Circles in Coordinates}
 \begin{trigger}
 Equations of lines or circles. "Find the intersection." Distance from a point to a line. Midpoints, slopes, perpendicularity.
@@ -2405,6 +2544,231 @@ Check: $(1,3)$ and $(5,7)$ are equidistant from any point on it --- try $(3,5)$:
 \emph{Coordinate Geometry and the Shoelace Formula}.
 Same coordinate system, different questions: shoelace is about \emph{areas}, this
 is about \emph{loci and intersections}.
+\end{confusable}
+
+\archetype{conic-sections}{Conic Sections: Parabola, Ellipse, Hyperbola}
+\begin{trigger}
+``Focus'' or ``directrix.'' A point whose distances to two fixed points have a fixed sum or difference. An equation with both $x^2$ and $y^2$ but unequal (or opposite-sign) coefficients, or with only one of them squared. ``Asymptote.'' The area inside $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$. A line ``tangent to'' a curve that is not a circle. A light ray bouncing off a curved mirror.
+\end{trigger}
+
+\subsection{Theory}
+
+This is AMC 12 material: the AMC 10 stops at lines and circles, and the conics
+below appear only on the AMC 12. Everything rests on three distance definitions;
+the equations are consequences, and the definitions are what solve problems.
+
+\begin{definition}[The three conics]
+Fix a point $F$ (the \emph{focus}) and a line $\ell$ (the \emph{directrix}) not
+through it. The \emph{parabola} is the set of points equidistant from $F$ and
+$\ell$. Fix two points $F_1,F_2$ with $F_1F_2=2c>0$. For $a>c$, the \emph{ellipse}
+is the set of $P$ with $PF_1+PF_2=2a$. For $0<a<c$, the \emph{hyperbola} is the set
+of $P$ with $|PF_1-PF_2|=2a$.
+\end{definition}
+
+\begin{proposition}[Parabola]
+The parabola with focus $(0,p)$ and directrix $y=-p$ is $x^2=4py$.
+\end{proposition}
+
+\begin{proof}
+$P=(x,y)$ lies on it iff $x^2+(y-p)^2=(y+p)^2$, i.e.\ $x^2=4py$; both sides of the
+distance equation are nonnegative, so squaring loses nothing.
+\end{proof}
+
+So $y=\frac{x^2}{4p}$ has focus $(0,p)$; reading $p$ off the coefficient is the whole
+skill. A point of the parabola is at distance $y+p$ from the focus, its distance to
+the directrix. That turns every ``distance to the focus'' into a height.
+
+\begin{theorem}[Ellipse and hyperbola]
+With foci $(\pm c,0)$, the ellipse $PF_1+PF_2=2a$ is
+$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ with $b^2=a^2-c^2$, and the hyperbola
+$|PF_1-PF_2|=2a$ is $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ with $b^2=c^2-a^2$.
+\end{theorem}
+
+\begin{proof}
+Let $d_1=PF_1$, $d_2=PF_2$ with $F_1=(-c,0)$. Then
+$d_1^2-d_2^2=(x+c)^2-(x-c)^2=4cx$. For the ellipse, $d_1+d_2=2a$, so dividing gives
+$d_1-d_2=\frac{2cx}{a}$, and adding, $d_1=a+\frac{c}{a}x$. Squaring
+$d_1^2=(x+c)^2+y^2$ against this,
+\[x^2+2cx+c^2+y^2=a^2+2cx+\tfrac{c^2}{a^2}x^2,\]
+which rearranges to $x^2\cdot\frac{a^2-c^2}{a^2}+y^2=a^2-c^2$, the stated equation.
+Conversely, on that curve $|x|\le a$, so $a\pm\frac{c}{a}x>0$, and the same algebra
+run backwards gives $d_1=a+\frac{c}{a}x$, $d_2=a-\frac{c}{a}x$, whose sum is $2a$.
+For the hyperbola, $d_1-d_2=\pm 2a$ gives $d_1+d_2=\pm\frac{2cx}{a}$ and
+$d_1=\pm\bigl(a+\frac{c}{a}x\bigr)$; the same squaring now produces
+$\frac{x^2}{a^2}-\frac{y^2}{c^2-a^2}=1$, and the converse runs as before using
+$|x|\ge a$.
+\end{proof}
+
+\begin{keyidea}
+\textbf{Ellipse: $c^2=a^2-b^2$. Hyperbola: $c^2=a^2+b^2$.} In both, $a$ is the
+half-length of the axis through the foci. For the ellipse, $a$ is the
+hypotenuse: an endpoint of the minor axis is at distance exactly $a$ from each focus.
+\end{keyidea}
+
+\begin{proposition}[Asymptotes]
+The hyperbola $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ approaches the lines
+$y=\pm\frac{b}{a}x$.
+\end{proposition}
+
+\begin{proof}
+In the first quadrant the curve is $y=\frac{b}{a}\sqrt{x^2-a^2}$, and
+\[\tfrac{b}{a}x-\tfrac{b}{a}\sqrt{x^2-a^2}=\frac{ab}{x+\sqrt{x^2-a^2}}\to 0
+\quad\text{as } x\to\infty.\]
+The other quadrants follow by symmetry. Replacing $1$ by $0$ in the equation gives
+exactly the asymptotes, $\frac{x^2}{a^2}=\frac{y^2}{b^2}$; that is the fastest way to
+write them down.
+\end{proof}
+
+\begin{proposition}[Area of an ellipse]
+The ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ encloses area $\pi ab$.
+\end{proposition}
+
+\begin{proof}
+The map $(x,y)\mapsto\bigl(x,\frac{b}{a}y\bigr)$ carries the circle $x^2+y^2=a^2$
+onto the ellipse. It multiplies the area of every axis-parallel rectangle by
+$\frac{b}{a}$, hence of every region filled out by such rectangles. So the area is
+$\frac{b}{a}\cdot\pi a^2=\pi ab$.
+\end{proof}
+
+\textbf{Identifying a conic.} For $Ax^2+Cy^2+Dx+Ey+F=0$, complete the square in
+each variable. If $AC>0$ you get an ellipse (a circle when $A=C$), a single point,
+or nothing. If $AC<0$, a hyperbola or a pair of crossing lines. If exactly one of
+$A,C$ is zero, a parabola (or a degenerate pair of parallel lines, or nothing). The
+degenerate cases show up exactly when the constant after completing the square is
+$0$ or has the wrong sign, so look at it before quoting a formula. The equation
+$xy=k$ ($k>0$) is a hyperbola turned $45^\circ$: its vertices are
+$\pm(\sqrt k,\sqrt k)$, so $a=\sqrt{2k}$, $b=a$, and $c=a\sqrt2=2\sqrt k$.
+
+\begin{proposition}[Lines meeting a conic]
+Substituting a line into a conic gives an equation of degree at most $2$. If it is
+a genuine quadratic, the line is tangent exactly when its discriminant is $0$. In
+particular $y=mx+k$ is tangent to $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ iff
+$k^2=a^2m^2+b^2$, and to $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ iff $k^2=a^2m^2-b^2$.
+\end{proposition}
+
+\begin{proof}
+For the ellipse, substitution gives
+$(b^2+a^2m^2)x^2+2a^2mkx+a^2(k^2-b^2)=0$, whose quarter-discriminant simplifies to
+$a^2b^2\,(a^2m^2+b^2-k^2)$. A double root means one common point, and the
+line does not cross the curve there. The hyperbola is the same with $b^2$ replaced
+by $-b^2$.
+\end{proof}
+
+The leading coefficient can vanish. For a hyperbola that happens when the line is
+parallel to an asymptote, and for a parabola when it is parallel to the axis. Then
+the line meets the curve once \emph{without} being tangent. ``Exactly one common
+point'' therefore has more solutions than ``tangent.''
+
+\textbf{Reflection properties} (stated, not proved here). A ray from one focus of an
+ellipse reflects off the ellipse through the other focus. A ray from a focus of a
+hyperbola reflects directly away from the other focus. A ray parallel to the axis of a
+parabola reflects through its focus. In each case the tangent line makes equal
+angles with the two focal radii (for the parabola, with the focal radius and the
+vertical). That is why reflecting one focus in a tangent line is the standard trick
+for ellipse tangency.
+
+\subsection{Worked examples}
+
+\begin{example}
+\emph{Identify $4x^2+9y^2-16x+54y+61=0$, and find its foci and the area it
+encloses.}
+
+Complete the squares: $4(x-2)^2+9(y+3)^2=16+81-61=36$, so
+\[\frac{(x-2)^2}{9}+\frac{(y+3)^2}{4}=1.\]
+An ellipse centred at $(2,-3)$ with $a=3$, $b=2$, $c=\sqrt{9-4}=\sqrt5$: foci
+$(2\pm\sqrt5,-3)$, area $\pi\cdot3\cdot2=6\pi$.
+\end{example}
+
+\begin{example}
+\emph{An ellipse has foci $(0,0)$ and $(8,0)$ and passes through $(0,6)$. Find its
+area.}
+
+Do not write an equation first; use the definition at the given point. Its focal
+distances are $6$ and $\sqrt{64+36}=10$, so $2a=16$, $a=8$. With $c=4$,
+$b=\sqrt{64-16}=4\sqrt3$, and the area is $\pi\cdot 8\cdot4\sqrt3=32\sqrt3\,\pi$.
+\end{example}
+
+\begin{example}
+\emph{$P$ lies on the right branch of $\frac{x^2}{16}-\frac{y^2}{9}=1$, at distance
+$13$ from the focus $F_1=(-5,0)$. How far is it from $F_2=(5,0)$?}
+
+Here $2a=8$. On the right branch $P$ is nearer $F_2$, so $PF_1-PF_2=8$ and
+$PF_2=5$. On the left branch the answer would be $13+8=21$; both points exist, so
+the branch matters.
+\end{example}
+
+\begin{example}
+\emph{Find the points of $y=\frac{x^2}{8}$ at distance $6$ from its focus. Then find
+all $m$ for which $y=mx-3$ is tangent to $y=x^2$.}
+
+Here $4p=8$, so the focus is $(0,2)$ and the directrix $y=-2$. Distance to focus
+equals $y+2=6$, so $y=4$ and $x=\pm4\sqrt2$. For the tangent:
+$x^2-mx+3=0$ has discriminant $m^2-12$, which vanishes for $m=\pm2\sqrt3$.
+\end{example}
+
+\begin{example}
+\emph{For which $k$ is $y=x+k$ tangent to $\frac{x^2}{4}+y^2=1$?}
+
+$k^2=a^2m^2+b^2=4\cdot1+1=5$, so $k=\pm\sqrt5$. Substituting directly gives
+$5x^2+8kx+4k^2-4=0$ with discriminant $16(5-k^2)$: the same answer.
+\end{example}
+
+\subsection{Isomorphs}
+\begin{isomorphs}
+\item Find the focus of the parabola $y=\frac{x^2}{12}$.
+\item Find the directrix of the parabola $x=\frac{y^2}{20}$.
+\item Find the distance between the foci of $\frac{x^2}{25}+\frac{y^2}{9}=1$.
+\item Find the area enclosed by $\frac{x^2}{25}+\frac{y^2}{9}=1$.
+\item A point on $\frac{x^2}{25}+\frac{y^2}{9}=1$ is at distance $3$ from one focus.
+  How far is it from the other?
+\item Find the distance between the foci of $\frac{x^2}{9}-\frac{y^2}{16}=1$.
+\item Find the positive slope of an asymptote of $4x^2-y^2=36$.
+\item Find the centre of $x^2+4y^2-6x+8y-3=0$ and the area it encloses.
+\item Find the distance between the foci of $9x^2-4y^2-36x-8y-4=0$.
+\item Find the focus of $y^2-8x-4y+28=0$.
+\item An ellipse has foci $(\pm6,0)$ and major axis of length $20$. Find its area.
+\item An ellipse has foci $(1,2)$ and $(7,2)$ and passes through $(4,6)$. Find its
+  area.
+\item A hyperbola has foci $(0,\pm13)$ and a vertex at $(0,5)$. Find the positive
+  slope of its asymptotes.
+\item Find $k>0$ such that $y=2x+k$ is tangent to $\frac{x^2}{9}+\frac{y^2}{4}=1$.
+\item Find all $m$ for which the line $y=mx+1$ meets $x^2-y^2=1$ in exactly one
+  point.
+\item Find the length of the chord cut from $y=x^2$ by the line $y=x+6$.
+\item A point $P$ on $y^2=16x$ is at distance $13$ from the focus. How far is $P$
+  from the origin?
+\item Find the length of the chord of $y^2=12x$ through the focus and perpendicular
+  to the axis.
+\item Find the distance between the foci of $25x^2+4y^2+100x-24y+36=0$.
+\item Describe the graph of $x^2+y^2-4x+6y+13=0$.
+\item The graph of $x^2-4y^2-2x+1=0$ and the line $x=5$ together bound a triangle.
+  Find its area.
+\item Find the distance between the foci of the hyperbola $xy=8$.
+\item An ellipse has major axis of length $10$, and its two foci together with one
+  endpoint of its minor axis form an equilateral triangle. Find its area.
+\item A point $P$ on $\frac{x^2}{25}+\frac{y^2}{9}=1$ sees the two foci at a right
+  angle. Find the area of the triangle formed by $P$ and the foci.
+\item A point $P$ on $\frac{x^2}{4}-\frac{y^2}{5}=1$ sees the two foci at a right
+  angle. Find the area of the triangle formed by $P$ and the foci.
+\item A ray of light leaves one focus of the elliptical mirror
+  $\frac{x^2}{25}+\frac{y^2}{9}=1$, reflects once off the mirror, and reaches the other
+  focus. How long is its path?
+\item A ray of light travels straight down the line $x=4$ and reflects off the mirror
+  $y=\frac{x^2}{8}$. At what point does the reflected ray cross the $y$-axis?
+\item In how many points do $\frac{x^2}{4}+y^2=1$ and $y=x^2-2$ meet?
+\item The line of slope $1$ through the focus of $y^2=8x$ meets the parabola at $A$
+  and $B$. Find $AB$.
+\item An ellipse has foci $(2,3)$ and $(8,5)$ and is tangent to the $x$-axis. Find its
+  area.
+\end{isomorphs}
+
+\begin{confusable}
+\emph{Lines and Circles in Coordinates}. A circle is the conic whose $x^2$ and $y^2$
+coefficients are equal, and it is handled by a centre, a radius and perpendicular
+distance. Once the squared terms have unequal coefficients, opposite signs, or one
+is missing, distances to a centre stop being constant. The tool is then the focal
+definition (sum, difference, or focus-directrix) and the relations among $a$, $b$
+and $c$.
 \end{confusable}
 
 \archetype{area-formulas-and-heron}{Area Formulas and Heron}
@@ -2805,6 +3169,290 @@ Displacement is a volume, scaling as $k^3 = \frac{1}{125000}$ --- so the model d
 dimension: $k^2$ in the plane, $k^3$ in space.
 \end{confusable}
 
+\archetype{spatial-visualization-nets-and-unit-cubes}{Spatial Visualization: Nets, Unit Cubes, and Painted Cubes}
+\begin{trigger}
+A big cube ``painted and cut into unit cubes.'' A solid ``built from unit cubes'' and asked for its surface area. A flat pattern of six squares ``folded into a cube.'' A diagonal through a box of unit cubes, or across a grid of squares. A plane slicing a stack of cubes. Front, top and side views, and ``the least (or most) number of cubes.''
+\end{trigger}
+
+\subsection{Theory}
+
+Every problem here is a counting problem in disguise, and the disguise is the
+picture. The cure is never to stare harder at the solid; it is to sort the unit
+cubes (or faces, or crossing events) into a few \emph{position types} and count each
+type by a formula.
+
+\begin{theorem}[The painted cube]
+An $n\times n\times n$ cube ($n\ge 2$) is painted on all six faces and cut into
+$n^3$ unit cubes. The number of unit cubes with exactly $3$, $2$, $1$, $0$ painted
+faces is
+\[8,\qquad 12(n-2),\qquad 6(n-2)^2,\qquad (n-2)^3.\]
+\end{theorem}
+
+\begin{proof}
+Give each unit cube coordinates $(i,j,k)$ with $1\le i,j,k\le n$. A face of the
+unit cube is painted exactly when it lies on a face of the big cube, that is, once
+for each coordinate equal to $1$ or $n$ (a coordinate cannot be both, as $n\ge 2$).
+So the number of painted faces is the number of coordinates in $\{1,n\}$.
+Three such coordinates: $2^3=8$ corners. Exactly two: choose the free coordinate
+($3$ ways), its value ($n-2$ ways) and the other two ($2^2$ ways), giving $12(n-2)$
+edge cubes. Exactly one: $3\cdot 2\cdot(n-2)^2$ face cubes. None: $(n-2)^3$
+interior cubes.
+\end{proof}
+
+The four counts are the terms of $\bigl((n-2)+2\bigr)^3$, which is why they add up
+to $n^3$. The same proof, run on an $a\times b\times c$ box with $a,b,c\ge 2$,
+gives $(a-2)(b-2)(c-2)$ unpainted cubes, $2\bigl[(a-2)(b-2)+(b-2)(c-2)+(c-2)(a-2)\bigr]$
+with one painted face, $4\bigl[(a-2)+(b-2)+(c-2)\bigr]$ with two, and $8$ with three.
+
+\begin{proposition}[Surface area of a stack]
+A solid made of $N$ unit cubes, in which $G$ pairs of cubes share a full face, has
+surface area $6N-2G$.
+\end{proposition}
+
+\begin{proof}
+The $N$ cubes have $6N$ unit faces in all. A unit face is hidden exactly when a
+neighbouring cube covers it, and then the neighbour's matching face is hidden too.
+So hidden faces come in pairs, one pair per glued contact, and $2G$ faces are hidden.
+\end{proof}
+
+\begin{keyidea}
+\textbf{Surface area counts contacts, not cubes.} Removing a cube that had $e$
+exposed faces changes the area by $(6-e)-e=6-2e$: a corner ($e=3$) changes nothing,
+an edge cube ($e=2$) adds $2$, a face-centre cube ($e=1$) adds $4$. Cubes that meet
+only along an edge or at a vertex are not glued and hide nothing.
+\end{keyidea}
+
+\textbf{Nets.} A net of a cube is a connected arrangement of six unit squares,
+joined edge to edge, that folds into a cube. Up to rotation and reflection there
+are exactly $11$ of them. This book states that as a fact rather than proving it;
+the proof is a finite enumeration of the $35$ hexominoes, and a contest never asks
+you to redo it. What a contest does ask is which faces end up opposite.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\foreach \x/\y/\l in {0/0/A,1/0/B,2/0/C,3/0/D,1/1/E,2/-1/F}{
+  \draw[thick,fill=accent!8] (\x,\y) rectangle ++(1,1);
+  \node at (\x+0.5,\y+0.5) {\small $\l$};}
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}[Opposite faces in a net]
+Squares that share an edge in a net become adjacent faces of the cube. Two squares
+in a straight row with exactly one square between them become opposite faces.
+\end{lemma}
+
+\begin{proof}
+Squares sharing an edge are folded along that edge, so they meet along it on the
+cube. For three squares $X,M,Y$ in a row, $X$ and $Y$ are attached to opposite
+edges of $M$. Folding each through $90^\circ$ toward the same side of $M$ makes both
+perpendicular to $M$ and parallel to each other, standing on opposite edges of the
+face $M$; the only such pair of cube faces is an opposite pair.
+\end{proof}
+
+In the net above the lemma gives $A$--$C$ and $B$--$D$ at once, and $E$--$F$ is
+forced as the leftover pair.
+
+\begin{theorem}[A diagonal through a grid]
+The diagonal of an $a\times b$ rectangle of unit squares passes through the
+interiors of $a+b-\gcd(a,b)$ squares. The space diagonal of an $a\times b\times c$
+box of unit cubes passes through the interiors of
+\[a+b+c-\gcd(a,b)-\gcd(b,c)-\gcd(c,a)+\gcd(a,b,c)\]
+unit cubes.
+\end{theorem}
+
+\begin{proof}
+Parametrize the diagonal as $t\mapsto(ta,tb,tc)$ for $0\le t\le 1$. Call $t$
+\emph{critical} if some coordinate $ta$, $tb$ or $tc$ is an integer. Between two
+consecutive critical times no coordinate crosses an integer, so the diagonal stays in
+one unit cube; at each critical time with $0<t<1$ at least one coordinate passes an
+integer, so the cube changes. Hence the count is $1$ plus the number of critical $t$
+in $(0,1)$.
+
+Let $A$ be the set of $t\in(0,1)$ with $ta\in\mathbb{Z}$; it is $\{k/a\}$, so
+$|A|=a-1$. Now $t\in A\cap B$ means $t=k/a=l/b$, i.e.\ $t$ is a multiple of
+$1/\gcd(a,b)$, so $|A\cap B|=\gcd(a,b)-1$; likewise
+$|A\cap B\cap C|=\gcd(a,b,c)-1$. Inclusion--exclusion on $|A\cup B\cup C|$ and
+adding $1$ gives the formula; the $-1$'s cancel exactly. The rectangle is the same
+argument with two sets: $1+(a-1)+(b-1)-(\gcd(a,b)-1)$.
+\end{proof}
+
+\begin{proposition}[A plane through a stack]
+A plane $px+qy+rz=d$ meets the interior of a unit cube exactly when the values of
+$px+qy+rz$ at the cube's eight vertices lie strictly on both sides of $d$. For the
+plane $x+y+z=d$ and the cube with lowest vertex $(i,j,k)$, the vertex values run
+from $s=i+j+k$ to $s+3$, so the cube is cut exactly when $d-3<s<d$.
+\end{proposition}
+
+\begin{proof}
+A linear function on a cube takes its extreme values at vertices, and every value
+strictly between them at some interior point (the interior is convex, hence
+connected). If all vertex values are $\ge d$ or all are $\le d$, every interior value
+is on one side, with equality impossible in the interior.
+\end{proof}
+
+\textbf{Views.} Cubes stand in columns on an $R\times C$ grid, $h(r,c)\ge 0$ in each
+square. The front view records the tallest column in each column of the grid,
+$f_c=\max_r h(r,c)$; the side view records $s_r=\max_c h(r,c)$. Both views have the
+same tallest bar $H$, or no solid fits them.
+
+\begin{theorem}[Fewest and most cubes for two views]
+With no top view given, the largest number of cubes consistent with the front and
+side views is $\sum_{r,c}\min(f_c,s_r)$. The smallest is
+\[\sum_{h\ge 1} h\cdot\max(\#\{c: f_c=h\},\ \#\{r: s_r=h\}).\]
+\end{theorem}
+
+\begin{proof}
+\emph{Most.} Every column satisfies $h(r,c)\le f_c$ and $h(r,c)\le s_r$, so the sum
+is at most $\sum\min(f_c,s_r)$; filling every square to $\min(f_c,s_r)$ attains both
+views, since some row and some column reach $H$.
+
+\emph{Fewest.} Each grid column of front height $h$ needs a stack of height exactly
+$h$ somewhere in it, and so does each grid row of side height $h$. One stack of
+height $h$ can serve at most one column and one row, both of height exactly $h$. So
+for each $h$ there are at least $\max(\#\text{columns},\#\text{rows})$ stacks of
+height $h$, and these stacks are distinct for different $h$. For the construction,
+pair columns and rows of equal height and put each such stack where its pair crosses.
+Put each leftover column of height $h$ in a row of height $H$, and each leftover row
+of height $h$ in a column of height $H$. An extra stack of height $h\le H$ sits in a
+line whose view is already $H$, so no view changes.
+\end{proof}
+
+A top view, if given, fixes which squares hold at least one cube. The maximum
+formula still holds over the shown squares. The minimum now starts at one cube on
+every shown square and can only go up from the two-view value, so redo it by hand.
+
+\subsection{Worked examples}
+
+\begin{example}
+\emph{A $5\times5\times5$ cube is painted and cut into unit cubes. How many unit
+cubes have exactly $3$, $2$, $1$ and $0$ painted faces?}
+
+With $n-2=3$: corners $8$, edges $12\cdot3=36$, faces $6\cdot 9=54$, interior
+$27$. Check: $8+36+54+27=125$. Always run that check; it catches the common slip of
+using $n$ in place of $n-2$.
+\end{example}
+
+\begin{example}
+\emph{One unit cube is removed from a solid $3\times3\times3$ cube. What is the
+surface area of the result if the removed cube was a corner, an edge cube, or the
+centre of a face?}
+
+The full cube has area $54$. By the key idea the change is $6-2e$: corner $54$,
+edge $56$, face centre $58$. The intuition ``less material, less area'' is wrong in
+all three cases.
+\end{example}
+
+\begin{example}
+\emph{A $6\times10\times15$ box is built of unit cubes. Through the interiors of how
+many unit cubes does a space diagonal pass? And the diagonal of a $6\times10$ face?}
+
+The gcds are $\gcd(6,10)=2$, $\gcd(10,15)=5$, $\gcd(15,6)=3$, and $\gcd(6,10,15)=1$:
+\[6+10+15-2-5-3+1=22.\]
+For the face, $6+10-2=14$.
+\end{example}
+
+\begin{example}
+\emph{Columns of cubes stand on a $3\times3$ grid. The front view shows column
+heights $3,1,2$ and the side view shows row heights $1,3,2$. What are the fewest and
+the most cubes possible?}
+
+Most: $\sum\min(f_c,s_r)$. The column of height $3$ contributes $1+3+2$, the column
+of height $1$ contributes $1+1+1$, the column of height $2$ contributes $1+2+2$:
+total $14$. Fewest: each height appears once in each view, so one stack of each
+height suffices if placed where the matching row and column cross: $3+2+1=6$.
+\end{example}
+
+\begin{example}
+\emph{The net in the figure above is folded into a cube. Which pairs of faces are
+opposite?}
+
+$A$ and $C$ lie in a row with $B$ between, so they are opposite; $B$ and $D$
+likewise, with $C$ between. The remaining faces $E$ and $F$ must be the third pair.
+Note that $E$ and $F$ are \emph{not} in a common row, so the lemma alone does not
+pair them --- elimination does.
+\end{example}
+
+\subsection{Isomorphs}
+\begin{isomorphs}
+\item A painted $4\times4\times4$ cube is cut into unit cubes. How many have exactly
+  one painted face?
+\item A painted $6\times6\times6$ cube is cut into unit cubes. How many have no
+  paint?
+\item A painted $10\times10\times10$ cube is cut into unit cubes. How many have
+  exactly two painted faces?
+\item A painted $3\times4\times5$ box is cut into unit cubes. How many have no
+  paint?
+\item A painted $3\times4\times5$ box is cut into unit cubes. How many have exactly
+  one painted face?
+\item Ten unit cubes are glued face to face in a straight line. What is the surface
+  area of the rod?
+\item Two $2\times2\times2$ cubes are glued together along a full face. What is the
+  surface area of the resulting solid?
+\item The diagonal of a $12\times18$ rectangle of unit squares is drawn. Through the
+  interiors of how many squares does it pass?
+\item A space diagonal of a $3\times4\times5$ box of unit cubes passes through the
+  interiors of how many unit cubes?
+\item A net consists of four squares in a row, labelled $1,2,3,4$ from left to right,
+  with square $5$ attached above square $2$ and square $6$ attached below square $3$.
+  After folding, what is the largest sum of the three numbers on faces meeting at one
+  vertex?
+\item Three standard dice (opposite faces summing to $7$) are stacked in a tower on a
+  table, and the top face shows $2$. What is the total number of pips on faces that
+  touch the table or another die?
+\item For which $n$ does a painted $n\times n\times n$ cube, cut into unit cubes,
+  have as many cubes with exactly one painted face as cubes with none?
+\item A painted $n\times n\times n$ cube is cut into unit cubes, and exactly $386$ of
+  them carry some paint. Find $n$.
+\item A $4\times4\times4$ cube has only its four vertical faces painted; top and
+  bottom are left bare. After cutting into unit cubes, how many have no paint?
+\item A square tunnel is drilled straight through a $3\times3\times3$ cube of unit
+  cubes, from the centre of one face to the centre of the opposite face, removing
+  three unit cubes. What is the surface area of the result, inside included?
+\item Five columns of unit cubes, of heights $1,2,3,4,5$, stand side by side in a row
+  forming a staircase. What is the total surface area, bottom included?
+\item A space diagonal of a $7\times7\times7$ cube of unit cubes passes through the
+  interiors of how many unit cubes?
+\item The segment from $(0,0)$ to $(20,15)$ passes through the interiors of how many
+  unit squares of the coordinate grid?
+\item A $3\times3\times3$ cube of unit cubes is sliced by the plane through its centre
+  perpendicular to a space diagonal. How many unit cubes does the plane cut through?
+\item A $4\times4\times4$ cube of unit cubes is sliced by the plane containing two
+  diagonally opposite vertical edges. How many unit cubes have interiors cut by the
+  plane?
+\item Columns of cubes stand on a $3\times3$ grid. The front view shows heights
+  $2,3,1$ and the side view shows heights $3,3,2$. What is the fewest number of cubes?
+\item For the views in the previous problem, what is the largest number of cubes?
+\item A painted $3\times3\times3$ cube is cut into unit cubes. One of the $27$ is
+  chosen at random and rolled like a die. What is the probability that its top face is
+  painted?
+\item A $4\times6\times9$ box is built of unit cubes, and a diagonal of one of its
+  $4\times6$ faces is drawn. Through the interiors of how many unit squares of that face
+  does it pass?
+\item Five unit cubes are placed so that each one sits up and to the right of the
+  previous one, the two sharing a single edge and nothing more. What is the total
+  surface area of the five cubes?
+\item From a $3\times3\times3$ cube of unit cubes, the centre cube and the six
+  face-centre cubes are removed. What is the surface area of the remaining solid?
+\item A space diagonal of a $120\times84\times70$ box of unit cubes passes through the
+  interiors of how many unit cubes?
+\item Eight unit cubes are glued face to face into one connected solid. What is the
+  difference between the largest and the smallest possible surface area?
+\item Columns of cubes stand on a $3\times3$ grid. The top view shows every square
+  occupied except the centre. The front view shows heights $2,1,3$ and the side view
+  shows heights $3,2,1$. What are the fewest and the most cubes possible?
+\item What is the largest number of unit cubes that can be removed from a solid
+  $3\times3\times3$ cube so that the front, top and side views all remain full
+  $3\times3$ squares? (Ignore gravity: the remaining cubes stay where they are.)
+\end{isomorphs}
+
+\begin{confusable}
+\emph{Solids --- Volume, Surface Area, Diagonals}. There the solid is a
+continuous box, cylinder or cone and the answer comes from a formula in its
+dimensions (the space diagonal has \emph{length} $\sqrt{a^2+b^2+c^2}$). Here the
+solid is made of discrete unit cubes and you are \emph{counting}: cubes by position,
+glued contacts, or the unit cubes a diagonal crosses.
+\end{confusable}
+
 \archetype{angle-chasing-and-polygons}{Angle Chasing and Polygons}
 \begin{trigger}
 "Find $\angle x$." A figure full of marked angles. A regular polygon. Parallel lines with a transversal.
@@ -2934,6 +3582,159 @@ Two isosceles triangles chained. \textbf{Every equal-sides mark bought two equal
 \emph{Circles --- The Inscribed Angle Theorem}. If a
 circle is in the figure, arcs beat angle-sums. If not, this is mechanical
 propagation.
+\end{confusable}
+
+\archetype{triangle-inequality-and-integer-triangles}{The Triangle Inequality and Integer-Sided Triangles}
+\begin{trigger}
+``How many noncongruent triangles'' with integer sides. A perimeter or a longest side is given and the triangle is not. Two sides are known and the third is ``an integer''. Sticks, rods or ropes cut into pieces that must ``form a triangle''. ``Acute'' or ``obtuse'' with no angle anywhere in sight. A minimum of a sum of distances, or the possible distances after a sequence of moves.
+\end{trigger}
+%<amc-generated>
+\begin{seenontheamc}
+\amcref{2023}{10A}{4}, \amcref{2025}{10A}{3}.
+\end{seenontheamc}
+%</amc-generated>
+
+\subsection{Theory}
+
+The foundations chapter proves the triangle inequality $AB+AC>BC$ and its corollary that a third side $c$ satisfies $|a-b|<c<a+b$. Everything here is about turning that inequality into a \emph{counting} tool, and the first step is to notice that three inequalities are really one.
+
+\begin{lemma}[One check suffices]
+Let $a \le b \le c$ be positive. Then $a$, $b$, $c$ are the sides of a (non-degenerate) triangle if and only if $a+b>c$.
+\end{lemma}
+
+\begin{proof}
+If a triangle exists, $a+b>c$ is one of its triangle inequalities. Conversely, suppose $a+b>c$. The other two inequalities hold for free: $b+c > a$ and $a+c>b$ because $c \ge b \ge a$ and everything is positive. It remains to build the triangle. Put $B=(0,0)$ and $C=(a,0)$, and look for $A=(x,y)$ with $AB=c$, $AC=b$. Subtracting $x^2+y^2=c^2$ and $(x-a)^2+y^2=b^2$ gives $x=\frac{a^2+c^2-b^2}{2a}$, and a real $y \ne 0$ exists exactly when $c^2>x^2$, i.e.\ when $|a^2+c^2-b^2|<2ac$. That says $(a-c)^2<b^2<(a+c)^2$, i.e.\ $|a-c|<b<a+c$, which is the three inequalities we already have.
+\end{proof}
+
+\begin{keyidea}
+\textbf{Only the longest side can fail.} Sort the sides; check that the two short ones beat the long one. Every counting problem below is casework on the longest side.
+\end{keyidea}
+
+\begin{proposition}[Counting by the longest side]
+\textup{(a)} The number of integer triangles $a\le b\le c$ with perimeter $p$ and longest side $c$ is $c-\lceil (p-c)/2\rceil+1$ when $\frac{p}{3}\le c<\frac{p}{2}$, and $0$ otherwise.
+
+\textup{(b)} The number of integer triangles $a \le b \le c$ with longest side exactly $c$ is $\left\lfloor (c+1)^2/4 \right\rfloor$.
+\end{proposition}
+
+\begin{proof}
+(a) By the lemma we need $a+b=p-c>c$, so $c<\frac{p}{2}$; and $c$ is the largest of three numbers summing to $p$, so $c \ge \frac{p}{3}$. With $s=p-c$ fixed, $b$ determines $a=s-b$, and the conditions $a \le b \le c$ read $\frac{s}{2}\le b \le c$. That interval holds $c-\lceil s/2\rceil+1$ integers.
+
+(b) Fix $b \le c$. Then $a$ runs over $c-b+1 \le a \le b$, which has $2b-c$ values when $2b>c$ and none otherwise. If $c=2m$, summing $2b-c$ over $b=m+1,\dots,2m$ gives $2+4+\dots+2m=m(m+1)=\frac{c(c+2)}{4}$. If $c=2m-1$, summing over $b=m,\dots,2m-1$ gives $1+3+\dots+(2m-1)=m^2=\frac{(c+1)^2}{4}$. In both cases this is $\lfloor (c+1)^2/4\rfloor$.
+\end{proof}
+
+The proof matters more than the formula: on the contest you will usually just list the cases, one row per value of $c$, and the formula is a check on the list.
+
+\begin{proposition}[The polygon inequality]
+\textup{(a)} For any points $P_0,P_1,\dots,P_n$, $P_0P_n \le P_0P_1+P_1P_2+\dots+P_{n-1}P_n$, with equality exactly when the points lie in order along a segment.
+
+\textup{(b)} In particular, in any polygon the longest side is less than the sum of the others. For four positive lengths the converse holds: if the longest is less than the sum of the other three, they are the sides of a quadrilateral.
+\end{proposition}
+
+\begin{proof}
+(a) Induct on $n$: $P_0P_n \le P_0P_{n-1}+P_{n-1}P_n$ by the triangle inequality (equality iff $P_{n-1}$ is on segment $P_0P_n$), and $P_0P_{n-1}$ is bounded by the induction hypothesis. Applied to the side $P_0P_n$ of a polygon, the vertices cannot all lie on one segment, so the inequality is strict.
+
+(b) Let the lengths be $a \le b \le c \le d$ with $d<a+b+c$. We look for a diagonal $x$ splitting the quadrilateral into triangles with sides $a,b,x$ and $c,d,x$. We need $x \in (b-a,\,a+b)\cap(d-c,\,c+d)$. Two open intervals meet when each left end is below the other's right end: $b-a<c+d$ is clear, and $d-c<a+b$ is our hypothesis. Choose such an $x$, build both triangles on a common segment of length $x$, on opposite sides of it; the result is a quadrilateral with sides $a,b,c,d$.
+\end{proof}
+
+Finally, the integer sides tell you the \emph{shape} of the triangle, through the largest angle.
+
+\begin{theorem}[Acute, right or obtuse]
+Let a triangle have sides $a\le b\le c$, with $\gamma$ the angle opposite $c$. Then $\gamma$ is acute, right or obtuse according as $c^2<a^2+b^2$, $c^2=a^2+b^2$ or $c^2>a^2+b^2$; and the triangle is acute, right or obtuse accordingly.
+\end{theorem}
+
+\begin{proof}
+Put the angle $\gamma$ at $C$, with $CB=a$ and $CA=b$. Drop the perpendicular from $B$ to line $CA$, with foot $H$; let $BH=h$ and $CH=x\ge0$, so $a^2=x^2+h^2$. If $\gamma$ is acute, $H$ lies on ray $CA$ and $HA=|b-x|$, so
+\[c^2=(b-x)^2+h^2=a^2+b^2-2bx<a^2+b^2,\]
+since $x>0$. If $\gamma$ is obtuse, $H$ lies on the extension beyond $C$, so $HA=b+x$ and $c^2=a^2+b^2+2bx>a^2+b^2$. If $\gamma$ is right, $c^2=a^2+b^2$ by Pythagoras. The three cases are exhaustive and exclusive, so each condition on $c^2$ identifies its case. Since the largest angle lies opposite the largest side (foundations), $\gamma$ is the largest angle, and the other two are acute because the angles sum to $180^\circ$.
+\end{proof}
+
+\textbf{Compare $c^2$ only with the longest side as $c$.} Testing a shorter side always reports ``acute'', a wrong answer that looks just like a right one.
+
+\subsection{Worked examples}
+
+\begin{example}
+\emph{How many noncongruent triangles with integer sides have perimeter $19$? How many of them are isosceles?}
+
+The longest side satisfies $\frac{19}{3}\le c<\frac{19}{2}$, so $c\in\{7,8,9\}$. One row per $c$, with $s = 19-c$ and $\frac{s}{2}\le b\le c$:
+\begin{align*}
+c=7,\ s=12:&\quad (5,7,7),\ (6,6,7)\\
+c=8,\ s=11:&\quad (3,8,8),\ (4,7,8),\ (5,6,8)\\
+c=9,\ s=10:&\quad (1,9,9),\ (2,8,9),\ (3,7,9),\ (4,6,9),\ (5,5,9)
+\end{align*}
+That is $2+3+5=10$ triangles, and the row counts match part (a) of the proposition: $7-6+1$, $8-6+1$, $9-5+1$. The isosceles ones are $(5,7,7)$, $(6,6,7)$, $(3,8,8)$, $(1,9,9)$, $(5,5,9)$: \textbf{five}.
+\end{example}
+
+\begin{example}
+\emph{A triangle has sides $7$ and $11$ and an integer third side $c$. How many values of $c$ are possible, and for how many is the triangle obtuse?}
+
+The range is $4<c<18$, so $c\in\{5,\dots,17\}$: $13$ values. Now split by which side is longest.
+
+If $c \le 11$, the longest side is $11$, and the triangle is obtuse when $121>49+c^2$, i.e.\ $c^2<72$: $c\in\{5,6,7,8\}$.
+
+If $c>11$, the longest side is $c$, and it is obtuse when $c^2>49+121=170$: $c\in\{14,15,16,17\}$.
+
+Neither $72$ nor $170$ is a square, so no value gives a right triangle. \textbf{Eight} values are obtuse; the five in the middle, $9$ to $13$, are acute. The obtuse triangles sit at both ends of the range --- one end is nearly flat with $c$ small, the other nearly flat with $c$ large.
+\end{example}
+
+\begin{example}
+\emph{How many noncongruent triangles with integer sides have longest side $10$?}
+
+For each middle side $b$, the shortest side runs from $11-b$ to $b$, giving $2b-10$ choices when $b\ge6$:
+\[b=6,7,8,9,10:\quad 2+4+6+8+10=30.\]
+The formula $\lfloor 11^2/4\rfloor=30$ agrees.
+\end{example}
+
+\begin{example}
+\emph{A rod of length $20$ is cut at three points into four pieces of integer length, listed from left to right. In how many ways can the four pieces be the sides of a quadrilateral?}
+
+By the polygon inequality and its converse, we need the longest piece to be less than the sum of the other three, that is, less than $20-(\text{longest})$, so every piece is at most $9$. Ordered 4-tuples of positive integers with sum $20$: $\binom{19}{3}=969$. A tuple with a piece of at least $10$: subtract $9$ from that piece to get a tuple with sum $11$, so $\binom{10}{3}=120$ for each of the $4$ positions; two such pieces would need a total of at least $22$. Hence
+\[969-4\cdot120=489.\]
+\end{example}
+
+\begin{example}
+\emph{Let $A=(0,0)$, $B=(9,-3)$, $C=(12,5)$, $D=(3,5)$. Find the minimum of $PA+PB+PC+PD$ over all points $P$.}
+
+Pair the points across the diagonals. By the triangle inequality, $PA+PC \ge AC$ with equality iff $P$ is on segment $AC$, and $PB+PD\ge BD$ likewise. So
+\[PA+PB+PC+PD \ge AC+BD = 13+10 = 23,\]
+with equality exactly when $P$ lies on both diagonals. $ABCD$ is convex (its vertices turn the same way at every corner), so the diagonals do cross, and the minimum $23$ is attained there. The question asked for a sum of four distances; the answer used two triangle inequalities, each degenerate.
+\end{example}
+
+\subsection{Isomorphs}
+\begin{isomorphs}
+\item A triangle has sides $6$ and $13$. How many integer lengths are possible for the third side?
+\item Can $4$, $9$ and $14$ be the side lengths of a triangle?
+\item An isosceles triangle has two sides of length $7$. How many integer lengths are possible for the third side?
+\item Is the triangle with sides $7$, $8$, $11$ acute, right or obtuse?
+\item Is the triangle with sides $9$, $12$, $14$ acute, right or obtuse?
+\item How many noncongruent triangles with integer sides have perimeter $12$?
+\item How many noncongruent triangles with integer sides have longest side $8$?
+\item How many noncongruent triangles with integer sides have perimeter $20$?
+\item The sides of a triangle are $x$, $2x$ and $15$, where $x$ is an integer. How many values of $x$ are possible?
+\item For how many nonnegative integers $k$ are $5$, $8$ and $2^k$ the sides of a triangle?
+\item Points $A$ and $B$ are $10$ apart, and a point $P$ satisfies $PA=3$. How many integer values can $PB$ take?
+\item A right triangle has legs $9$ and $40$. Find its hypotenuse.
+\item How many noncongruent isosceles triangles (equilateral included) have integer sides and perimeter $24$?
+\item How many noncongruent scalene triangles with integer sides have perimeter $21$?
+\item A triangle has sides $8$, $15$ and an integer $x$. For how many values of $x$ is it acute?
+\item A triangle has sides $5$, $12$ and an integer $x$. For how many values of $x$ is it obtuse?
+\item A quadrilateral has sides $2$, $5$, $11$ and an integer $x$. How many values of $x$ are possible?
+\item For how many positive integers $n$ is the triangle with sides $n$, $n+1$, $n+2$ obtuse?
+\item How many noncongruent scalene triangles with integer sides have longest side $12$?
+\item Two sides of a triangle are $6$ and $8$. What is the largest possible area?
+\item A stick of length $16$ is cut at two points into three pieces of integer length, listed from left to right. In how many ways can the pieces form a triangle?
+\item A right triangle with integer sides has perimeter $30$. Find its area.
+\item How many noncongruent acute triangles with integer sides have perimeter $24$?
+\item A frog at the origin makes three jumps, of lengths $4$, $6$ and $13$, each in any direction it likes. How many integer values can its final distance from the origin take?
+\item How many noncongruent obtuse scalene triangles with integer sides have perimeter $30$?
+\item Rectangle $ABCD$ has $AB=6$ and $BC=8$. Find the minimum of $PA+PB+PC+PD$ over all points $P$ in the plane.
+\item How many noncongruent triangles have integer sides, none longer than $10$?
+\item How many multisets of four positive integers with sum $14$ are the side lengths of some quadrilateral?
+\item Three fair dice are rolled. What is the probability that the three numbers shown are the side lengths of a non-degenerate triangle?
+\item What is the smallest perimeter for which there are at least $10$ noncongruent triangles with integer sides?
+\end{isomorphs}
+
+\begin{confusable}
+\emph{The Pythagorean Theorem and Triples}. Pythagoras is an \emph{equation}: a right angle is given and a length is wanted. This archetype is the \emph{inequality}: it decides which triangles exist, and comparing $c^2$ with $a^2+b^2$ sorts them into acute and obtuse. If the problem counts triangles or asks about a range of shapes, the right triangle is only the boundary case $c^2=a^2+b^2$.
 \end{confusable}
 
 \archetype{transformations-and-the-reflection-trick}{Transformations and the Reflection Trick}
@@ -3818,6 +4619,39 @@ the sign.
 
 \end{answerset}
 
+\begin{answerset}{picks-theorem-and-lattice-areas}
+\ans{1} $7$ --- $\gcd(12,18)+1$.
+\ans{2} $6$ --- $\gcd(20,15)+1$.
+\ans{3} $8$ --- $5+4-1$.
+\ans{4} $7$ --- area $12$, $B=6+4+2=12$.
+\ans{5} $24$ --- $6\cdot4$; Pick: $35-12+1$.
+\ans{6} $9$ --- area $\frac{21}{2}$, $B=5$.
+\ans{7} $9$.
+\ans{8} $8$ --- $10-3+1$.
+\ans{9} $\frac52$ --- $0+\frac72-1$.
+\ans{10} $8$ --- a trap: the apex is not a lattice point, so count directly, row by row.
+\ans{11} $9$ --- area $10$, $B=4$.
+\ans{12} $31$ --- area $33$, $B=3+1+2=6$.
+\ans{13} $131$ --- area $150$, $B=20+15+5=40$.
+\ans{14} $41$ --- the square with vertices $(\pm5,0)$, $(0,\pm5)$: area $50$, $B=20$.
+\ans{15} $\frac{15}{2}$ --- $16-2-2-\frac92$.
+\ans{16} $10$ --- $15-6+1$.
+\ans{17} $22$ --- area $30$; $B=10+\gcd(k,6)+\gcd(10-k,6)$ is at most $18$, e.g.\ at $k=0$.
+\ans{18} $142$ --- $\gcd(1001,429)=143$.
+\ans{19} $\frac12$.
+\ans{20} No --- its area $\frac{\sqrt3}{4}s^2$ with $s^2$ an integer is irrational, but a lattice area is a multiple of $\frac12$.
+\ans{21} $16$ --- area $32$, $B=24+8$, and $[R]=I+\frac B2$; naive Pick gives the wrong $15$.
+\ans{22} $19$ --- area $27$, $B=9+6+3=18$.
+\ans{23} $36$ --- area $42$, $B=14$.
+\ans{24} $11$ --- $I=\frac{(n-1)(n-2)}{2}$.
+\ans{25} $24$ --- area $25$, $B=4$.
+\ans{26} $8$ --- $B=2(9-6+1)$.
+\ans{27} $103$ --- area $120$, $B=20+12+4=36$.
+\ans{28} $136$ --- the open triangle with vertices $(0,0)$, $(22,0)$, $(0,14)$: area $154$, $B=38$.
+\ans{29} $2$ --- $2b=I+\frac B2-1$ forces $B=4b$, but $B\le4+2b$, so $b\le2$; $b=1$ fails, $b=2$ works for every even $a$.
+\ans{30} $65$ --- area $72$, $B=16$.
+\end{answerset}
+
 \begin{answerset}{lines-and-circles-in-coordinates}
 \ans{1} $\frac{|10-12-3|}{13} = \frac{5}{13}$.
 \ans{2} $x^2+(2x-1)^2 = 20 \Rightarrow 5x^2-4x-19 = 0$,
@@ -3862,6 +4696,42 @@ check.
 \ans{33} $20$ --- Need $5\mid 3(x-1)$, i.e., $x\equiv 1\pmod 5$; companion to \amcref{2024}{10B}{19}.
 \ans{34} $\frac{7}{12}$ --- Distance from origin equals $5$ gives $24m^2-14m-24=0$; companion to \amcref{2025}{10A}{20}.
 %</amc-generated>
+\end{answerset}
+
+\begin{answerset}{conic-sections}
+\ans{1} $(0,3)$ --- $4p=12$.
+\ans{2} $x=-5$ --- $4p=20$, focus $(5,0)$.
+\ans{3} $8$ --- $c=\sqrt{25-9}=4$.
+\ans{4} $15\pi$.
+\ans{5} $7$ --- the focal distances sum to $2a=10$.
+\ans{6} $10$ --- $c=\sqrt{9+16}=5$.
+\ans{7} $2$ --- $\frac{x^2}{9}-\frac{y^2}{36}=1$, slope $\frac{6}{3}$.
+\ans{8} Centre $(3,-1)$, area $8\pi$ --- $(x-3)^2+4(y+1)^2=16$.
+\ans{9} $2\sqrt{13}$ --- $\frac{(x-2)^2}{4}-\frac{(y+1)^2}{9}=1$.
+\ans{10} $(5,2)$ --- $(y-2)^2=8(x-3)$, so $p=2$.
+\ans{11} $80\pi$ --- $a=10$, $b=8$.
+\ans{12} $20\pi$ --- focal distances $5+5$, so $a=5$, $c=3$, $b=4$.
+\ans{13} $\frac{5}{12}$ --- $b=\sqrt{169-25}=12$; the transverse axis is vertical.
+\ans{14} $2\sqrt{10}$ --- $k^2=9\cdot4+4$.
+\ans{15} $m=\pm1$ or $m=\pm\sqrt2$ --- $\pm1$ are parallel to the asymptotes, not
+tangent.
+\ans{16} $5\sqrt2$ --- endpoints $(-2,4)$ and $(3,9)$.
+\ans{17} $15$ --- $x+4=13$, so $P=(9,\pm12)$.
+\ans{18} $12$ --- the latus rectum, $4p$.
+\ans{19} $2\sqrt{21}$ --- $\frac{(x+2)^2}{4}+\frac{(y-3)^2}{25}=1$, vertical major
+axis.
+\ans{20} The single point $(2,-3)$ --- a trap: $(x-2)^2+(y+3)^2=0$.
+\ans{21} $8$ --- a trap: the graph is the pair of lines $x-1=\pm2y$.
+\ans{22} $8\sqrt2$ --- foci $\pm(4,4)$.
+\ans{23} $\frac{25\sqrt3}{2}\pi$ --- $a=5$, $c=\frac52$, $b=\frac{5\sqrt3}{2}$.
+\ans{24} $9$ --- $d_1+d_2=10$, $d_1^2+d_2^2=64$, so $\frac12 d_1d_2=b^2$.
+\ans{25} $5$ --- $|d_1-d_2|=4$, $d_1^2+d_2^2=36$, so $\frac12 d_1d_2=b^2$.
+\ans{26} $10$ --- reflection plus $2a$.
+\ans{27} $(0,2)$ --- the focus.
+\ans{28} $4$ --- $4y^2+y-2=0$ has two roots, both above $-2$.
+\ans{29} $16$ --- $AB=(x_A+2)+(x_B+2)$ and $x_A+x_B=12$.
+\ans{30} $5\sqrt{15}\,\pi$ --- reflect $(8,5)$ to $(8,-5)$: $2a=10$; $c^2=10$,
+$b^2=15$.
 \end{answerset}
 
 \begin{answerset}{area-formulas-and-heron}
@@ -3993,6 +4863,42 @@ $=\frac{26}{27}$.
 %</amc-generated>
 \end{answerset}
 
+\begin{answerset}{spatial-visualization-nets-and-unit-cubes}
+\ans{1} $24$ --- $6(n-2)^2$ with $n=4$.
+\ans{2} $64$ --- $(6-2)^3$.
+\ans{3} $96$ --- $12\cdot 8$.
+\ans{4} $6$ --- $1\cdot2\cdot3$.
+\ans{5} $22$ --- $2(1\cdot2+2\cdot3+3\cdot1)$.
+\ans{6} $42$ --- $60-2\cdot9$.
+\ans{7} $40$ --- $24+24-2\cdot4$.
+\ans{8} $24$ --- $12+18-6$.
+\ans{9} $10$ --- $12-1-1-1+1$.
+\ans{10} $13$ --- opposite pairs $1$--$3$, $2$--$4$, $5$--$6$; take $3+4+6$.
+\ans{11} $19$ --- $7+7+5$.
+\ans{12} $8$ --- $6(n-2)^2=(n-2)^3$.
+\ans{13} $9$ --- $n^3-(n-2)^3=386$ gives $n^2-2n-63=0$.
+\ans{14} $16$ --- a $2\times2$ core column of height $4$.
+\ans{15} $64$ --- $54-2+12$.
+\ans{16} $50$ --- $N=15$, $G=10+10$.
+\ans{17} $7$ --- the formula gives $3n-3n+n$.
+\ans{18} $30$ --- $20+15-5$.
+\ans{19} $19$ --- cubes with $i+j+k\in\{2,3,4\}$: $6+7+6$.
+\ans{20} $16$ --- only cubes with $i+j=3$, four per layer; not $2n$.
+\ans{21} $9$ --- $3\cdot2+2+1$.
+\ans{22} $17$ --- $6+8+3$.
+\ans{23} $\frac{1}{3}$ --- $54$ painted faces out of $162$.
+\ans{24} $8$ --- a trap: the face diagonal is a 2D problem, $4+6-2$.
+\ans{25} $30$ --- a trap: edge contacts hide no faces.
+\ans{26} $72$ --- $20$ cubes; check by $6N-2G$ with $G=24$.
+\ans{27} $240$ --- $274-12-14-10+2$.
+\ans{28} $10$ --- rod gives $34$ ($G=7$), $2\times2\times2$ gives $24$ ($G\le12$ by
+Loomis--Whitney).
+\ans{29} Fewest $11$, most $13$ --- the top view forces a cube on all $8$ squares, so
+the two-view minimum $6$ fails.
+\ans{30} $18$ --- $9$ cubes forming a Latin square suffice, and $9$ lines of sight
+need $9$.
+\end{answerset}
+
 \begin{answerset}{angle-chasing-and-polygons}
 \ans{1} $\frac{360}{n} = 18$, $n = 20$.
 \ans{2} $n = 15$; interior $156^\circ$.
@@ -4035,6 +4941,39 @@ $\frac{360}{25}$ is not an integer.
 %<amc-generated>
 \ans{32} $72$ --- Triangle $BPC$ has two $36^\circ$ angles; companion to \amcref{2025}{10A}{6}.
 %</amc-generated>
+\end{answerset}
+
+\begin{answerset}{triangle-inequality-and-integer-triangles}
+\ans{1} $11$ --- $7<c<19$, so $c=8,\dots,18$.
+\ans{2} No --- $4+9=13<14$.
+\ans{3} $13$ --- $0<b<14$.
+\ans{4} Obtuse --- $121>49+64=113$.
+\ans{5} Acute --- $196<81+144=225$.
+\ans{6} $3$ --- $(4,4,4)$, $(3,4,5)$, $(2,5,5)$.
+\ans{7} $20$ --- $\lfloor 81/4\rfloor$.
+\ans{8} $8$ --- rows $c=7,8,9$ give $1,3,4$.
+\ans{9} $9$ --- $3x>15$ and $x<15$, so $x=6,\dots,14$.
+\ans{10} $2$ --- $3<2^k<13$ gives $k=2,3$.
+\ans{11} $7$ --- $7\le PB\le13$; degenerate positions are allowed, since $P$ is just a point.
+\ans{12} $41$ --- a trap: a right angle is given, so this is Pythagoras.
+\ans{13} $5$ --- equal sides $7,8,9,10,11$.
+\ans{14} $7$.
+\ans{15} $4$ --- $x=13,14,15,16$; $x=17$ is right.
+\ans{16} $6$ --- $x=8,9,10$ (angle opposite $12$) and $x=14,15,16$.
+\ans{17} $13$ --- $x<18$, and $11<7+x$ gives $x>4$.
+\ans{18} $1$ --- only $(2,3,4)$; $n^2-2n-3<0$ forces $n<3$, and $n=1$ is degenerate.
+\ans{19} $25$.
+\ans{20} $24$ --- a trap: the height onto the side $6$ is at most $8$, with equality for a right angle.
+\ans{21} $21$ --- ordered triples with sum $16$, each part at most $7$.
+\ans{22} $30$ --- the only right triangle with perimeter $30$ is $(5,12,13)$.
+\ans{23} $6$.
+\ans{24} $21$ --- the lengths $4$ and $6$ combine to any length in $[2,10]$, and adding $13$ gives every distance in $[3,23]$.
+\ans{25} $8$.
+\ans{26} $20$ --- $AC+BD$, attained at the centre.
+\ans{27} $125$ --- $\sum_{c=1}^{10}\lfloor (c+1)^2/4\rfloor$.
+\ans{28} $12$ --- every part at most $6$.
+\ans{29} $\frac{37}{72}$ --- $111$ of the $216$ ordered outcomes.
+\ans{30} $19$ --- perimeter $18$ gives $7$; perimeter $19$ gives $10$.
 \end{answerset}
 
 \begin{answerset}{transformations-and-the-reflection-trick}
